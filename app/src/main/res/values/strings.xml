@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Bip</string>
+    <string name="nav_nearby">Nearby</string>
+    <string name="nav_arrivals">Arrivals</string>
+    <string name="nav_favorites">Favourites</string>
+    <string name="nav_nfc">NFC</string>
+</resources>

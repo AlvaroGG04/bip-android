@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_favorites_title">Favourites</string>
+    <string name="feature_favorites_placeholder_title">No favourite stops yet</string>
+    <string name="feature_favorites_placeholder_body">Save the stops you use most to check them quickly, even offline.</string>
+</resources>

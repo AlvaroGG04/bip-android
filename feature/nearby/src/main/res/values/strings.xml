@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_nearby_title">Nearby stops</string>
+    <string name="feature_nearby_placeholder_title">Stops around you</string>
+    <string name="feature_nearby_placeholder_body">Soon you will see the bus stops near your location here, as a list and on a map.</string>
+</resources>

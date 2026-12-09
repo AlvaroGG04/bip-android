@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_nfc_title">Lector NFC</string>
+    <string name="feature_nfc_placeholder_title">Lee una tarjeta NFC</string>
+    <string name="feature_nfc_placeholder_body">Pronto podrás acercar una tarjeta a la parte trasera del móvil para ver sus tecnologías e identificador.</string>
+</resources>

@@ -1,0 +1,78 @@
+package com.alvarogg.bip.core.designsystem.theme
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+// Bip brand palette: a warm "bus stop" orange with neutral, slightly warm surfaces.
+// Tonal values follow the Material 3 color roles.
+
+internal val LightColors = lightColorScheme(
+    primary = Color(0xFF9C4100),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFFFDBCB),
+    onPrimaryContainer = Color(0xFF341100),
+    secondary = Color(0xFF765749),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFFFDBCD),
+    onSecondaryContainer = Color(0xFF2C160B),
+    tertiary = Color(0xFF655F31),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFEBE4A9),
+    onTertiaryContainer = Color(0xFF1F1C00),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+    background = Color(0xFFFFF8F6),
+    onBackground = Color(0xFF231917),
+    surface = Color(0xFFFFF8F6),
+    onSurface = Color(0xFF231917),
+    surfaceVariant = Color(0xFFF5DED5),
+    onSurfaceVariant = Color(0xFF53443D),
+    outline = Color(0xFF85736C),
+    outlineVariant = Color(0xFFD8C2BA),
+    inverseSurface = Color(0xFF392E2B),
+    inverseOnSurface = Color(0xFFFFEDE7),
+    inversePrimary = Color(0xFFFFB692),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFFF1EC),
+    surfaceContainer = Color(0xFFFCEAE4),
+    surfaceContainerHigh = Color(0xFFF6E5DE),
+    surfaceContainerHighest = Color(0xFFF1DFD8),
+)
+
+internal val DarkColors = darkColorScheme(
+    primary = Color(0xFFFFB692),
+    onPrimary = Color(0xFF552000),
+    primaryContainer = Color(0xFF783100),
+    onPrimaryContainer = Color(0xFFFFDBCB),
+    secondary = Color(0xFFE6BEAC),
+    onSecondary = Color(0xFF432B1E),
+    secondaryContainer = Color(0xFF5C4033),
+    onSecondaryContainer = Color(0xFFFFDBCD),
+    tertiary = Color(0xFFCFC890),
+    onTertiary = Color(0xFF353106),
+    tertiaryContainer = Color(0xFF4C471B),
+    onTertiaryContainer = Color(0xFFEBE4A9),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    background = Color(0xFF1A110E),
+    onBackground = Color(0xFFF1DFD8),
+    surface = Color(0xFF1A110E),
+    onSurface = Color(0xFFF1DFD8),
+    surfaceVariant = Color(0xFF53443D),
+    onSurfaceVariant = Color(0xFFD8C2BA),
+    outline = Color(0xFFA08D85),
+    outlineVariant = Color(0xFF53443D),
+    inverseSurface = Color(0xFFF1DFD8),
+    inverseOnSurface = Color(0xFF392E2B),
+    inversePrimary = Color(0xFF9C4100),
+    surfaceContainerLowest = Color(0xFF140C09),
+    surfaceContainerLow = Color(0xFF231917),
+    surfaceContainer = Color(0xFF271D1A),
+    surfaceContainerHigh = Color(0xFF322824),
+    surfaceContainerHighest = Color(0xFF3D322F),
+)

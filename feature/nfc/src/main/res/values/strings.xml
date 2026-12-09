@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_nfc_title">NFC reader</string>
+    <string name="feature_nfc_placeholder_title">Read an NFC card</string>
+    <string name="feature_nfc_placeholder_body">Soon you will be able to hold a card to the back of your phone to see its technologies and identifier.</string>
+</resources>

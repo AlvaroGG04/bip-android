@@ -1,0 +1,9 @@
+# Copy this file to local.properties and fill in your own values.
+# local.properties is git-ignored: never commit it.
+
+# Path to your Android SDK (Android Studio writes this line for you).
+sdk.dir=/Users/you/Library/Android/sdk
+
+# EMT MobilityLabs credentials (free registration at https://mobilitylabs.emtmadrid.es).
+emt.clientId=
+emt.passKey=

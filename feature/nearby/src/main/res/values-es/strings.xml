@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_nearby_title">Paradas cercanas</string>
+    <string name="feature_nearby_placeholder_title">Paradas a tu alrededor</string>
+    <string name="feature_nearby_placeholder_body">Pronto verás aquí las paradas de autobús cercanas a tu ubicación, en lista y en mapa.</string>
+</resources>
