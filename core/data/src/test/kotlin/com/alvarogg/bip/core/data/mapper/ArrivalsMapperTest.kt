@@ -1,0 +1,118 @@
+package com.alvarogg.bip.core.data.mapper
+
+import com.alvarogg.bip.core.data.officialArrivalsExample
+import com.alvarogg.bip.core.model.Arrival
+import com.alvarogg.bip.core.model.Stop
+import com.alvarogg.bip.core.model.StopArrivals
+import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
+import com.alvarogg.bip.core.network.dto.ArrivalsRequestDto
+import com.alvarogg.bip.core.network.dto.ArriveDto
+import com.alvarogg.bip.core.network.dto.StopInfoDto
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import java.time.LocalDate
+import java.util.Locale
+
+class ArrivalsMapperTest {
+
+    @Test
+    fun `maps the official example of stop 62`() {
+        val result = officialArrivalsExample().data.single().toStopArrivals()
+
+        assertEquals(Stop(id = "62", name = "Castellana-Ministerio Interior"), result?.stop)
+        assertEquals(
+            listOf("45", "5", "150", "27", "27", "14", "14", "45", "150", "5"),
+            result?.arrivals?.map { it.line },
+        )
+        assertEquals(
+            Arrival(line = "45", destination = "REINA VICTORIA", secondsToArrival = 71, distanceMeters = 363),
+            result?.arrivals?.first(),
+        )
+        assertEquals(
+            Arrival(line = "5", destination = "CHAMARTIN", secondsToArrival = 74, distanceMeters = 319),
+            result?.arrivals?.get(1),
+        )
+    }
+
+    @Test
+    fun `a bus beyond the estimation horizon has no estimate`() {
+        val arrival = ArriveDto(line = "N1", destination = "SANCHINARRO", estimateArrive = 999_999, distanceBus = 9000).toArrival()
+
+        assertNull(arrival.secondsToArrival)
+        assertEquals(9000, arrival.distanceMeters)
+    }
+
+    @Test
+    fun `negative or missing figures become unknown`() {
+        assertEquals(
+            Arrival(line = "27", destination = "", secondsToArrival = null, distanceMeters = null),
+            ArriveDto(line = "27", estimateArrive = -1, distanceBus = -5).toArrival(),
+        )
+        assertEquals(
+            Arrival(line = "27", destination = "", secondsToArrival = null, distanceMeters = null),
+            ArriveDto(line = "27").toArrival(),
+        )
+    }
+
+    @Test
+    fun `a bus at the stop has zero seconds left`() {
+        assertEquals(0, ArriveDto(line = "27", estimateArrive = 0, distanceBus = 0).toArrival().secondsToArrival)
+    }
+
+    @Test
+    fun `trims the padding EMT adds to texts`() {
+        val data = ArrivalsDataDto(
+            arrivals = listOf(ArriveDto(line = " 27 ", destination = "PLAZA CASTILLA   ", estimateArrive = 60, distanceBus = 200)),
+            stopInfo = listOf(StopInfoDto(stopId = " 72", stopName = "Cibeles-Casa de America   ")),
+        )
+
+        assertEquals(
+            StopArrivals(
+                stop = Stop(id = "72", name = "Cibeles-Casa de America"),
+                arrivals = listOf(Arrival(line = "27", destination = "PLAZA CASTILLA", secondsToArrival = 60, distanceMeters = 200)),
+            ),
+            data.toStopArrivals(),
+        )
+    }
+
+    @Test
+    fun `a stop with no buses right now maps to an empty list`() {
+        val data = ArrivalsDataDto(arrivals = emptyList(), stopInfo = listOf(StopInfoDto(stopId = "72", stopName = "Cibeles")))
+
+        assertEquals(StopArrivals(Stop("72", "Cibeles"), emptyList()), data.toStopArrivals())
+    }
+
+    @Test
+    fun `without stop details there is no stop`() {
+        val data = ArrivalsDataDto(arrivals = listOf(ArriveDto(line = "27")), stopInfo = emptyList())
+
+        assertNull(data.toStopArrivals())
+    }
+
+    @Test
+    fun `the request asks for today's estimates with stop details and no incidents`() {
+        val request = arrivalsRequest(date = LocalDate.of(2026, 12, 9), locale = Locale.forLanguageTag("es-ES"))
+
+        assertEquals(
+            ArrivalsRequestDto(
+                cultureInfo = "ES",
+                incidencesDate = "20261209",
+                stopRequired = "Y",
+                estimationsRequired = "Y",
+                incidencesRequired = "N",
+            ),
+            request,
+        )
+    }
+
+    @Test
+    fun `texts come in Spanish only for Spanish locales`() {
+        val date = LocalDate.of(2026, 1, 5)
+
+        assertEquals("ES", arrivalsRequest(date, Locale.forLanguageTag("es-MX")).cultureInfo)
+        assertEquals("EN", arrivalsRequest(date, Locale.UK).cultureInfo)
+        assertEquals("EN", arrivalsRequest(date, Locale.forLanguageTag("ca-ES")).cultureInfo)
+        assertEquals("20260105", arrivalsRequest(date, Locale.UK).incidencesDate)
+    }
+}

@@ -1,0 +1,668 @@
+{
+    "code": "00",
+    "description": "Data recovered  OK, (lapsed: 91 millsecs)",
+    "datetime": "2019-11-21T07:07:44.352933",
+    "data": [
+        {
+            "Arrive": [
+                {
+                    "line": "45",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "REINA VICTORIA",
+                    "deviation": 0,
+                    "bus": 6746,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.6928317878395864,
+                            40.413189298653414
+                        ]
+                    },
+                    "estimateArrive": 71,
+                    "DistanceBus": 363,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "5",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "CHAMARTIN",
+                    "deviation": 0,
+                    "bus": 4849,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.698391522957107,
+                            40.41793218491306
+                        ]
+                    },
+                    "estimateArrive": 74,
+                    "DistanceBus": 319,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "150",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "VIRGEN CORTIJO",
+                    "deviation": 0,
+                    "bus": 8199,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.6984145266208115,
+                            40.41769667950469
+                        ]
+                    },
+                    "estimateArrive": 248,
+                    "DistanceBus": 1137,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "27",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "PLAZA CASTILLA",
+                    "deviation": 0,
+                    "bus": 540,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.691451613067933,
+                            40.408835411999064
+                        ]
+                    },
+                    "estimateArrive": 280,
+                    "DistanceBus": 1005,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "27",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "PLAZA CASTILLA",
+                    "deviation": 0,
+                    "bus": 517,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.69348715193224,
+                            40.40498402900478
+                        ]
+                    },
+                    "estimateArrive": 315,
+                    "DistanceBus": 1373,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "14",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "PIO XII",
+                    "deviation": 0,
+                    "bus": 8444,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.6815869982236493,
+                            40.40708637967762
+                        ]
+                    },
+                    "estimateArrive": 563,
+                    "DistanceBus": 2328,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "14",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "PIO XII",
+                    "deviation": 0,
+                    "bus": 8432,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.683058684333715,
+                            40.406755543086994
+                        ]
+                    },
+                    "estimateArrive": 619,
+                    "DistanceBus": 2105,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "45",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "REINA VICTORIA",
+                    "deviation": 0,
+                    "bus": 8419,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.6943981701661093,
+                            40.39694610870079
+                        ]
+                    },
+                    "estimateArrive": 648,
+                    "DistanceBus": 2619,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "150",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "VIRGEN CORTIJO",
+                    "deviation": 0,
+                    "bus": 8201,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.692591774944438,
+                            40.420224878645435
+                        ]
+                    },
+                    "estimateArrive": 909,
+                    "DistanceBus": 1658,
+                    "positionTypeBus": "0"
+                },
+                {
+                    "line": "5",
+                    "stop": "62",
+                    "isHead": "False",
+                    "destination": "CHAMARTIN",
+                    "deviation": 0,
+                    "bus": 4850,
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.6915677427971634,
+                            40.435132546254486
+                        ]
+                    },
+                    "estimateArrive": 1127,
+                    "DistanceBus": 3876,
+                    "positionTypeBus": "0"
+                }
+            ],
+            "StopInfo": [
+                {
+                    "lines": [
+                        {
+                            "label": "14",
+                            "line": "014",
+                            "nameA": "CONDE DE CASAL",
+                            "nameB": "PIO XII",
+                            "metersFromHeader": 4338,
+                            "to": "B"
+                        },
+                        {
+                            "label": "150",
+                            "line": "150",
+                            "nameA": "SOL SEVILLA",
+                            "nameB": "VIRGEN CORTIJO",
+                            "metersFromHeader": 1718,
+                            "to": "B"
+                        },
+                        {
+                            "label": "27",
+                            "line": "027",
+                            "nameA": "EMBAJADORES",
+                            "nameB": "PLAZA CASTILLA",
+                            "metersFromHeader": 4015,
+                            "to": "B"
+                        },
+                        {
+                            "label": "45",
+                            "line": "045",
+                            "nameA": "LEGAZPI",
+                            "nameB": "REINA VICTORIA",
+                            "metersFromHeader": 4388,
+                            "to": "B"
+                        },
+                        {
+                            "label": "5",
+                            "line": "005",
+                            "nameA": "SOL SEVILLA",
+                            "nameB": "CHAMARTIN",
+                            "metersFromHeader": 1718,
+                            "to": "B"
+                        },
+                        {
+                            "label": "N1",
+                            "line": "501",
+                            "nameA": "CIBELES",
+                            "nameB": "SANCHINARRO",
+                            "metersFromHeader": 954,
+                            "to": "B"
+                        },
+                        {
+                            "label": "N22",
+                            "line": "522",
+                            "nameA": "CIBELES",
+                            "nameB": "BARRIO DEL PILAR",
+                            "metersFromHeader": 954,
+                            "to": "B"
+                        },
+                        {
+                            "label": "N24",
+                            "line": "524",
+                            "nameA": "CIBELES",
+                            "nameB": "LAS TABLAS",
+                            "metersFromHeader": 954,
+                            "to": "B"
+                        }
+                    ],
+                    "stopId": "62",
+                    "stopName": "Castellana-Ministerio Interior",
+                    "geometry": {
+                        "type": "Point",
+                        "coordinates": [
+                            -3.68907087764756,
+                            40.4292626043241
+                        ]
+                    },
+                    "Direction": "Pº de la Castellana, 20                                "
+                }
+            ],
+            "ExtraInfo": [],
+            "Incident": {
+                "ListaIncident": {
+                    "data": [
+                        {
+                            "title": "Evento Deportivo: Zona Bernabéu. Afectadas 4 líneas de EMT.",
+                            "guid": "CE371CE0-ECBC-4897-866F-4F1B681B28DE",
+                            "description": "El 23 de noviembre de 18:30 a 23:45 horas, aproximadamente, las líneas 14, 43, 120 y 150, tendrán retenciones y modificaciones en sus itinerarios, por la celebración de evento deportivo en el estadio Santiago Bernabéu, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 20 Nov 2019 10:19:38 GMT",
+                            "rssFrom": "23/11/2019 18:30:00",
+                            "rssTo": "23/11/2019 23:45:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191123-Bernabeu.pdf",
+                                "@type": "application/pdf",
+                                "@length": "179259"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Zona Alcalá - Sol. Afectadas 15 líneas de EMT.",
+                            "guid": "C71DF3E7-81A0-4EB2-A38E-BAFD4E0AA743",
+                            "description": "El 23 de noviembre de 18:00 a 21:00 horas aproximadamente, las líneas 1, 2, 3, 5, 9, 15, 20, 46, 51, 52, 53, 74, 146, 150 y M2, tendrán retenciones y modificaciones en sus itinerarios en Alcalá y plaza Puerta del Sol por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 20 Nov 2019 08:25:24 GMT",
+                            "rssFrom": "23/11/2019 18:00:00",
+                            "rssTo": "23/11/2019 21:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191123-Manifestacion-Alcal-Sol.pdf",
+                                "@type": "application/pdf",
+                                "@length": "52764"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Distrito Centro. Afectadas 20 líneas de EMT.",
+                            "guid": "8BD81D86-2565-411C-AFD8-A5F39D272337",
+                            "description": "El 22 de noviembre de 19:00 a 21:30 horas aproximadamente, las líneas 1, 2, 3, 5, 9, 15, 20, 44, 46, 51, 52, 53, 74, 75, 133, 146, 147, 148, 150 y M2, tendrán retenciones y modificaciones en sus itinerarios en Alcalá, Gran Vía y San Bernardo por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Tue, 19 Nov 2019 15:03:54 GMT",
+                            "rssFrom": "22/11/2019 19:00:00",
+                            "rssTo": "22/11/2019 21:30:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191122-Manifestacion-Alcala-San-Bernardo.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53226"
+                            }
+                        },
+                        {
+                            "title": "Evento deportivo: Distritos Chamartín y Retiro. Afectadas 48 líneas de EMT.",
+                            "guid": "7A8FBC91-6ADB-48D2-9E13-5B6844EEC718",
+                            "description": "El día, 17 de noviembre, de 5:00 a 11:00 horas, aproximadamente, las líneas 1, 2, 5, 7, 9, 10, 11, 12, 14, 15, 16, 20, 21, 27, 29, 34, 37, 40, 43, 45, 51, 52, 53, 61, 70, 74, 87, 107, 120, 126, 129, 146, 147, 150, C1, C2, E1, Exprés Aeropuerto, S.E. [Atocha Renfe - Nuevos Ministerios], N9, N10, N11, N12, N13, N14, N15, N17, N25, tendrán retenciones y modificaciones en sus itinerarios en los distritos de Chamartín y Retiro por evento deportivo, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Fri, 15 Nov 2019 15:47:54 GMT",
+                            "rssFrom": "17/11/2019 5:00:00",
+                            "rssTo": "17/11/2019 11:00:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191117-Carrera-Marca.pdf",
+                                "@type": "application/pdf",
+                                "@length": "509595"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Alcalá y plaza Puerta del Sol. Afectadas 14 líneas de EMT.",
+                            "guid": "7E9B3AE2-C9EF-4E38-B577-74B0C7DCE54A",
+                            "description": "El 17 de noviembre de 17:00 a 21:00 horas aproximadamente, las líneas 1, 2, 3, 5, 9, 15, 20, 46, 51, 52, 53, 74, 146 y 150, tendrán retenciones y modificaciones en sus itinerarios en Alcalá y plaza Puerta del Sol por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/900-CGI-icono-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Thu, 14 Nov 2019 13:13:35 GMT",
+                            "rssFrom": "17/11/2019 17:00:00",
+                            "rssTo": "17/11/2019 21:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191117-Manifestacion-Alcala-Sol.pdf",
+                                "@type": "application/pdf",
+                                "@length": "52276"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Zona Centro. Afectadas 16 líneas de EMT.",
+                            "guid": "11D8814A-A612-44AF-A4F6-1269FD11E837",
+                            "description": "El 17 de noviembre de 12:00 a 14:00 horas aproximadamente, las líneas 3, 5, 10, 14, 15, 20, 27, 34, 37, 45, 51, 53, 150, E1, Exprés Aeropuerto y SE [Atocha Renfe – Nuevos Ministerios], tendrán retenciones y modificaciones en sus itinerarios en plaza Puerta del Sol, Alcalá, Cedaceros, carrera San Jerónimo, plaza Cánovas del Castillo y paseo Prado por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/900-CGI-icono-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Thu, 14 Nov 2019 11:23:53 GMT",
+                            "rssFrom": "17/11/2019 12:00:00",
+                            "rssTo": "17/11/2019 14:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191117-Manifestacion-Sol-Paseo-Prado.pdf",
+                                "@type": "application/pdf",
+                                "@length": "52488"
+                            }
+                        },
+                        {
+                            "title": "Concentración: Zona Colón. Afectadas 14 líneas de EMT.",
+                            "guid": "EEB6DD5F-DE25-4024-81EE-DD842F28316A",
+                            "description": "El 16 de noviembre de 14:00 a 17:00 horas aproximadamente, las líneas 1, 5, 9, 14, 19, 21, 27, 37, 45, 51, 53, 74, 150 y SE [Atocha Renfe, Nuevos Ministerios], tendrán retenciones y modificaciones en sus itinerarios en plaza Colón, Goya y Serrano por concentración, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 13 Nov 2019 12:46:04 GMT",
+                            "rssFrom": "16/11/2019 14:00:00",
+                            "rssTo": "16/11/2019 17:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191116-Concentracion-Colon.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53353"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Distrito Centro. Afectadas 20 líneas de EMT.",
+                            "guid": "629A4949-DDB5-4C88-B10F-1ED86F542027",
+                            "description": "El 16 de noviembre de 11:00 a 14:00 horas aproximadamente, las líneas 1, 2, 3, 5, 9, 14, 15, 20, 27, 37, 45, 51, 52, 53, 74, 146, 150, E1, Exprés Aeropuerto y SE [Atocha Renfe - Nuevos Ministerios], tendrán retenciones y modificaciones en sus itinerarios en plaza Puerta del Sol, Alcalá y plaza Cibeles por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 13 Nov 2019 09:24:46 GMT",
+                            "rssFrom": "16/11/2019 11:00:00",
+                            "rssTo": "16/11/2019 14:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191116-Manifestacion-Sol-Cibeles.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53239"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Varios distritos. Afectadas 94 líneas de EMT.",
+                            "guid": "421A40EE-F3F8-474A-B3B8-36096E915FD1",
+                            "description": "El 15 de noviembre de 21:15 a 23:59 horas aproximadamente, las líneas 1, 2, 3, 5, 6, 7, 9, 10, 12, 14, 15, 16, 19    20, 21, 24, 25, 26, 27, 28, 29, 32, 34, 37, 39, 40, 44, 45   46, 51, 52, 53, 54, 57, 59, 61, 62, 63, 64, 66, 74, 75, 82   83, 85, 86, 124, 126, 127, 128, 132, 133, 138, 141, 146, 147  148, 149, 150, 152, C1, C2, E1, F, G, Exprés Aeropuerto, SE [Atocha Renfe, Nuevos Ministerios], N1, N2, N3, N4, N5, N6, N7, N8, N9, N10  N11, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, N23, N24, N25, N26, N27, tendrán retenciones y modificaciones en sus itinerarios en varios distritos, por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/900-CGI-icono-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Tue, 12 Nov 2019 11:20:03 GMT",
+                            "rssFrom": "15/11/2019 21:15:00",
+                            "rssTo": "15/11/2019 23:59:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191115-Manifestacion-Cibeles-Cibeles.pdf",
+                                "@type": "application/pdf",
+                                "@length": "55377"
+                            }
+                        },
+                        {
+                            "title": "Concentración: Calle Alcalá. Afectadas 6 líneas de EMT",
+                            "guid": "835A03C0-2CB5-4C21-8420-F1DDFF382E44",
+                            "description": "El 15 de noviembre de 10:00 a 15:00 horas aproximadamente, las líneas 5, 15, 20, 51, 53 y 150, tendrán retenciones y modificaciones en sus itinerarios en calle Alcalá por concentración, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Tue, 12 Nov 2019 09:18:46 GMT",
+                            "rssFrom": "15/11/2019 10:00:00",
+                            "rssTo": "15/11/2019 15:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191115-Concentracion-Alcala.pdf",
+                                "@type": "application/pdf",
+                                "@length": "51899"
+                            }
+                        },
+                        {
+                            "title": "Concentración: Zona plaza Colón. Afectadas 14 líneas de EMT.",
+                            "guid": "3013235A-E9C5-44A1-B1CB-6B3AFF041A76",
+                            "description": "El 8 de noviembre de 18:00 a 23:00 horas aproximadamente, las líneas 1, 5, 9, 14, 19, 21, 27, 37, 45, 51, 53, 74, 150 y SE [Atocha Renfe - Nuevos Ministerios], tendrán retenciones y modificaciones en sus itinerarios en plaza Colón, Goya y Serrano por concentración, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Fri, 08 Nov 2019 07:54:46 GMT",
+                            "rssFrom": "08/11/2019 18:00:00",
+                            "rssTo": "08/11/2019 23:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191108-Concentracion-Colon.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53465"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Distritos Moncloa y Centro. Afectadas 27 líneas de EMT.",
+                            "guid": "F50CD40E-6399-4526-A815-775413A8E5AB",
+                            "description": "El 7 de noviembre de 11:00 a 13:00 horas aproximadamente, las líneas 1, 2, 3, 5, 6, 15, 20, 21, 25, 26, 32, 39, 44, 46, 51, 53, 62, 74, 75, 133, 138, 146, 147, 148, 150, C1 y C2, tendrán retenciones y modificaciones en sus itinerarios en Ferraz, Marqués de Urquijo, Princesa, plaza España, Gran Vía, plaza Callao, plaza Puerta del Sol y carrera San Jerónimo por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 06 Nov 2019 14:40:34 GMT",
+                            "rssFrom": "07/11/2019 11:00:00",
+                            "rssTo": "07/11/2019 13:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191107-Manifestacion-Ferraz-San-Jeronimo.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53963"
+                            }
+                        },
+                        {
+                            "title": "Incidencia en la calzada: Zona Centro. Afectadas 18 líneas de EMT.",
+                            "guid": "E30C25C8-7882-40EA-B74E-93F4564B5A0D",
+                            "description": "Con motivo de una incidencia en la calzada que se está produciendo en plaza Puerta del Sol, plaza Callao, Gran Vía y Alcalá, las líneas 1, 2, 3, 5, 15, 20, 44, 46, 51, 52, 53, 75, 133, 146, 147, 148, 150 y M2, están teniendo modificaciones de itinerario y alteraciones en sus frecuencias de paso.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Tue, 05 Nov 2019 18:49:43 GMT",
+                            "rssFrom": "05/11/2019 19:45:00",
+                            "rssTo": "05/11/2019 20:30:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "04 - Desvío sobrevenido",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191105-Incidencia-Calzada-Zona-Centro.pdf",
+                                "@type": "application/pdf",
+                                "@length": "71985"
+                            }
+                        },
+                        {
+                            "title": "Evento Deportivo: Zona Bernabéu. Afectadas 4 líneas de EMT.",
+                            "guid": "58E2102C-A867-4C62-B6A8-8FFDE64299BC",
+                            "description": "El 6 de noviembre de 18:30 a 23:45 horas, aproximadamente, las líneas 14, 43, 120 y 150, tendrán retenciones y modificaciones en sus itinerarios, por la celebración de evento deportivo en el estadio Santiago Bernabéu, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sun, 03 Nov 2019 08:04:48 GMT",
+                            "rssFrom": "06/11/2019 18:30:00",
+                            "rssTo": "06/11/2019 23:45:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191106-Bernabeu.pdf",
+                                "@type": "application/pdf",
+                                "@length": "183685"
+                            }
+                        },
+                        {
+                            "title": "Evento deportivo: Distritos Chamberí y Salamanca. Afectadas 19 líneas de EMT.",
+                            "guid": "0D9DBA3F-6F7D-463A-BBF4-982364227B7C",
+                            "description": "Día 3 de noviembre de 7:00 a 11:00 horas, aproximadamente, las líneas 2, 3, 5, 7, 12, 14, 16, 21, 27, 37, 40, 45, 53, 61, 126, 147, 150, C1 y S.E. [Atocha Renfe - Nuevos Ministerios]  tendrán retenciones y modificaciones en sus itinerarios en Santander, paseo San Francisco de Sales, avenida Pablo Iglesias, Bravo Murillo, José Abascal, paseo Castellana, paseo Recoletos, Raimundo Fernández Villaverde, Agustín de Betancourt y Ríos Rosas, por evento deportivo, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Thu, 31 Oct 2019 18:01:52 GMT",
+                            "rssFrom": "03/11/2019 7:00:00",
+                            "rssTo": "03/11/2019 11:00:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191103-Carrera-Go-Fit.pdf",
+                                "@type": "application/pdf",
+                                "@length": "1308056"
+                            }
+                        },
+                        {
+                            "title": "Evento Deportivo: Zona Bernabéu. Afectadas 4 líneas de EMT.",
+                            "guid": "E79F8C8B-04A5-4E32-A707-990E72885830",
+                            "description": "El 2 de noviembre de 18:30 a 23:45 horas, aproximadamente, las líneas 14, 43, 120 y 150, tendrán retenciones y modificaciones en sus itinerarios, por la celebración de evento deportivo en el estadio Santiago Bernabéu, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 30 Oct 2019 18:56:57 GMT",
+                            "rssFrom": "02/11/2019 18:30:00",
+                            "rssTo": "02/11/2019 23:45:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191102-Bernabeu.pdf",
+                                "@type": "application/pdf",
+                                "@length": "180440"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Distrito Centro. Afectadas 27 líneas de EMT.",
+                            "guid": "949AB715-7161-432C-B0CF-E1362399A682",
+                            "description": "El 2 de noviembre de 17:00 a 20:00 horas aproximadamente, las líneas 1, 2, 3, 5, 9, 14, 15, 20, 27, 37, 44, 45, 46, 51, 52, 53, 74, 75, 133, 146, 147, 148, 150, E1, M2, SE [Atocha Renfe - Nuevos Ministerios] y Exprés Aeropuerto, tendrán retenciones y modificaciones en sus itinerarios en Gran Vía, Alcalá y plaza Cibeles por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Wed, 30 Oct 2019 17:57:00 GMT",
+                            "rssFrom": "02/11/2019 17:00:00",
+                            "rssTo": "02/11/2019 20:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191102-Manifestacion-Gran-Via-Cibeles.pdf",
+                                "@type": "application/pdf",
+                                "@length": "130862"
+                            }
+                        },
+                        {
+                            "title": "Evento Deportivo: Zona Bernabéu. Afectadas 4 líneas de EMT.",
+                            "guid": "14689639-615F-4455-B6E2-9F7940C81588",
+                            "description": "El 30 de octubre de 18:30 a 24:00 horas, aproximadamente, las líneas 14, 43, 120 y 150, tendrán retenciones y modificaciones en sus itinerarios, por la celebración de evento deportivo en el estadio Santiago Bernabéu, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sun, 27 Oct 2019 08:04:43 GMT",
+                            "rssFrom": "30/10/2019 18:30:00",
+                            "rssTo": "30/10/2019 23:59:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191030-Bernabeu.pdf",
+                                "@type": "application/pdf",
+                                "@length": "180427"
+                            }
+                        },
+                        {
+                            "title": "Traslado de parada: Paseo Recoletos. Afectadas 11 líneas de EMT.",
+                            "guid": "2D4CAF73-1CC9-46F6-80C1-2E320F19DA62",
+                            "description": "Desde las 10:00 horas del 24 de octubre a fin de obras, las líneas 5, 14, 27, 37, 45, 53, 150, N1, N4, N22 y N24, trasladan provisionalmente la parada 72, ubicada en paseo Recoletos 2, al número 8 de la misma calle. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sun, 27 Oct 2019 01:36:03 GMT",
+                            "rssFrom": "24/10/2019 10:00:00",
+                            "rssTo": "24/11/2019 23:30:00",
+                            "cause": "08 - Obras",
+                            "effect": "09 - Parada trasladada",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191024-Traslado-Parada-72-Paseo-Recoletos.pdf",
+                                "@type": "application/pdf",
+                                "@length": "37636"
+                            }
+                        },
+                        {
+                            "title": "Evento deportivo: Varios distritos. Afectadas 44 líneas de EMT.",
+                            "guid": "4025F0EA-E90E-4A4A-9277-45BD79CCB83D",
+                            "description": "El 27 de octubre de 9:00 a 13:00 horas, aproximadamente, las líneas 1, 2, 3, 5, 7, 9, 10, 11, 12, 14, 15, 16, 20, 21, 27, 34, 37, 40, 43, 44, 45, 46, 51, 52, 53, 61, 62, 74, 83, 120, 126, 133, 138, 146, 147, 150, 160, 161, 162, C1, C2, E1, Exprés Aeropuerto y S.E. [Atocha Renfe, Nuevos Ministerios], tendrán retenciones y modificaciones en sus itinerarios en varios distritos, por evento deportivo, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sun, 27 Oct 2019 01:17:12 GMT",
+                            "rssFrom": "27/10/2019 9:00:00",
+                            "rssTo": "27/10/2019 13:00:00",
+                            "cause": "12 - Evento deportivo",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191027-Media-Maraton-Mujer.pdf",
+                                "@type": "application/pdf",
+                                "@length": "1586948"
+                            }
+                        },
+                        {
+                            "title": "Concentración: Distrito Retiro. Afectadas 19 líneas de EMT.",
+                            "guid": "346A2C9A-AF8C-4C44-B701-0B9A1D1DCF16",
+                            "description": "El 24 de octubre, de 10:30 a 13:00 horas aproximadamente, las líneas 1, 2, 5, 9, 14, 15, 20, 27, 37, 45, 51, 52, 53, 74, 146, 150, E1, SE [Atocha Renfe - Nuevos Ministerios] y Exprés Aeropuerto, tendrán retenciones y modificaciones en sus itinerarios en plaza de Cibeles por concentración, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sun, 27 Oct 2019 01:13:58 GMT",
+                            "rssFrom": "24/10/2019 10:30:00",
+                            "rssTo": "24/10/2019 13:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191024-Concentracion-Plaza-Cibeles.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53177"
+                            }
+                        },
+                        {
+                            "title": "Traslado de Parada: Paseo Castellana. Afectada línea 27 de EMT.",
+                            "guid": "CD97A11A-3D05-4B44-AE1B-E9740EA14251",
+                            "description": "A partir del 19 de noviembre la línea 27, traslada definitivamente la parada 49 ubicada en paseo Castellana frente al número 110, a la parada 5613 ubicada en paseo Castellana 67. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sat, 16 Nov 2019 12:38:29 GMT",
+                            "rssFrom": "19/11/2019 5:00:00",
+                            "rssTo": "19/11/2020 23:30:00",
+                            "cause": "99 - Otras causas",
+                            "effect": "09 - Parada trasladada",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/2019119-Traslado-Parada-49-Paseo-Castellana.pdf",
+                                "@type": "application/pdf",
+                                "@length": "44825"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Prado - Atocha. Afectadas 14 líneas de EMT.",
+                            "guid": "99CBCD48-44B3-468C-A476-B555D5BA0120",
+                            "description": "El 17 de noviembre de 12:00 a 15:00 horas aproximadamente, las líneas 6, 10, 14, 26, 27, 32, 34, 37, 45, 50, 65, E1, Exprés Aeropuerto y SE [Atocha Renfe - Nuevos Ministerios], tendrán retenciones y modificaciones en sus itinerarios en Prado - Atocha por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Thu, 14 Nov 2019 12:53:37 GMT",
+                            "rssFrom": "17/11/2019 12:00:00",
+                            "rssTo": "17/11/2019 15:00:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191117-Manifestacion-Prado-Jacinto-Benavente.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53817"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Zona Legazpi. Afectadas 15 líneas de EMT.",
+                            "guid": "2A263444-4651-4A95-B65E-08801ED53CA4",
+                            "description": "El 11 de noviembre de 19:30 a 21:30 horas aproximadamente, las líneas 6, 8, 19, 27, 45, 47, 55, 59, 62, 76, 85, 86, 102, 247 y E1, tendrán retenciones y modificaciones en sus itinerarios en paseo de las Delicias y plaza de la Beata María Ana de Jesús por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Fri, 08 Nov 2019 15:05:36 GMT",
+                            "rssFrom": "11/11/2019 19:30:00",
+                            "rssTo": "11/11/2019 21:30:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191111-Manifestacion-Legazpi-Plaza-Beata.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53212"
+                            }
+                        },
+                        {
+                            "title": "Manifestación: Distrito Tetuán. Afectadas 18 líneas de EMT.",
+                            "guid": "8A287D62-B7C9-4651-9BF1-7DF3B4DA6F09",
+                            "description": "El 24 de octubre de 15:15 a 16:15 horas aproximadamente, las líneas 5, 27, 42, 49, 66, 67, 70, 107, 124, 129, 134, 135, 147, 173, 175, 176, 177 y 178, tendrán retenciones y modificaciones en sus itinerarios en Mártires de la Ventilla, paseo Castellana, plaza Castilla y Bravo Murillo (hasta pasaje de la Remonta) por manifestación, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sun, 27 Oct 2019 01:36:32 GMT",
+                            "rssFrom": "24/10/2019 15:15:00",
+                            "rssTo": "24/10/2019 16:15:00",
+                            "cause": "04 - Manifestación",
+                            "effect": "05 - Desvío programado",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191024-Manifestacion-Martires-Ventilla-Bravo-Murillo.pdf",
+                                "@type": "application/pdf",
+                                "@length": "53242"
+                            }
+                        },
+                        {
+                            "title": "Modificación de paradas: Glorieta Presidente García Moreno. Afectada línea 45 de EMT.",
+                            "guid": "D6D28236-CB61-47E3-B2B7-68DDD5CBA59B",
+                            "description": "A partir del 12 de noviembre, la línea 45, modifica de manera definitiva la ubicación de la parada cabecera ubicada en la glorieta Presidente García Moreno.   Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+                            "pubDate": "Sat, 09 Nov 2019 10:09:45 GMT",
+                            "rssFrom": "12/11/2019 6:00:00",
+                            "rssTo": "19/11/2019 23:30:00",
+                            "cause": "99 - Otras causas",
+                            "effect": "09 - Parada trasladada",
+                            "moreInfo": {
+                                "@url": "http://feeds.emtmadrid.es:8082/docs/20191112-Cambio-Cabecera-Linea-45.pdf",
+                                "@type": "application/pdf",
+                                "@length": "50848"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
