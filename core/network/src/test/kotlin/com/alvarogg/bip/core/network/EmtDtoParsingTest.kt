@@ -1,0 +1,77 @@
+package com.alvarogg.bip.core.network
+
+import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
+import com.alvarogg.bip.core.network.dto.ArrivalsRequestDto
+import com.alvarogg.bip.core.network.dto.ArriveDto
+import com.alvarogg.bip.core.network.dto.EmtResponseDto
+import com.alvarogg.bip.core.network.dto.LoginDataDto
+import com.alvarogg.bip.core.network.dto.StopInfoDto
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class EmtDtoParsingTest {
+
+    @Test
+    fun `reads the official login example`() {
+        val response = EmtJson.decodeFromString<EmtResponseDto<LoginDataDto>>(readFixture("login_success.json"))
+
+        assertEquals(EmtCode.OK, response.code)
+        assertEquals(LoginDataDto(accessToken = FIXTURE_TOKEN, tokenSecExpiration = 984), response.data.single())
+    }
+
+    @Test
+    fun `reads the rejected login seen on the live API`() {
+        val response = EmtJson.decodeFromString<EmtResponseDto<LoginDataDto>>(readFixture("login_rejected.json"))
+
+        assertEquals("84", response.code)
+        assertEquals(emptyList<LoginDataDto>(), response.data)
+    }
+
+    @Test
+    fun `accepts numbers sent as JSON strings and identifiers sent as JSON numbers`() {
+        // EMT's docs type estimateArrive as String while its examples send numbers: accept both.
+        val json = """{"line": 45, "destination": "REINA VICTORIA", "estimateArrive": "71", "DistanceBus": "363"}"""
+
+        val arrive = EmtJson.decodeFromString<ArriveDto>(json)
+
+        assertEquals(ArriveDto(line = "45", destination = "REINA VICTORIA", estimateArrive = 71, distanceBus = 363), arrive)
+    }
+
+    @Test
+    fun `missing or null optional fields fall back to their defaults`() {
+        val json = """{"code": "00", "data": [{"Arrive": [{"line": "5"}], "StopInfo": null}]}"""
+
+        val response = EmtJson.decodeFromString<EmtResponseDto<ArrivalsDataDto>>(json)
+
+        assertEquals(
+            EmtResponseDto(
+                code = "00",
+                data = listOf(ArrivalsDataDto(arrivals = listOf(ArriveDto(line = "5")), stopInfo = emptyList())),
+            ),
+            response,
+        )
+    }
+
+    @Test
+    fun `stop id sent as a JSON number is read as text`() {
+        val stopInfo = EmtJson.decodeFromString<StopInfoDto>("""{"stopId": 72, "stopName": "Cibeles"}""")
+
+        assertEquals(StopInfoDto(stopId = "72", stopName = "Cibeles"), stopInfo)
+    }
+
+    @Test
+    fun `arrivals request is serialized with all five EMT fields, defaults included`() {
+        val json = EmtJson.encodeToString(ArrivalsRequestDto(cultureInfo = "ES", incidencesDate = "20261209"))
+
+        val expected = buildJsonObject {
+            put("cultureInfo", JsonPrimitive("ES"))
+            put("DateTime_Referenced_Incidencies_YYYYMMDD", JsonPrimitive("20261209"))
+            put("Text_StopRequired_YN", JsonPrimitive("Y"))
+            put("Text_EstimationsRequired_YN", JsonPrimitive("Y"))
+            put("Text_IncidencesRequired_YN", JsonPrimitive("N"))
+        }
+        assertEquals(expected, EmtJson.parseToJsonElement(json))
+    }
+}
