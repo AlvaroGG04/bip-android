@@ -1,6 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_arrivals_title">Llegadas</string>
-    <string name="feature_arrivals_placeholder_title">Llegadas en tiempo real</string>
-    <string name="feature_arrivals_placeholder_body">Pronto podrás introducir un número de parada y ver cuándo llegan los próximos autobuses.</string>
+
+    <string name="feature_arrivals_search_label">Número de parada</string>
+    <string name="feature_arrivals_search_action">Buscar</string>
+
+    <string name="feature_arrivals_idle_title">Consulta una parada</string>
+    <string name="feature_arrivals_idle_body">Introduce el número que aparece en la parada para ver los próximos autobuses.</string>
+    <string name="feature_arrivals_loading">Cargando llegadas</string>
+    <string name="feature_arrivals_stop_header">Parada %1$s · %2$s</string>
+    <string name="feature_arrivals_empty_title">No hay autobuses previstos</string>
+    <string name="feature_arrivals_empty_body">Ahora mismo no se espera ningún autobús en esta parada.</string>
+
+    <string name="feature_arrivals_error_title">No se pueden mostrar las llegadas</string>
+    <string name="feature_arrivals_error_network">Sin conexión. Comprueba tu conexión a internet.</string>
+    <string name="feature_arrivals_error_not_found">La parada %1$s no existe.</string>
+    <string name="feature_arrivals_error_unauthorized">No se ha podido iniciar sesión en el servicio de EMT.</string>
+    <string name="feature_arrivals_error_server">El servicio de EMT no responde. Inténtalo más tarde.</string>
+    <string name="feature_arrivals_error_unknown">Algo ha ido mal. Inténtalo de nuevo.</string>
+    <string name="feature_arrivals_retry">Reintentar</string>
+    <string name="feature_arrivals_refresh_failed">No se pudo actualizar. Se muestran las últimas llegadas.</string>
+
+    <string name="feature_arrivals_eta_arriving">Llegando</string>
+    <string name="feature_arrivals_eta_minutes">%1$d min</string>
+    <string name="feature_arrivals_eta_beyond">+%1$d min</string>
+
+    <string name="feature_arrivals_card_description">Línea %1$s a %2$s, %3$s</string>
+    <string name="feature_arrivals_eta_arriving_description">está llegando</string>
+    <plurals name="feature_arrivals_eta_minutes_description">
+        <item quantity="one">llega en %1$d minuto</item>
+        <item quantity="many">llega en %1$d minutos</item>
+        <item quantity="other">llega en %1$d minutos</item>
+    </plurals>
+    <plurals name="feature_arrivals_eta_beyond_description">
+        <item quantity="one">llega en más de %1$d minuto</item>
+        <item quantity="many">llega en más de %1$d minutos</item>
+        <item quantity="other">llega en más de %1$d minutos</item>
+    </plurals>
 </resources>

@@ -1,40 +1,195 @@
 package com.alvarogg.bip.feature.arrivals
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alvarogg.bip.core.designsystem.component.BipMessage
 import com.alvarogg.bip.core.designsystem.component.BipTopAppBar
 import com.alvarogg.bip.core.designsystem.icon.BipIcons
-import com.alvarogg.bip.core.designsystem.theme.BipTheme
+import com.alvarogg.bip.core.model.DataError
+import com.alvarogg.bip.core.model.Stop
+import com.alvarogg.bip.feature.arrivals.component.ArrivalCard
+import com.alvarogg.bip.feature.arrivals.component.StopSearchBar
 
-// Placeholder screen: the real UI arrives in its roadmap step.
+/**
+ * Collects the state only while the screen is at least STARTED, which is what pauses the
+ * ViewModel's automatic refresh in the background.
+ */
 @Composable
-internal fun ArrivalsScreen(modifier: Modifier = Modifier) {
+internal fun ArrivalsScreen(
+    modifier: Modifier = Modifier,
+    viewModel: ArrivalsViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    ArrivalsScreen(
+        uiState = uiState,
+        onSearch = viewModel::onSearch,
+        onRefresh = viewModel::onRefresh,
+        onRefreshErrorShown = viewModel::onRefreshErrorShown,
+        modifier = modifier,
+    )
+}
+
+@Composable
+internal fun ArrivalsScreen(
+    uiState: ArrivalsUiState,
+    onSearch: (String) -> Unit,
+    onRefresh: () -> Unit,
+    onRefreshErrorShown: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val refreshFailedMessage = stringResource(R.string.feature_arrivals_refresh_failed)
+    val currentOnRefreshErrorShown by rememberUpdatedState(onRefreshErrorShown)
+    LaunchedEffect(uiState.refreshError) {
+        if (uiState.refreshError != null) {
+            snackbarHostState.showSnackbar(refreshFailedMessage)
+            currentOnRefreshErrorShown()
+        }
+    }
+
     Scaffold(
         modifier = modifier,
         topBar = { BipTopAppBar(title = stringResource(R.string.feature_arrivals_title)) },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        BipMessage(
-            title = stringResource(R.string.feature_arrivals_placeholder_title),
-            body = stringResource(R.string.feature_arrivals_placeholder_body),
-            icon = painterResource(BipIcons.BusOutlined),
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
+        ) {
+            StopSearchBar(
+                initialQuery = uiState.stopId.orEmpty(),
+                onSearch = onSearch,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            ArrivalsBody(
+                uiState = uiState,
+                onRefresh = onRefresh,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ArrivalsBody(
+    uiState: ArrivalsUiState,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (val content = uiState.content) {
+        ArrivalsContent.Idle -> BipMessage(
+            title = stringResource(R.string.feature_arrivals_idle_title),
+            body = stringResource(R.string.feature_arrivals_idle_body),
+            icon = painterResource(BipIcons.BusOutlined),
+            modifier = modifier,
+        )
+
+        ArrivalsContent.Loading -> {
+            val loading = stringResource(R.string.feature_arrivals_loading)
+            Box(modifier = modifier, contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.semantics { contentDescription = loading })
+            }
+        }
+
+        is ArrivalsContent.Success -> RefreshableList(uiState.isRefreshing, onRefresh, modifier) {
+            item { StopHeader(content.stop) }
+            items(content.arrivals) { arrival -> ArrivalCard(arrival) }
+        }
+
+        is ArrivalsContent.Empty -> RefreshableList(uiState.isRefreshing, onRefresh, modifier) {
+            item { StopHeader(content.stop) }
+            item {
+                BipMessage(
+                    title = stringResource(R.string.feature_arrivals_empty_title),
+                    body = stringResource(R.string.feature_arrivals_empty_body),
+                    icon = painterResource(BipIcons.BusOutlined),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+
+        is ArrivalsContent.Error -> BipMessage(
+            title = stringResource(R.string.feature_arrivals_error_title),
+            body = content.error.message(stopId = uiState.stopId),
+            icon = painterResource(BipIcons.BusOutlined),
+            modifier = modifier,
+            action = {
+                Button(onClick = onRefresh) { Text(stringResource(R.string.feature_arrivals_retry)) }
+            },
         )
     }
 }
 
-@Preview
+/** A list that can be pulled down to refresh; also used when empty so the pull still works. */
 @Composable
-private fun ArrivalsScreenPreview() {
-    BipTheme {
-        ArrivalsScreen()
+private fun RefreshableList(
+    isRefreshing: Boolean,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: LazyListScope.() -> Unit,
+) {
+    PullToRefreshBox(isRefreshing = isRefreshing, onRefresh = onRefresh, modifier = modifier) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content,
+        )
     }
+}
+
+@Composable
+private fun StopHeader(stop: Stop) {
+    Text(
+        text = stringResource(R.string.feature_arrivals_stop_header, stop.id, stop.name),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier
+            .padding(bottom = 4.dp)
+            .semantics { heading() },
+    )
+}
+
+@Composable
+private fun DataError.message(stopId: String?): String = when (this) {
+    DataError.NETWORK -> stringResource(R.string.feature_arrivals_error_network)
+    DataError.NOT_FOUND -> stringResource(R.string.feature_arrivals_error_not_found, stopId.orEmpty())
+    DataError.UNAUTHORIZED -> stringResource(R.string.feature_arrivals_error_unauthorized)
+    DataError.SERVER -> stringResource(R.string.feature_arrivals_error_server)
+    DataError.UNKNOWN -> stringResource(R.string.feature_arrivals_error_unknown)
 }
