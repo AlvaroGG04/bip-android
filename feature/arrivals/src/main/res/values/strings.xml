@@ -1,6 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_arrivals_title">Arrivals</string>
-    <string name="feature_arrivals_placeholder_title">Real-time arrivals</string>
-    <string name="feature_arrivals_placeholder_body">Soon you will be able to enter a stop number and see when the next buses arrive.</string>
+
+    <string name="feature_arrivals_search_label">Stop number</string>
+    <string name="feature_arrivals_search_action">Search</string>
+
+    <string name="feature_arrivals_idle_title">Check a stop</string>
+    <string name="feature_arrivals_idle_body">Enter the number shown on the stop sign to see the next buses.</string>
+    <string name="feature_arrivals_loading">Loading arrivals</string>
+    <string name="feature_arrivals_stop_header">Stop %1$s · %2$s</string>
+    <string name="feature_arrivals_empty_title">No buses expected</string>
+    <string name="feature_arrivals_empty_body">No bus is expected at this stop right now.</string>
+
+    <string name="feature_arrivals_error_title">Arrivals unavailable</string>
+    <string name="feature_arrivals_error_network">No connection. Check your internet connection.</string>
+    <string name="feature_arrivals_error_not_found">Stop %1$s does not exist.</string>
+    <string name="feature_arrivals_error_unauthorized">Could not sign in to the EMT service.</string>
+    <string name="feature_arrivals_error_server">The EMT service is not responding. Try again later.</string>
+    <string name="feature_arrivals_error_unknown">Something went wrong. Please try again.</string>
+    <string name="feature_arrivals_retry">Retry</string>
+    <string name="feature_arrivals_refresh_failed">Couldn\'t update. Showing the last arrivals.</string>
+
+    <string name="feature_arrivals_eta_arriving">Arriving</string>
+    <string name="feature_arrivals_eta_minutes">%1$d min</string>
+    <string name="feature_arrivals_eta_beyond">+%1$d min</string>
+
+    <!-- Screen reader text for a card, e.g. "Line 27 to PLAZA CASTILLA, arrives in 3 minutes". -->
+    <string name="feature_arrivals_card_description">Line %1$s to %2$s, %3$s</string>
+    <string name="feature_arrivals_eta_arriving_description">arriving now</string>
+    <plurals name="feature_arrivals_eta_minutes_description">
+        <item quantity="one">arrives in %1$d minute</item>
+        <item quantity="other">arrives in %1$d minutes</item>
+    </plurals>
+    <plurals name="feature_arrivals_eta_beyond_description">
+        <item quantity="one">arrives in more than %1$d minute</item>
+        <item quantity="other">arrives in more than %1$d minutes</item>
+    </plurals>
 </resources>
