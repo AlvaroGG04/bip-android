@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_arrivals_title">Llegadas</string>
+    <string name="feature_arrivals_placeholder_title">Llegadas en tiempo real</string>
+    <string name="feature_arrivals_placeholder_body">Pronto podrás introducir un número de parada y ver cuándo llegan los próximos autobuses.</string>
+</resources>

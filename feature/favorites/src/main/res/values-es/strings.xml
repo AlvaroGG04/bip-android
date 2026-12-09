@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_favorites_title">Favoritas</string>
+    <string name="feature_favorites_placeholder_title">Aún no tienes paradas favoritas</string>
+    <string name="feature_favorites_placeholder_body">Guarda las paradas que más usas para consultarlas rápido, incluso sin conexión.</string>
+</resources>

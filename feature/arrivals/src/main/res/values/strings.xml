@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_arrivals_title">Arrivals</string>
+    <string name="feature_arrivals_placeholder_title">Real-time arrivals</string>
+    <string name="feature_arrivals_placeholder_body">Soon you will be able to enter a stop number and see when the next buses arrive.</string>
+</resources>

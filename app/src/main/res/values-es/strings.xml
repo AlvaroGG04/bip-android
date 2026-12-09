@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_nearby">Cerca</string>
+    <string name="nav_arrivals">Llegadas</string>
+    <string name="nav_favorites">Favoritas</string>
+    <string name="nav_nfc">NFC</string>
+</resources>
