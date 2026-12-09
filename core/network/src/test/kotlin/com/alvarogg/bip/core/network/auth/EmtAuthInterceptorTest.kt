@@ -1,0 +1,121 @@
+package com.alvarogg.bip.core.network.auth
+
+import com.alvarogg.bip.core.network.JSON_MEDIA_TYPE
+import com.alvarogg.bip.core.network.auth.EmtAuthException.Reason
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Before
+import org.junit.Test
+
+class EmtAuthInterceptorTest {
+
+    private val server = MockWebServer()
+    private val sessionManager: EmtSessionManager = mockk()
+    private lateinit var client: OkHttpClient
+
+    @Before
+    fun setUp() {
+        server.start()
+        client = OkHttpClient.Builder()
+            .addInterceptor(EmtAuthInterceptor(sessionManager))
+            .build()
+        every { sessionManager.validToken() } returns "token-1"
+        every { sessionManager.refreshToken("token-1") } returns "token-2"
+    }
+
+    @After
+    fun tearDown() {
+        server.close()
+    }
+
+    @Test
+    fun `adds the access token header`() {
+        server.enqueue(MockResponse(body = OK_BODY))
+
+        execute(arrivalsRequest())
+
+        assertEquals("token-1", server.takeRequest().headers["accessToken"])
+        verify(exactly = 0) { sessionManager.refreshToken(any()) }
+    }
+
+    @Test
+    fun `renews the token and retries once when EMT answers code 80`() {
+        server.enqueue(MockResponse(body = TOKEN_NOT_FOUND_BODY))
+        server.enqueue(MockResponse(body = OK_BODY))
+
+        val body = execute(arrivalsRequest())
+
+        assertEquals(OK_BODY, body)
+        val first = server.takeRequest()
+        val retry = server.takeRequest()
+        assertEquals("token-1", first.headers["accessToken"])
+        assertEquals("token-2", retry.headers["accessToken"])
+        assertEquals(REQUEST_BODY, retry.body?.utf8()) // the POST body is sent again
+        verify(exactly = 1) { sessionManager.refreshToken("token-1") }
+    }
+
+    @Test
+    fun `returns the second code 80 instead of looping`() {
+        server.enqueue(MockResponse(body = TOKEN_NOT_FOUND_BODY))
+        server.enqueue(MockResponse(body = TOKEN_NOT_FOUND_BODY))
+
+        val body = execute(arrivalsRequest())
+
+        assertEquals(TOKEN_NOT_FOUND_BODY, body)
+        assertEquals(2, server.requestCount)
+        verify(exactly = 1) { sessionManager.refreshToken(any()) }
+    }
+
+    @Test
+    fun `does not renew the token for other EMT codes`() {
+        server.enqueue(MockResponse(code = 403, body = """{"code": "84", "data": []}"""))
+
+        execute(arrivalsRequest())
+
+        assertEquals(1, server.requestCount)
+        verify(exactly = 0) { sessionManager.refreshToken(any()) }
+    }
+
+    @Test
+    fun `passes non JSON answers through untouched`() {
+        server.enqueue(MockResponse(code = 502, body = "<html>Bad gateway</html>"))
+
+        val body = execute(arrivalsRequest())
+
+        assertEquals("<html>Bad gateway</html>", body)
+        verify(exactly = 0) { sessionManager.refreshToken(any()) }
+    }
+
+    @Test
+    fun `an auth failure reaches the caller as an IOException and nothing is sent`() {
+        every { sessionManager.validToken() } throws EmtAuthException(Reason.MISSING_CREDENTIALS)
+
+        assertThrows(EmtAuthException::class.java) { execute(arrivalsRequest()) }
+
+        assertEquals(0, server.requestCount)
+    }
+
+    private fun arrivalsRequest(): Request = Request.Builder()
+        .url(server.url("/v2/transport/busemtmad/stops/72/arrives/"))
+        .post(REQUEST_BODY.toRequestBody(JSON_MEDIA_TYPE))
+        .build()
+
+    private fun execute(request: Request): String = client.newCall(request).execute().use { it.body.string() }
+
+    private companion object {
+        const val REQUEST_BODY = """{"cultureInfo":"ES"}"""
+        const val OK_BODY = """{"code": "00", "data": []}"""
+
+        // Hand-made: the docs define code 80 ("Token not found") but give no example answer.
+        const val TOKEN_NOT_FOUND_BODY = """{"code": "80", "description": "", "data": []}"""
+    }
+}
