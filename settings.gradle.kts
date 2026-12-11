@@ -33,6 +33,7 @@ include(":core:data")
 include(":core:network")
 include(":core:database")
 include(":core:designsystem")
+include(":core:testing")
 
 include(":feature:nearby")
 include(":feature:arrivals")

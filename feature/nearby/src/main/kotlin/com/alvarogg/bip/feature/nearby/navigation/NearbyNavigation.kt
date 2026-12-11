@@ -13,8 +13,9 @@ data object NearbyRoute
 fun NavController.navigateToNearby(navOptions: NavOptions? = null) =
     navigate(route = NearbyRoute, navOptions = navOptions)
 
-fun NavGraphBuilder.nearbyScreen() {
+/** [onStopClick] opens the arrivals of the tapped stop; the app decides how to navigate. */
+fun NavGraphBuilder.nearbyScreen(onStopClick: (stopId: String) -> Unit) {
     composable<NearbyRoute> {
-        NearbyScreen()
+        NearbyScreen(onStopClick = onStopClick)
     }
 }

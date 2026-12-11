@@ -9,6 +9,7 @@ import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.DataResult
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopArrivals
+import com.alvarogg.bip.core.testing.MainDispatcherRule
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk

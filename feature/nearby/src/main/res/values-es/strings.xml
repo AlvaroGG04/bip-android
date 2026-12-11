@@ -1,6 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_nearby_title">Paradas cercanas</string>
-    <string name="feature_nearby_placeholder_title">Paradas a tu alrededor</string>
-    <string name="feature_nearby_placeholder_body">Pronto verás aquí las paradas de autobús cercanas a tu ubicación, en lista y en mapa.</string>
+
+    <string name="feature_nearby_permission_title">Encuentra las paradas cerca de ti</string>
+    <string name="feature_nearby_permission_body">Bip usa tu ubicación solo para buscar las paradas de autobús que tienes alrededor.</string>
+    <string name="feature_nearby_permission_rationale_title">Se necesita tu ubicación</string>
+    <string name="feature_nearby_permission_rationale_body">Sin tu ubicación Bip no puede saber qué paradas tienes cerca. Puedes seguir consultando cualquier parada por su número en Llegadas.</string>
+    <string name="feature_nearby_permission_settings_title">El permiso de ubicación está desactivado</string>
+    <string name="feature_nearby_permission_settings_body">Permite la ubicación para Bip en los ajustes de la app para ver las paradas cercanas.</string>
+    <string name="feature_nearby_permission_allow">Permitir ubicación</string>
+    <string name="feature_nearby_permission_open_settings">Abrir ajustes</string>
+
+    <string name="feature_nearby_location_disabled_title">La ubicación está desactivada</string>
+    <string name="feature_nearby_location_disabled_body">Activa la ubicación del dispositivo para encontrar las paradas cercanas.</string>
+    <string name="feature_nearby_location_disabled_action">Activar ubicación</string>
+
+    <string name="feature_nearby_locating">Buscando tu ubicación…</string>
+    <string name="feature_nearby_loading">Buscando paradas cercanas…</string>
+    <string name="feature_nearby_approximate">Ubicación aproximada: las distancias pueden no ser exactas.</string>
+
+    <string name="feature_nearby_empty_title">No hay paradas cerca</string>
+    <string name="feature_nearby_empty_body">No hay ninguna parada de autobús a menos de %1$d m de ti.</string>
+
+    <string name="feature_nearby_error_title">No se pueden mostrar las paradas</string>
+    <string name="feature_nearby_error_location">No se ha podido obtener tu ubicación. Comprueba que tienes cobertura e inténtalo de nuevo.</string>
+    <string name="feature_nearby_error_network">Sin conexión. Comprueba tu conexión a internet.</string>
+    <string name="feature_nearby_error_unauthorized">No se ha podido iniciar sesión en el servicio de EMT.</string>
+    <string name="feature_nearby_error_server">El servicio de EMT no responde. Inténtalo más tarde.</string>
+    <string name="feature_nearby_error_unknown">Algo ha ido mal. Inténtalo de nuevo.</string>
+    <string name="feature_nearby_retry">Reintentar</string>
+    <string name="feature_nearby_refresh_failed">No se pudo actualizar. Se muestran las últimas paradas.</string>
+
+    <string name="feature_nearby_stop_number">Parada %1$s</string>
+    <string name="feature_nearby_distance">%1$d m</string>
+    <string name="feature_nearby_more_lines">+%1$d</string>
+
+    <string name="feature_nearby_stop_description">%1$s, parada %2$s, %3$s, líneas %4$s</string>
+    <string name="feature_nearby_stop_description_no_lines">%1$s, parada %2$s, %3$s</string>
+    <plurals name="feature_nearby_distance_description">
+        <item quantity="one">a %1$d metro</item>
+        <item quantity="many">a %1$d metros</item>
+        <item quantity="other">a %1$d metros</item>
+    </plurals>
+    <string name="feature_nearby_open_arrivals">Ver llegadas</string>
 </resources>

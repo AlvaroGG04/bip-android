@@ -21,6 +21,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.util.Locale
 
 /** Checks the Retrofit declarations against what EMT expects on the wire. */
 class EmtApiTest {
@@ -84,6 +85,44 @@ class EmtApiTest {
             ),
             response,
         )
+    }
+
+    @Test
+    fun `getStopsAround sends the point and the radius in the path and reads the stops`() = runTest {
+        server.enqueue(
+            MockResponse(
+                body = """
+                    {"code": "00", "data": [{
+                      "stopId": 73, "stopName": "Cibeles", "metersToPoint": 57,
+                      "geometry": {"type": "Point", "coordinates": [-3.692800526964468, 40.420142475537524]},
+                      "lines": [{"label": "27", "nameA": "EMBAJADORES", "nameB": "PLAZA CASTILLA", "to": "A"}]
+                    }]}
+                """.trimIndent(),
+            ),
+        )
+
+        val response = api.getStopsAround(longitude = -3.692139136326868, latitude = 40.420268054530624, radiusMeters = 500)
+
+        val request = server.takeRequest()
+        assertEquals("GET", request.method)
+        assertEquals("/v2/transport/busemtmad/stops/arroundxy/-3.692139136326868/40.420268054530624/500/", request.target)
+        assertEquals("73", response.data.single().stopId)
+        assertEquals(57, response.data.single().metersToPoint)
+    }
+
+    @Test
+    fun `getStopsAround writes the coordinates with a dot even in a Spanish locale`() = runTest {
+        val previous = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("es-ES"))
+        try {
+            server.enqueue(MockResponse(body = """{"code": "00", "data": []}"""))
+
+            api.getStopsAround(longitude = -3.7, latitude = 40.4, radiusMeters = 500)
+
+            assertEquals("/v2/transport/busemtmad/stops/arroundxy/-3.7/40.4/500/", server.takeRequest().target)
+        } finally {
+            Locale.setDefault(previous)
+        }
     }
 
     @Test
