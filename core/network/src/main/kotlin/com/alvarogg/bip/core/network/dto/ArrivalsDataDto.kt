@@ -20,7 +20,7 @@ data class ArriveDto(
     @Serializable(with = EmtLenientStringSerializer::class)
     val line: String,
     val destination: String = "",
-    /** Seconds to arrival; [BEYOND_HORIZON_SECONDS] when the bus is too far to estimate. */
+    /** Seconds to arrival, or one of the codes below when EMT has no time for the bus. */
     val estimateArrive: Int? = null,
     /** Meters from the bus to the stop. */
     @SerialName("DistanceBus")
@@ -29,6 +29,12 @@ data class ArriveDto(
     companion object {
         /** More than 45 minutes away (90 for night lines), per the EMT docs. */
         const val BEYOND_HORIZON_SECONDS = 999_999
+
+        /**
+         * No estimate. Not in the EMT docs: seen live on 2026-12-11 on the second bus of night
+         * lines, 13 to 35 km from the stop.
+         */
+        const val NO_ESTIMATE_SECONDS = 888_888
     }
 }
 

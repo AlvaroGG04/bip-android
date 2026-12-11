@@ -1,0 +1,35 @@
+{
+  "code": "01",
+  "description": "Token extend  into control-cache Data recovered OK",
+  "datetime": "2026-12-11T01:11:08.481178",
+  "data": [
+    {
+      "nameApp": "bip-test-app",
+      "levelApp": 0,
+      "updatedAt": "2026-12-09T18:13:37.813000",
+      "userName": "bip-test-user",
+      "lastUpdate": {
+        "$date": 1796947868374
+      },
+      "idUser": "00000000-0000-4000-8000-0000000000a1",
+      "priv": "U",
+      "tokenSecExpiration": 86400,
+      "email": "user@example.com",
+      "tokenDteExpiration": {
+        "$date": 1797034268374
+      },
+      "flagAdvise": false,
+      "deviceId": null,
+      "modeSession": "app",
+      "deviceModel": "no_model",
+      "accessToken": "00000000-0000-4000-8000-000000000000",
+      "apiCounter": {
+        "current": 1,
+        "dailyUse": 250000,
+        "owner": 0,
+        "licenceUse": "Please mention EMT Madrid MobilityLabs as data source. Thank you and enjoy!"
+      },
+      "username": "bip-test-user"
+    }
+  ]
+}

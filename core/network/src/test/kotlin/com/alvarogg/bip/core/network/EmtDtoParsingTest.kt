@@ -14,11 +14,45 @@ import org.junit.Test
 class EmtDtoParsingTest {
 
     @Test
-    fun `reads the official login example`() {
+    fun `reads the live first login`() {
         val response = EmtJson.decodeFromString<EmtResponseDto<LoginDataDto>>(readFixture("login_success.json"))
 
         assertEquals(EmtCode.OK, response.code)
-        assertEquals(LoginDataDto(accessToken = FIXTURE_TOKEN, tokenSecExpiration = 984), response.data.single())
+        assertEquals(LoginDataDto(accessToken = FIXTURE_TOKEN, tokenSecExpiration = 86_400), response.data.single())
+    }
+
+    @Test
+    fun `reads the live repeated login, which extends the same token`() {
+        val response = EmtJson.decodeFromString<EmtResponseDto<LoginDataDto>>(readFixture("login_token_extended.json"))
+
+        assertEquals(EmtCode.TOKEN_EXTENDED, response.code)
+        assertEquals(LoginDataDto(accessToken = FIXTURE_TOKEN, tokenSecExpiration = 86_400), response.data.single())
+    }
+
+    @Test
+    fun `reads the live token rejection`() {
+        val response = EmtJson.decodeFromString<EmtResponseDto<ArrivalsDataDto>>(readFixture("arrivals_invalid_token.json"))
+
+        assertEquals(EmtCode.NOT_FOUND, response.code)
+        assertEquals(emptyList<ArrivalsDataDto>(), response.data)
+    }
+
+    @Test
+    fun `a description sent as a list of translations does not break the envelope`() {
+        // Envelope of the live answer for a stop that does not exist.
+        val json = """
+            {"code": "80",
+             "description": [{"ES": "Parada no disponible actualmente o inexistente"}, {"EN": "Bus Stop disabled or not exists"}],
+             "datetime": "2026-12-11T01:11:09.121272",
+             "data": [{"Arrive": [], "StopInfo": [], "ExtraInfo": [], "Incident": {}}]}
+        """.trimIndent()
+
+        val response = EmtJson.decodeFromString<EmtResponseDto<ArrivalsDataDto>>(json)
+
+        assertEquals(
+            EmtResponseDto(code = "80", datetime = "2026-12-11T01:11:09.121272", data = listOf(ArrivalsDataDto())),
+            response,
+        )
     }
 
     @Test

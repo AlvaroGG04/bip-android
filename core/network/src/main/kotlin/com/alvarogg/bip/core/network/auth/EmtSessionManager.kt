@@ -65,17 +65,14 @@ class EmtSessionManager @Inject constructor(
         return token
     }
 
-    /** [expiresAt] is null when EMT gave no lifetime: then only a code "80" renews the token. */
+    /** [expiresAt] is null when EMT gave no lifetime: then only an HTTP 401 renews the token. */
     private class Session(val token: String, val expiresAt: TimeMark?) {
         fun isExpiring(): Boolean = expiresAt?.hasPassedNow() == true
     }
 
     internal companion object {
-        /**
-         * "00" is the documented success code; "01" is assumed to be one too.
-         * PENDING: confirm against the live API once the MobilityLabs app is approved.
-         */
-        val LOGIN_SUCCESS_CODES = setOf(EmtCode.OK, EmtCode.LOGIN_OK_ASSUMED)
+        /** A new token ("00") or the current one with its lifetime renewed ("01"). */
+        val LOGIN_SUCCESS_CODES = setOf(EmtCode.OK, EmtCode.TOKEN_EXTENDED)
 
         /** Log in again this long before EMT's expiry, so no request races it. */
         val EXPIRY_MARGIN = 60.seconds

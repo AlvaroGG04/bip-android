@@ -10,7 +10,7 @@ import okhttp3.MediaType.Companion.toMediaType
 internal fun readFixture(name: String): String =
     checkNotNull(object {}.javaClass.getResource("/emt/$name")) { "Missing fixture emt/$name" }.readText()
 
-/** Fake token that replaces the real one in `login_success.json`. */
+/** Fake token that replaces the real one in both login fixtures (EMT returned the same token). */
 internal const val FIXTURE_TOKEN = "00000000-0000-4000-8000-000000000000"
 
 internal val JSON_MEDIA_TYPE = "application/json".toMediaType()
