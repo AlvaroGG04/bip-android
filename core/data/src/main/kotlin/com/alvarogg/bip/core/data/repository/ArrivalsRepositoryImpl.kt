@@ -14,13 +14,18 @@ import com.alvarogg.bip.core.network.dto.EmtResponseDto
 import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
 import java.io.IOException
+import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
 import java.time.Clock
 import java.time.LocalDate
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
-/** Arrivals from EMT MobilityLabs. Decides by EMT's `code` field, never by the HTTP status. */
+/**
+ * Arrivals from EMT MobilityLabs. A 2xx answer is decided by EMT's `code` field. A non-2xx one is
+ * decided by its HTTP status: 401 is a rejected token, which EMT also marks with code "80", the
+ * same code it uses with HTTP 200 for a stop that does not exist.
+ */
 internal class ArrivalsRepositoryImpl @Inject constructor(
     private val api: EmtApi,
     private val clock: Clock,
@@ -36,25 +41,22 @@ internal class ArrivalsRepositoryImpl @Inject constructor(
     } catch (e: IOException) {
         DataResult.Error(DataError.NETWORK, e)
     } catch (e: HttpException) {
-        // PENDING: if EMT sends code "80" with a non-2xx status, Retrofit throws here before the
-        // code is read, so this returns SERVER instead of UNAUTHORIZED. The interceptor still
-        // renews the token on that "80" (it reads the body whatever the status). Verify which
-        // HTTP status EMT uses with code "80" against the live API.
-        DataResult.Error(DataError.SERVER, e)
+        // EMT rejects a token with HTTP 401 (code "80"). Getting it here means the interceptor
+        // already logged in again and EMT still rejects the new token.
+        val error = if (e.code() == HTTP_UNAUTHORIZED) DataError.UNAUTHORIZED else DataError.SERVER
+        DataResult.Error(error, e)
     } catch (e: SerializationException) {
         DataResult.Error(DataError.SERVER, e)
     } catch (e: Exception) {
         DataResult.Error(DataError.UNKNOWN, e)
     }
 
+    /** Only 2xx answers get here, so code "80" is a stop that does not exist (see [EmtCode.NOT_FOUND]). */
     private fun EmtResponseDto<ArrivalsDataDto>.toResult(): DataResult<StopArrivals> = when (code) {
         EmtCode.OK -> data.firstOrNull()?.toStopArrivals()
             ?.let { DataResult.Success(it) }
-            // ASSUMPTION (unverified): EMT answers an unknown stop with "00" and no stop details.
-            // Confirm against the live API once the MobilityLabs app is approved.
-            ?: DataResult.Error(DataError.NOT_FOUND)
-        // The interceptor already renewed the token once and EMT still rejects it.
-        EmtCode.TOKEN_NOT_FOUND -> DataResult.Error(DataError.UNAUTHORIZED)
+            ?: DataResult.Error(DataError.SERVER, IllegalStateException("EMT code 00 without stop details"))
+        EmtCode.NOT_FOUND -> DataResult.Error(DataError.NOT_FOUND)
         else -> DataResult.Error(DataError.SERVER, IllegalStateException("Unexpected EMT code $code"))
     }
 }

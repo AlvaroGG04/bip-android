@@ -1,6 +1,7 @@
 package com.alvarogg.bip.core.data.repository
 
 import com.alvarogg.bip.core.data.arrivalsResponse
+import com.alvarogg.bip.core.data.liveUnknownStop
 import com.alvarogg.bip.core.data.officialArrivalsExample
 import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.DataResult
@@ -71,26 +72,30 @@ class ArrivalsRepositoryImplTest {
     }
 
     @Test
-    fun `unknown stop - code 00 without stop details - is NOT_FOUND (assumption to verify)`() = runTest {
-        coEvery { api.getArrivals("99999", any()) } returns arrivalsResponse("""{"code": "00", "data": []}""")
+    fun `unknown stop - live answer, code 80 with HTTP 200 - is NOT_FOUND`() = runTest {
+        coEvery { api.getArrivals("99999", any()) } returns liveUnknownStop()
 
         assertEquals(DataResult.Error(DataError.NOT_FOUND), repository.getStopArrivals("99999"))
     }
 
     @Test
-    fun `code 00 with buses but no stop details is NOT_FOUND too`() = runTest {
-        coEvery { api.getArrivals("99999", any()) } returns arrivalsResponse(
-            """{"code": "00", "data": [{"Arrive": [{"line": "27"}], "StopInfo": []}]}""",
+    fun `code 00 without stop details is an unexpected answer, so SERVER`() = runTest {
+        coEvery { api.getArrivals("72", any()) } returnsMany listOf(
+            arrivalsResponse("""{"code": "00", "data": []}"""),
+            arrivalsResponse("""{"code": "00", "data": [{"Arrive": [{"line": "27"}], "StopInfo": []}]}"""),
         )
 
-        assertEquals(DataResult.Error(DataError.NOT_FOUND), repository.getStopArrivals("99999"))
+        assertError(DataError.SERVER, repository.getStopArrivals("72"))
+        assertError(DataError.SERVER, repository.getStopArrivals("72"))
     }
 
     @Test
-    fun `token still rejected after the interceptor's retry is UNAUTHORIZED`() = runTest {
-        coEvery { api.getArrivals("62", any()) } returns arrivalsResponse("""{"code": "80", "data": []}""")
+    fun `token still rejected after the interceptor's retry - HTTP 401 - is UNAUTHORIZED`() = runTest {
+        // Body of the live answer to an unknown token (core/network fixture arrivals_invalid_token.json).
+        val rejection = """{"code": "80", "description": "Error, token not found in cache", "data": []}"""
+        coEvery { api.getArrivals("72", any()) } throws HttpException(Response.error<Any>(401, rejection.toResponseBody()))
 
-        assertEquals(DataResult.Error(DataError.UNAUTHORIZED), repository.getStopArrivals("62"))
+        assertError(DataError.UNAUTHORIZED, repository.getStopArrivals("72"))
     }
 
     @Test
