@@ -2,6 +2,7 @@ package com.alvarogg.bip.core.network.auth
 
 import com.alvarogg.bip.core.network.JSON_MEDIA_TYPE
 import com.alvarogg.bip.core.network.auth.EmtAuthException.Reason
+import com.alvarogg.bip.core.network.readFixture
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -48,12 +49,13 @@ class EmtAuthInterceptorTest {
     }
 
     @Test
-    fun `renews the token and retries once when EMT answers code 80`() {
-        server.enqueue(MockResponse(body = TOKEN_NOT_FOUND_BODY))
+    fun `renews the token and retries once when EMT rejects it with HTTP 401`() {
+        server.enqueue(MockResponse(code = 401, body = readFixture("arrivals_invalid_token.json")))
         server.enqueue(MockResponse(body = OK_BODY))
 
-        val body = execute(arrivalsRequest())
+        val (status, body) = execute(arrivalsRequest())
 
+        assertEquals(200, status)
         assertEquals(OK_BODY, body)
         val first = server.takeRequest()
         val retry = server.takeRequest()
@@ -64,19 +66,33 @@ class EmtAuthInterceptorTest {
     }
 
     @Test
-    fun `returns the second code 80 instead of looping`() {
-        server.enqueue(MockResponse(body = TOKEN_NOT_FOUND_BODY))
-        server.enqueue(MockResponse(body = TOKEN_NOT_FOUND_BODY))
+    fun `returns the second 401 instead of looping`() {
+        val rejection = readFixture("arrivals_invalid_token.json")
+        server.enqueue(MockResponse(code = 401, body = rejection))
+        server.enqueue(MockResponse(code = 401, body = rejection))
 
-        val body = execute(arrivalsRequest())
+        val (status, body) = execute(arrivalsRequest())
 
-        assertEquals(TOKEN_NOT_FOUND_BODY, body)
+        assertEquals(401, status)
+        assertEquals(rejection, body)
         assertEquals(2, server.requestCount)
         verify(exactly = 1) { sessionManager.refreshToken(any()) }
     }
 
     @Test
-    fun `does not renew the token for other EMT codes`() {
+    fun `an unknown stop - code 80 with HTTP 200 - is not a token problem`() {
+        server.enqueue(MockResponse(body = UNKNOWN_STOP_BODY))
+
+        val (status, body) = execute(arrivalsRequest())
+
+        assertEquals(200, status)
+        assertEquals(UNKNOWN_STOP_BODY, body)
+        assertEquals(1, server.requestCount)
+        verify(exactly = 0) { sessionManager.refreshToken(any()) }
+    }
+
+    @Test
+    fun `does not renew the token for other errors`() {
         server.enqueue(MockResponse(code = 403, body = """{"code": "84", "data": []}"""))
 
         execute(arrivalsRequest())
@@ -89,8 +105,9 @@ class EmtAuthInterceptorTest {
     fun `passes non JSON answers through untouched`() {
         server.enqueue(MockResponse(code = 502, body = "<html>Bad gateway</html>"))
 
-        val body = execute(arrivalsRequest())
+        val (status, body) = execute(arrivalsRequest())
 
+        assertEquals(502, status)
         assertEquals("<html>Bad gateway</html>", body)
         verify(exactly = 0) { sessionManager.refreshToken(any()) }
     }
@@ -109,13 +126,15 @@ class EmtAuthInterceptorTest {
         .post(REQUEST_BODY.toRequestBody(JSON_MEDIA_TYPE))
         .build()
 
-    private fun execute(request: Request): String = client.newCall(request).execute().use { it.body.string() }
+    /** HTTP status and body of the final answer. */
+    private fun execute(request: Request): Pair<Int, String> =
+        client.newCall(request).execute().use { it.code to it.body.string() }
 
     private companion object {
         const val REQUEST_BODY = """{"cultureInfo":"ES"}"""
         const val OK_BODY = """{"code": "00", "data": []}"""
 
-        // Hand-made: the docs define code 80 ("Token not found") but give no example answer.
-        const val TOKEN_NOT_FOUND_BODY = """{"code": "80", "description": "", "data": []}"""
+        // Live answer for stop 99999 (core/data fixture arrivals_unknown_stop.json), compacted.
+        const val UNKNOWN_STOP_BODY = """{"code": "80", "description": [{"ES": "Parada no disponible actualmente o inexistente"}, {"EN": "Bus Stop disabled or not exists"}], "data": [{"Arrive": [], "StopInfo": [], "ExtraInfo": [], "Incident": {}}]}"""
     }
 }
