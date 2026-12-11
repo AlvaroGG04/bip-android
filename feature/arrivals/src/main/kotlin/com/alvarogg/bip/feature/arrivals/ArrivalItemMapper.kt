@@ -1,24 +1,26 @@
 package com.alvarogg.bip.feature.arrivals
 
 import com.alvarogg.bip.core.model.Arrival
+import com.alvarogg.bip.core.model.ArrivalEstimate
 
 internal fun Arrival.toArrivalItem(): ArrivalItem = ArrivalItem(
     line = line,
     destination = destination,
-    eta = arrivalEta(secondsToArrival = secondsToArrival, line = line),
+    eta = arrivalEta(estimate = estimate, line = line),
 )
 
 /**
  * Under a minute is "arriving"; otherwise whole minutes rounded down (61-119 s is 1 min), so the
- * screen never promises more time than there is. No estimate means the bus is beyond EMT's
- * horizon: 45 minutes, or 90 for night lines (labelled "N1", "N2"...).
+ * screen never promises more time than there is. Beyond EMT's horizon means more than 45 minutes,
+ * or 90 for night lines (labelled "N1", "N2"...).
  */
-internal fun arrivalEta(secondsToArrival: Int?, line: String): ArrivalEta = when {
-    secondsToArrival == null -> ArrivalEta.BeyondHorizon(
+internal fun arrivalEta(estimate: ArrivalEstimate, line: String): ArrivalEta = when (estimate) {
+    is ArrivalEstimate.InSeconds ->
+        if (estimate.seconds < SECONDS_PER_MINUTE) ArrivalEta.Arriving else ArrivalEta.Minutes(estimate.seconds / SECONDS_PER_MINUTE)
+    ArrivalEstimate.BeyondHorizon -> ArrivalEta.BeyondHorizon(
         minutes = if (line.startsWith(NIGHT_LINE_PREFIX, ignoreCase = true)) NIGHT_HORIZON_MINUTES else DAY_HORIZON_MINUTES,
     )
-    secondsToArrival < SECONDS_PER_MINUTE -> ArrivalEta.Arriving
-    else -> ArrivalEta.Minutes(secondsToArrival / SECONDS_PER_MINUTE)
+    ArrivalEstimate.Unavailable -> ArrivalEta.NoEstimate
 }
 
 private const val SECONDS_PER_MINUTE = 60

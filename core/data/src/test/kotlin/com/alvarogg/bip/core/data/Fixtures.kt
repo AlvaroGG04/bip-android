@@ -19,6 +19,10 @@ internal fun arrivalsResponse(json: String): EmtResponseDto<ArrivalsDataDto> =
 internal fun officialArrivalsExample(): EmtResponseDto<ArrivalsDataDto> =
     arrivalsResponse(readFixture("arrivals_stop_62.json"))
 
+/** Live answer for stop 72 at 01:11: twelve night buses, four of them with code 888888. */
+internal fun liveArrivalsStop72(): EmtResponseDto<ArrivalsDataDto> =
+    arrivalsResponse(readFixture("arrivals_stop_72.json"))
+
 /** Live answer for stop 99999, which does not exist: code "80" with HTTP 200. */
 internal fun liveUnknownStop(): EmtResponseDto<ArrivalsDataDto> =
     arrivalsResponse(readFixture("arrivals_unknown_stop.json"))

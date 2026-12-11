@@ -24,9 +24,11 @@
     <string name="feature_arrivals_eta_arriving">Llegando</string>
     <string name="feature_arrivals_eta_minutes">%1$d min</string>
     <string name="feature_arrivals_eta_beyond">+%1$d min</string>
+    <string name="feature_arrivals_eta_no_estimate">Sin estimación</string>
 
     <string name="feature_arrivals_card_description">Línea %1$s a %2$s, %3$s</string>
     <string name="feature_arrivals_eta_arriving_description">está llegando</string>
+    <string name="feature_arrivals_eta_no_estimate_description">sin hora estimada</string>
     <plurals name="feature_arrivals_eta_minutes_description">
         <item quantity="one">llega en %1$d minuto</item>
         <item quantity="many">llega en %1$d minutos</item>

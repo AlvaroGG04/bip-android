@@ -13,9 +13,9 @@ import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.feature.arrivals.component.ArrivalCard
 
-// Fake data only: the EMT MobilityLabs app is still pending moderation.
+// Fake data shaped like real EMT answers: previews never call the API.
 
-private val previewStop = Stop(id = "72", name = "Cibeles-Casa de America")
+private val previewStop = Stop(id = "72", name = "Cibeles-Casa de América")
 
 private val previewArrivals = listOf(
     ArrivalItem(line = "27", destination = "PLAZA CASTILLA", eta = ArrivalEta.Arriving),
@@ -23,6 +23,7 @@ private val previewArrivals = listOf(
     ArrivalItem(line = "150", destination = "VIRGEN CORTIJO", eta = ArrivalEta.Minutes(12)),
     ArrivalItem(line = "27", destination = "PLAZA CASTILLA", eta = ArrivalEta.BeyondHorizon(45)),
     ArrivalItem(line = "N1", destination = "SANCHINARRO", eta = ArrivalEta.BeyondHorizon(90)),
+    ArrivalItem(line = "N22", destination = "BARRIO DE LA PAZ", eta = ArrivalEta.NoEstimate),
 )
 
 private val successState = ArrivalsUiState(

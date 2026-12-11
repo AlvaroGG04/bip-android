@@ -53,4 +53,7 @@ sealed interface ArrivalEta {
 
     /** Beyond EMT's estimation horizon: more than 45 minutes, or 90 for night lines. */
     data class BeyondHorizon(val minutes: Int) : ArrivalEta
+
+    /** EMT gives no time for this bus. */
+    data object NoEstimate : ArrivalEta
 }
