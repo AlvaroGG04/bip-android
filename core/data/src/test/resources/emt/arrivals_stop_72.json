@@ -1,0 +1,377 @@
+{
+  "code": "00",
+  "description": " Data recovered OK  (lapsed: 350 millsecs)",
+  "datetime": "2026-12-11T01:11:08.599417",
+  "data": [
+    {
+      "Arrive": [
+        {
+          "line": "N25",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "ALONSO MARTINEZ",
+          "deviation": 0,
+          "bus": 4914,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.6729498116681456,
+              40.400321698396006
+            ]
+          },
+          "estimateArrive": 968,
+          "DistanceBus": 3023,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N26",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "ALONSO MARTINEZ",
+          "deviation": 0,
+          "bus": 3540,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.7163184508006006,
+              40.397313317648965
+            ]
+          },
+          "estimateArrive": 1116,
+          "DistanceBus": 4038,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N22",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "BARRIO DE LA PAZ",
+          "deviation": 0,
+          "bus": 5746,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.696180050666687,
+              40.464697292344674
+            ]
+          },
+          "estimateArrive": 2034,
+          "DistanceBus": 5831,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N4",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "BARAJAS",
+          "deviation": 0,
+          "bus": 2487,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.6263680303121677,
+              40.45118703279699
+            ]
+          },
+          "estimateArrive": 2034,
+          "DistanceBus": 7329,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N24",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "LAS TABLAS",
+          "deviation": 0,
+          "bus": 2471,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.6864922904578785,
+              40.492106260195364
+            ]
+          },
+          "estimateArrive": 2034,
+          "DistanceBus": 9857,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N1",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "SANCHINARRO",
+          "deviation": 0,
+          "bus": 2446,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.6739228122958085,
+              40.467099501001634
+            ]
+          },
+          "estimateArrive": 2034,
+          "DistanceBus": 6321,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N25",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "ALONSO MARTINEZ",
+          "deviation": 0,
+          "bus": 4913,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.660691072821114,
+              40.39387889431495
+            ]
+          },
+          "estimateArrive": 3240,
+          "DistanceBus": 11642,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N26",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "ALONSO MARTINEZ",
+          "deviation": 0,
+          "bus": 3538,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.722585585642891,
+              40.39385088520076
+            ]
+          },
+          "estimateArrive": 3439,
+          "DistanceBus": 13540,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N22",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "BARRIO DE LA PAZ",
+          "deviation": 0,
+          "bus": 4856,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.711169462360797,
+              40.474533814177995
+            ]
+          },
+          "estimateArrive": 888888,
+          "DistanceBus": 12986,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N4",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "BARAJAS",
+          "deviation": 0,
+          "bus": 2488,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.5842677456943655,
+              40.45668683269634
+            ]
+          },
+          "estimateArrive": 888888,
+          "DistanceBus": 19291,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N24",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "LAS TABLAS",
+          "deviation": 0,
+          "bus": 2570,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.692158183546576,
+              40.419910946701954
+            ]
+          },
+          "estimateArrive": 888888,
+          "DistanceBus": 34565,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "N1",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "SANCHINARRO",
+          "deviation": 0,
+          "bus": 2497,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.6644073047701453,
+              40.4878030144137
+            ]
+          },
+          "estimateArrive": 888888,
+          "DistanceBus": 15128,
+          "positionTypeBus": "0"
+        }
+      ],
+      "StopInfo": [
+        {
+          "lines": [
+            {
+              "label": "14",
+              "line": "014",
+              "nameA": "CONDE DE CASAL",
+              "nameB": "PIO XII",
+              "metersFromHeader": 3321,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "150",
+              "line": "150",
+              "nameA": "SOL SEVILLA",
+              "nameB": "VIRGEN CORTIJO",
+              "metersFromHeader": 679,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "27",
+              "line": "027",
+              "nameA": "EMBAJADORES",
+              "nameB": "PLAZA CASTILLA",
+              "metersFromHeader": 2976,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "37",
+              "line": "037",
+              "nameA": "CUATRO CAMINOS",
+              "nameB": "PUENTE VALLECAS",
+              "metersFromHeader": 3622,
+              "to": "A",
+              "color": "0072ce"
+            },
+            {
+              "label": "45",
+              "line": "045",
+              "nameA": "LEGAZPI",
+              "nameB": "REINA VICTORIA",
+              "metersFromHeader": 3352,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "5",
+              "line": "005",
+              "nameA": "SOL SEVILLA",
+              "nameB": "CHAMARTIN",
+              "metersFromHeader": 679,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "53",
+              "line": "053",
+              "nameA": "SOL SEVILLA",
+              "nameB": "ARTURO SORIA",
+              "metersFromHeader": 776,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "C03",
+              "line": "363",
+              "nameA": "PUERTA DE TOLEDO",
+              "nameB": "ARGÜELLES",
+              "metersFromHeader": 3185,
+              "to": "B",
+              "color": "0072ce"
+            },
+            {
+              "label": "N1",
+              "line": "501",
+              "nameA": "CIBELES",
+              "nameB": "SANCHINARRO",
+              "metersFromHeader": 0,
+              "to": "B",
+              "color": "050505",
+              "forecolor": "f2fb02"
+            },
+            {
+              "label": "N22",
+              "line": "522",
+              "nameA": "CIBELES",
+              "nameB": "BARRIO DE LA PAZ",
+              "metersFromHeader": 0,
+              "to": "B",
+              "color": "050505",
+              "forecolor": "f2fb02"
+            },
+            {
+              "label": "N24",
+              "line": "524",
+              "nameA": "CIBELES",
+              "nameB": "LAS TABLAS",
+              "metersFromHeader": 0,
+              "to": "B",
+              "color": "050505",
+              "forecolor": "f2fb02"
+            },
+            {
+              "label": "N25",
+              "line": "525",
+              "nameA": "ALONSO MARTINEZ",
+              "nameB": "VILLA VALLECAS",
+              "metersFromHeader": 8503,
+              "to": "A",
+              "color": "050505",
+              "forecolor": "f2fb02"
+            },
+            {
+              "label": "N26",
+              "line": "526",
+              "nameA": "ALONSO MARTINEZ",
+              "nameB": "ALUCHE",
+              "metersFromHeader": 10286,
+              "to": "A",
+              "color": "050505",
+              "forecolor": "f2fb02"
+            },
+            {
+              "label": "N4",
+              "line": "504",
+              "nameA": "CIBELES",
+              "nameB": "BARAJAS",
+              "metersFromHeader": 0,
+              "to": "B",
+              "color": "050505",
+              "forecolor": "f2fb02"
+            }
+          ],
+          "stopId": "72",
+          "stopName": "Cibeles-Casa de América",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -3.692139136326868,
+              40.420268054530624
+            ]
+          },
+          "Direction": "Pº de Recoletos, 2 (Pza. de Cibeles)                   "
+        }
+      ],
+      "ExtraInfo": [],
+      "Incident": {}
+    }
+  ]
+}

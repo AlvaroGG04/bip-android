@@ -86,16 +86,21 @@ private fun EtaText(eta: ArrivalEta) {
         text = eta.label(),
         style = MaterialTheme.typography.titleMedium,
         fontWeight = if (arriving) FontWeight.Bold else null,
-        color = if (arriving) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+        color = when (eta) {
+            ArrivalEta.Arriving -> MaterialTheme.colorScheme.primary
+            ArrivalEta.NoEstimate -> MaterialTheme.colorScheme.onSurfaceVariant
+            else -> MaterialTheme.colorScheme.onSurface
+        },
     )
 }
 
-/** Short text on the card: "Arriving", "3 min", "+45 min". */
+/** Short text on the card: "Arriving", "3 min", "+45 min", "No estimate". */
 @Composable
 internal fun ArrivalEta.label(): String = when (this) {
     ArrivalEta.Arriving -> stringResource(R.string.feature_arrivals_eta_arriving)
     is ArrivalEta.Minutes -> stringResource(R.string.feature_arrivals_eta_minutes, minutes)
     is ArrivalEta.BeyondHorizon -> stringResource(R.string.feature_arrivals_eta_beyond, minutes)
+    ArrivalEta.NoEstimate -> stringResource(R.string.feature_arrivals_eta_no_estimate)
 }
 
 /** Full words for screen readers: "arrives in 3 minutes". */
@@ -106,4 +111,5 @@ private fun ArrivalEta.description(): String = when (this) {
         pluralStringResource(R.plurals.feature_arrivals_eta_minutes_description, minutes, minutes)
     is ArrivalEta.BeyondHorizon ->
         pluralStringResource(R.plurals.feature_arrivals_eta_beyond_description, minutes, minutes)
+    ArrivalEta.NoEstimate -> stringResource(R.string.feature_arrivals_eta_no_estimate_description)
 }

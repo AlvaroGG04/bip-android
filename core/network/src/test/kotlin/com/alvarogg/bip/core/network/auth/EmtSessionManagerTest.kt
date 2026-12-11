@@ -68,10 +68,22 @@ class EmtSessionManagerTest {
     }
 
     @Test
-    fun `accepts 01 as a login success code (assumption pending live confirmation)`() {
-        stubLogins(loginOk("token-1", code = "01"))
+    fun `a repeated login - code 01, token extended - is a success`() {
+        stubLogins(Response.success(readFixture("login_token_extended.json").asBody()))
 
-        assertEquals("token-1", sessionManager.validToken())
+        assertEquals(FIXTURE_TOKEN, sessionManager.validToken())
+    }
+
+    @Test
+    fun `keeps the token for the 24 hours EMT gives it, minus the margin`() {
+        stubLogins(Response.success(readFixture("login_success.json").asBody()), loginOk("token-2"))
+
+        sessionManager.validToken()
+        timeSource += 86_339.seconds
+        assertEquals(FIXTURE_TOKEN, sessionManager.validToken())
+
+        timeSource += 2.seconds // 86 400 s lifetime minus the 60 s margin has passed
+        assertEquals("token-2", sessionManager.validToken())
     }
 
     @Test
