@@ -1,7 +1,9 @@
 package com.alvarogg.bip.core.data.di
 
 import android.content.Context
-import com.alvarogg.bip.core.data.location.FusedLocationRepository
+import com.alvarogg.bip.core.data.location.DeviceLocationRepository
+import com.alvarogg.bip.core.data.location.DeviceLocationSource
+import com.alvarogg.bip.core.data.location.FusedLocationSource
 import com.alvarogg.bip.core.data.repository.ArrivalsRepositoryImpl
 import com.alvarogg.bip.core.data.repository.StopsRepositoryImpl
 import com.alvarogg.bip.core.domain.repository.ArrivalsRepository
@@ -28,7 +30,10 @@ internal abstract class DataModule {
     abstract fun stopsRepository(impl: StopsRepositoryImpl): StopsRepository
 
     @Binds
-    abstract fun locationRepository(impl: FusedLocationRepository): LocationRepository
+    abstract fun locationRepository(impl: DeviceLocationRepository): LocationRepository
+
+    @Binds
+    abstract fun deviceLocationSource(impl: FusedLocationSource): DeviceLocationSource
 
     companion object {
         /** Wall clock in the device time zone; tests use a fixed one. */
