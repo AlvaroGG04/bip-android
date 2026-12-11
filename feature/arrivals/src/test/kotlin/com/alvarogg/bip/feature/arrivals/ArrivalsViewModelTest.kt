@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.alvarogg.bip.core.domain.usecase.GetStopArrivalsUseCase
 import com.alvarogg.bip.core.model.Arrival
+import com.alvarogg.bip.core.model.ArrivalEstimate
 import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.DataResult
 import com.alvarogg.bip.core.model.Stop
@@ -36,9 +37,10 @@ class ArrivalsViewModelTest {
     private val arrivals72 = StopArrivals(
         stop = stop72,
         arrivals = listOf(
-            Arrival(line = "27", destination = "PLAZA CASTILLA", secondsToArrival = 30, distanceMeters = 100),
-            Arrival(line = "5", destination = "CHAMARTIN", secondsToArrival = 190, distanceMeters = 900),
-            Arrival(line = "N1", destination = "SANCHINARRO", secondsToArrival = null, distanceMeters = null),
+            Arrival(line = "27", destination = "PLAZA CASTILLA", estimate = ArrivalEstimate.InSeconds(30), distanceMeters = 100),
+            Arrival(line = "5", destination = "CHAMARTIN", estimate = ArrivalEstimate.InSeconds(190), distanceMeters = 900),
+            Arrival(line = "N1", destination = "SANCHINARRO", estimate = ArrivalEstimate.BeyondHorizon, distanceMeters = null),
+            Arrival(line = "N22", destination = "BARRIO DE LA PAZ", estimate = ArrivalEstimate.Unavailable, distanceMeters = 12986),
         ),
     )
     private val loading72 = ArrivalsUiState(stopId = "72", content = ArrivalsContent.Loading)
@@ -50,6 +52,7 @@ class ArrivalsViewModelTest {
                 ArrivalItem("27", "PLAZA CASTILLA", ArrivalEta.Arriving),
                 ArrivalItem("5", "CHAMARTIN", ArrivalEta.Minutes(3)),
                 ArrivalItem("N1", "SANCHINARRO", ArrivalEta.BeyondHorizon(90)),
+                ArrivalItem("N22", "BARRIO DE LA PAZ", ArrivalEta.NoEstimate),
             ),
         ),
     )

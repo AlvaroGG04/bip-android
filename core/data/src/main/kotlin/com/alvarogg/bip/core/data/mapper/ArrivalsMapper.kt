@@ -1,6 +1,7 @@
 package com.alvarogg.bip.core.data.mapper
 
 import com.alvarogg.bip.core.model.Arrival
+import com.alvarogg.bip.core.model.ArrivalEstimate
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopArrivals
 import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
@@ -19,13 +20,23 @@ internal fun ArrivalsDataDto.toStopArrivals(): StopArrivals? {
     )
 }
 
-/** EMT pads some texts with spaces and uses 999999 seconds for "too far to estimate". */
+/** EMT pads some texts with spaces. */
 internal fun ArriveDto.toArrival(): Arrival = Arrival(
     line = line.trim(),
     destination = destination.trim(),
-    secondsToArrival = estimateArrive?.takeIf { it in 0 until ArriveDto.BEYOND_HORIZON_SECONDS },
+    estimate = arrivalEstimate(estimateArrive),
     distanceMeters = distanceBus?.takeIf { it >= 0 },
 )
+
+/**
+ * EMT sends a code instead of a time when it has none: 999999 (documented, beyond the horizon) or
+ * 888888 (seen live, no estimate). A missing, negative or other out-of-range value is no estimate.
+ */
+private fun arrivalEstimate(seconds: Int?): ArrivalEstimate = when {
+    seconds == ArriveDto.BEYOND_HORIZON_SECONDS -> ArrivalEstimate.BeyondHorizon
+    seconds == null || seconds !in 0 until ArriveDto.NO_ESTIMATE_SECONDS -> ArrivalEstimate.Unavailable
+    else -> ArrivalEstimate.InSeconds(seconds)
+}
 
 /** Arrivals request for [date]: stop details and estimates, no incidents. */
 internal fun arrivalsRequest(date: LocalDate, locale: Locale): ArrivalsRequestDto = ArrivalsRequestDto(

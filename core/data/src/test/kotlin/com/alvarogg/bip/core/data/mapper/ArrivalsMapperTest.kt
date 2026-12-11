@@ -1,7 +1,9 @@
 package com.alvarogg.bip.core.data.mapper
 
+import com.alvarogg.bip.core.data.liveArrivalsStop72
 import com.alvarogg.bip.core.data.officialArrivalsExample
 import com.alvarogg.bip.core.model.Arrival
+import com.alvarogg.bip.core.model.ArrivalEstimate
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopArrivals
 import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
@@ -26,38 +28,68 @@ class ArrivalsMapperTest {
             result?.arrivals?.map { it.line },
         )
         assertEquals(
-            Arrival(line = "45", destination = "REINA VICTORIA", secondsToArrival = 71, distanceMeters = 363),
+            Arrival(line = "45", destination = "REINA VICTORIA", estimate = ArrivalEstimate.InSeconds(71), distanceMeters = 363),
             result?.arrivals?.first(),
         )
         assertEquals(
-            Arrival(line = "5", destination = "CHAMARTIN", secondsToArrival = 74, distanceMeters = 319),
+            Arrival(line = "5", destination = "CHAMARTIN", estimate = ArrivalEstimate.InSeconds(74), distanceMeters = 319),
             result?.arrivals?.get(1),
         )
     }
 
     @Test
-    fun `a bus beyond the estimation horizon has no estimate`() {
+    fun `maps the live answer of stop 72, night buses without estimate included`() {
+        val result = liveArrivalsStop72().data.single().toStopArrivals()
+
+        assertEquals(Stop(id = "72", name = "Cibeles-Casa de América"), result?.stop)
+        assertEquals(12, result?.arrivals?.size)
+        assertEquals(
+            Arrival(line = "N25", destination = "ALONSO MARTINEZ", estimate = ArrivalEstimate.InSeconds(968), distanceMeters = 3023),
+            result?.arrivals?.first(),
+        )
+        // The last four came with estimateArrive 888888.
+        assertEquals(
+            listOf(
+                Arrival(line = "N22", destination = "BARRIO DE LA PAZ", estimate = ArrivalEstimate.Unavailable, distanceMeters = 12986),
+                Arrival(line = "N4", destination = "BARAJAS", estimate = ArrivalEstimate.Unavailable, distanceMeters = 19291),
+                Arrival(line = "N24", destination = "LAS TABLAS", estimate = ArrivalEstimate.Unavailable, distanceMeters = 34565),
+                Arrival(line = "N1", destination = "SANCHINARRO", estimate = ArrivalEstimate.Unavailable, distanceMeters = 15128),
+            ),
+            result?.arrivals?.takeLast(4),
+        )
+    }
+
+    @Test
+    fun `999999 is beyond the estimation horizon`() {
         val arrival = ArriveDto(line = "N1", destination = "SANCHINARRO", estimateArrive = 999_999, distanceBus = 9000).toArrival()
 
-        assertNull(arrival.secondsToArrival)
+        assertEquals(ArrivalEstimate.BeyondHorizon, arrival.estimate)
         assertEquals(9000, arrival.distanceMeters)
     }
 
     @Test
-    fun `negative or missing figures become unknown`() {
-        assertEquals(
-            Arrival(line = "27", destination = "", secondsToArrival = null, distanceMeters = null),
-            ArriveDto(line = "27", estimateArrive = -1, distanceBus = -5).toArrival(),
-        )
-        assertEquals(
-            Arrival(line = "27", destination = "", secondsToArrival = null, distanceMeters = null),
-            ArriveDto(line = "27").toArrival(),
-        )
+    fun `888888 is no estimate`() {
+        val arrival = ArriveDto(line = "N22", destination = "BARRIO DE LA PAZ", estimateArrive = 888_888, distanceBus = 12986).toArrival()
+
+        assertEquals(ArrivalEstimate.Unavailable, arrival.estimate)
+        assertEquals(12986, arrival.distanceMeters)
+    }
+
+    @Test
+    fun `negative, missing or out of range figures become unknown`() {
+        val unknown = Arrival(line = "27", destination = "", estimate = ArrivalEstimate.Unavailable, distanceMeters = null)
+
+        assertEquals(unknown, ArriveDto(line = "27", estimateArrive = -1, distanceBus = -5).toArrival())
+        assertEquals(unknown, ArriveDto(line = "27").toArrival())
+        assertEquals(unknown, ArriveDto(line = "27", estimateArrive = 1_000_000).toArrival())
     }
 
     @Test
     fun `a bus at the stop has zero seconds left`() {
-        assertEquals(0, ArriveDto(line = "27", estimateArrive = 0, distanceBus = 0).toArrival().secondsToArrival)
+        assertEquals(
+            ArrivalEstimate.InSeconds(0),
+            ArriveDto(line = "27", estimateArrive = 0, distanceBus = 0).toArrival().estimate,
+        )
     }
 
     @Test
@@ -70,7 +102,9 @@ class ArrivalsMapperTest {
         assertEquals(
             StopArrivals(
                 stop = Stop(id = "72", name = "Cibeles-Casa de America"),
-                arrivals = listOf(Arrival(line = "27", destination = "PLAZA CASTILLA", secondsToArrival = 60, distanceMeters = 200)),
+                arrivals = listOf(
+                    Arrival(line = "27", destination = "PLAZA CASTILLA", estimate = ArrivalEstimate.InSeconds(60), distanceMeters = 200),
+                ),
             ),
             data.toStopArrivals(),
         )
