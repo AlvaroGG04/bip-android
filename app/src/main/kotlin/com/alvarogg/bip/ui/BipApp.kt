@@ -48,7 +48,7 @@ fun BipApp(
         },
     ) { innerPadding ->
         BipNavHost(
-            navController = appState.navController,
+            appState = appState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)

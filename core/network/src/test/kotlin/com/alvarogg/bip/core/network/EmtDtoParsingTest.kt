@@ -4,8 +4,11 @@ import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
 import com.alvarogg.bip.core.network.dto.ArrivalsRequestDto
 import com.alvarogg.bip.core.network.dto.ArriveDto
 import com.alvarogg.bip.core.network.dto.EmtResponseDto
+import com.alvarogg.bip.core.network.dto.GeometryDto
 import com.alvarogg.bip.core.network.dto.LoginDataDto
+import com.alvarogg.bip.core.network.dto.StopAroundDto
 import com.alvarogg.bip.core.network.dto.StopInfoDto
+import com.alvarogg.bip.core.network.dto.StopLineDto
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import org.junit.Assert.assertEquals
@@ -85,6 +88,39 @@ class EmtDtoParsingTest {
                 data = listOf(ArrivalsDataDto(arrivals = listOf(ArriveDto(line = "5")), stopInfo = emptyList())),
             ),
             response,
+        )
+    }
+
+    @Test
+    fun `reads a stop around a point as EMT sends it live`() {
+        // Stop 72 from the live answer (core/data fixture stops_around_cibeles.json), two lines kept.
+        val json = """
+            {"stopId": 72,
+             "geometry": {"type": "Point", "coordinates": [-3.692139136326868, 40.420268054530624]},
+             "stopName": "Cibeles-Casa de América",
+             "address": "Pº de Recoletos, 2 (Pza. de Cibeles)                   ",
+             "metersToPoint": 0,
+             "lines": [
+               {"line": "027", "label": "27", "nameA": "EMBAJADORES", "nameB": "PLAZA CASTILLA", "metersFromHeader": 2976, "to": "B"},
+               {"line": "525", "label": "N25", "nameA": "ALONSO MARTINEZ", "nameB": "VILLA VALLECAS", "metersFromHeader": 8503, "to": "A"}
+             ]}
+        """.trimIndent()
+
+        val stop = EmtJson.decodeFromString<StopAroundDto>(json)
+
+        assertEquals(
+            StopAroundDto(
+                stopId = "72",
+                stopName = "Cibeles-Casa de América",
+                address = "Pº de Recoletos, 2 (Pza. de Cibeles)                   ",
+                geometry = GeometryDto(type = "Point", coordinates = listOf(-3.692139136326868, 40.420268054530624)),
+                metersToPoint = 0,
+                lines = listOf(
+                    StopLineDto(label = "27", nameA = "EMBAJADORES", nameB = "PLAZA CASTILLA", to = "B"),
+                    StopLineDto(label = "N25", nameA = "ALONSO MARTINEZ", nameB = "VILLA VALLECAS", to = "A"),
+                ),
+            ),
+            stop,
         )
     }
 
