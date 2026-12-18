@@ -65,6 +65,39 @@ class GetNearbyStopsUseCaseTest {
     }
 
     @Test
+    fun `lines come in line order, each once, keeping the first direction`() = runTest {
+        // EMT's text order, with line 1 listed again for its other direction.
+        val stop = nearbyStop(
+            "69",
+            distance = 0,
+            lines = listOf(
+                StopLine("001", "MONCLOA"),
+                StopLine("1", "CRISTO REY"),
+                StopLine("146", "CALLAO"),
+                StopLine("15", "SOL SEVILLA"),
+                StopLine("2", "REINA VICTORIA"),
+                StopLine("N16", "LA PESETA"),
+                StopLine("1", "PROSPERIDAD"),
+            ),
+        )
+        coEvery { repository.getStopsAround(any(), any()) } returns DataResult.Success(listOf(stop))
+
+        val result = getNearbyStops(cibeles)
+
+        assertEquals(
+            listOf(
+                StopLine("1", "CRISTO REY"),
+                StopLine("001", "MONCLOA"),
+                StopLine("2", "REINA VICTORIA"),
+                StopLine("15", "SOL SEVILLA"),
+                StopLine("146", "CALLAO"),
+                StopLine("N16", "LA PESETA"),
+            ),
+            (result as DataResult.Success).data.single().lines,
+        )
+    }
+
+    @Test
     fun `no stops around is a success with an empty list`() = runTest {
         coEvery { repository.getStopsAround(any(), any()) } returns DataResult.Success(emptyList())
 

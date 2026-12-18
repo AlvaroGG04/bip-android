@@ -20,12 +20,12 @@ private val previewStops = listOf(
         name = "Cibeles-Casa de América",
         address = "Pº de Recoletos, 2 (Pza. de Cibeles)",
         distanceMeters = 0,
-        lines = listOf("14", "150", "27", "37", "45", "5", "53", "C03", "N1", "N22", "N24", "N25", "N26", "N4"),
+        lines = listOf("5", "14", "27", "37", "45", "53", "150", "C03", "N1", "N4", "N22", "N24", "N25", "N26"),
     ),
-    NearbyStopItem("73", "Cibeles", "Pº de Recoletos, 1", 57, listOf("14", "150", "27", "37", "45", "5", "C03")),
+    NearbyStopItem("73", "Cibeles", "Pº de Recoletos, 1", 57, listOf("5", "14", "27", "37", "45", "150", "C03")),
     NearbyStopItem("3729", "Cibeles", null, 175, listOf("N20", "N21")),
     NearbyStopItem("74", "Cibeles", "C/ Alcalá, 52", 185, listOf("34")),
-    NearbyStopItem("161", "Puerta de Alcalá", "C/ Alcalá, 47", 252, listOf("1", "146", "15", "2", "20", "51", "52", "74", "9")),
+    NearbyStopItem("161", "Puerta de Alcalá", "C/ Alcalá, 47", 252, listOf("1", "2", "9", "15", "20", "51", "52", "74", "146")),
 )
 
 private val successState = NearbyUiState(content = NearbyContent.Success(previewStops, isApproximate = false))

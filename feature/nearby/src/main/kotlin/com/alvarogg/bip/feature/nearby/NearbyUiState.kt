@@ -69,6 +69,6 @@ data class NearbyStopItem(
     val name: String,
     val address: String?,
     val distanceMeters: Int,
-    /** Line labels, each once, in EMT's order. */
+    /** Line labels, each once, in natural line order (1, 001, 2, 15, C1, N5…). */
     val lines: List<String>,
 )
