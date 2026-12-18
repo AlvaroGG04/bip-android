@@ -11,6 +11,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
+import com.alvarogg.bip.feature.arrivals.navigation.ArrivalsRoute
 import com.alvarogg.bip.feature.arrivals.navigation.navigateToArrivals
 import com.alvarogg.bip.feature.favorites.navigation.navigateToFavorites
 import com.alvarogg.bip.feature.nearby.navigation.navigateToNearby
@@ -36,19 +37,31 @@ class BipAppState(val navController: NavHostController) {
      * current one and restores the target's previous state.
      */
     fun navigateToTopLevelDestination(destination: TopLevelDestination) {
-        val options = navOptions {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        val options = tabNavOptions(restoreState = true)
         when (destination) {
             TopLevelDestination.NEARBY -> navController.navigateToNearby(options)
             TopLevelDestination.ARRIVALS -> navController.navigateToArrivals(navOptions = options)
             TopLevelDestination.FAVORITES -> navController.navigateToFavorites(options)
             TopLevelDestination.NFC -> navController.navigateToNfc(options)
         }
+    }
+
+    /**
+     * Opens the arrivals of [stopId] (e.g. a tap on a stop in Nearby) as a switch to the
+     * Arrivals tab: the current tab keeps its stack, so back or its tab returns to it.
+     */
+    fun navigateToStopArrivals(stopId: String) {
+        // Drop the Arrivals tab saved earlier (maybe another stop) so it is not restored.
+        navController.clearBackStack<ArrivalsRoute>()
+        navController.navigateToArrivals(stopId, tabNavOptions(restoreState = false))
+    }
+
+    private fun tabNavOptions(restoreState: Boolean) = navOptions {
+        popUpTo(navController.graph.findStartDestination().id) {
+            saveState = true
+        }
+        launchSingleTop = true
+        this.restoreState = restoreState
     }
 }
 
