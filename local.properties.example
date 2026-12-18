@@ -7,3 +7,8 @@ sdk.dir=/Users/you/Library/Android/sdk
 # EMT MobilityLabs credentials (free registration at https://mobilitylabs.emtmadrid.es).
 emt.clientId=
 emt.passKey=
+
+# Google Maps API key for the Nearby map (Google Cloud: enable "Maps SDK for Android", then restrict
+# the key to Android apps with package com.alvarogg.bip and your SHA-1). Optional: without it the
+# app shows the list only.
+maps.apiKey=

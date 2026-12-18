@@ -25,7 +25,7 @@ okhttp = "5.5.1"
 retrofit = "3.0.0"
 
 # Google Play services / Maps
-mapsCompose = "9.0.1"
+mapsCompose = "10.0.0"
 playServicesLocation = "21.4.0"
 
 # Testing
@@ -76,6 +76,7 @@ retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit
 retrofit-kotlinx-serialization = { module = "com.squareup.retrofit2:converter-kotlinx-serialization", version.ref = "retrofit" }
 
 maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
+maps-compose-utils = { module = "com.google.maps.android:maps-compose-utils", version.ref = "mapsCompose" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
 
 junit = { module = "junit:junit", version.ref = "junit" }

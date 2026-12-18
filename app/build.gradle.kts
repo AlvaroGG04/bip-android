@@ -1,16 +1,29 @@
+import com.alvarogg.bip.buildlogic.localSecret
+
 plugins {
     alias(libs.plugins.bip.android.application)
     alias(libs.plugins.bip.android.compose)
     alias(libs.plugins.bip.android.hilt)
 }
 
+// Google Maps key: local.properties (maps.apiKey) or, on CI, the MAPS_API_KEY environment variable.
+// Without it the app still builds and works, but hides the map and shows only the list.
+val mapsApiKey = localSecret("maps.apiKey", "MAPS_API_KEY")
+
 android {
     namespace = "com.alvarogg.bip"
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "com.alvarogg.bip"
         versionCode = 1
         versionName = "0.1.0"
+
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+        buildConfigField("boolean", "HAS_MAPS_KEY", mapsApiKey.isNotBlank().toString())
     }
 
     buildTypes {
