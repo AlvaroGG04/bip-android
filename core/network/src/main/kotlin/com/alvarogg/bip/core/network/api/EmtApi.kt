@@ -3,7 +3,9 @@ package com.alvarogg.bip.core.network.api
 import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
 import com.alvarogg.bip.core.network.dto.ArrivalsRequestDto
 import com.alvarogg.bip.core.network.dto.EmtResponseDto
+import com.alvarogg.bip.core.network.dto.StopAroundDto
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
 
@@ -16,4 +18,15 @@ interface EmtApi {
         @Path("stopId") stopId: String,
         @Body request: ArrivalsRequestDto,
     ): EmtResponseDto<ArrivalsDataDto>
+
+    /**
+     * Stops within [radiusMeters] of a point. The coordinates go into the path as
+     * `Double.toString()`, which always uses a dot, whatever the device language.
+     */
+    @GET("v2/transport/busemtmad/stops/arroundxy/{longitude}/{latitude}/{radius}/")
+    suspend fun getStopsAround(
+        @Path("longitude") longitude: Double,
+        @Path("latitude") latitude: Double,
+        @Path("radius") radiusMeters: Int,
+    ): EmtResponseDto<StopAroundDto>
 }

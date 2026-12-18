@@ -26,6 +26,9 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 add("implementation", libs.library("androidx-lifecycle-viewmodel-compose"))
                 add("implementation", libs.library("androidx-navigation-compose"))
                 add("implementation", libs.library("kotlinx-serialization-core"))
+
+                // ViewModel tests run on a test Main dispatcher (MainDispatcherRule).
+                add("testImplementation", project(":core:testing"))
             }
         }
     }

@@ -1,6 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_nearby_title">Nearby stops</string>
-    <string name="feature_nearby_placeholder_title">Stops around you</string>
-    <string name="feature_nearby_placeholder_body">Soon you will see the bus stops near your location here, as a list and on a map.</string>
+
+    <string name="feature_nearby_permission_title">Find the stops near you</string>
+    <string name="feature_nearby_permission_body">Bip uses your location only to look up the bus stops around you.</string>
+    <string name="feature_nearby_permission_rationale_title">Your location is needed</string>
+    <string name="feature_nearby_permission_rationale_body">Without your location Bip can\'t tell which stops are near you. You can still check any stop by its number in Arrivals.</string>
+    <string name="feature_nearby_permission_settings_title">Location permission is off</string>
+    <string name="feature_nearby_permission_settings_body">Allow location for Bip in the app settings to see the stops near you.</string>
+    <string name="feature_nearby_permission_allow">Allow location</string>
+    <string name="feature_nearby_permission_open_settings">Open settings</string>
+
+    <string name="feature_nearby_location_disabled_title">Location is off</string>
+    <string name="feature_nearby_location_disabled_body">Turn on location on your device to find the stops near you.</string>
+    <string name="feature_nearby_location_disabled_action">Turn on location</string>
+
+    <string name="feature_nearby_locating">Finding your location…</string>
+    <string name="feature_nearby_loading">Looking for nearby stops…</string>
+    <string name="feature_nearby_approximate">Approximate location: distances may not be exact.</string>
+
+    <string name="feature_nearby_empty_title">No stops nearby</string>
+    <string name="feature_nearby_empty_body">There are no bus stops within %1$d m of you.</string>
+
+    <string name="feature_nearby_error_title">Nearby stops unavailable</string>
+    <string name="feature_nearby_error_location">Couldn\'t get your location. Check that you have signal and try again.</string>
+    <string name="feature_nearby_error_network">No connection. Check your internet connection.</string>
+    <string name="feature_nearby_error_unauthorized">Could not sign in to the EMT service.</string>
+    <string name="feature_nearby_error_server">The EMT service is not responding. Try again later.</string>
+    <string name="feature_nearby_error_unknown">Something went wrong. Please try again.</string>
+    <string name="feature_nearby_retry">Retry</string>
+    <string name="feature_nearby_refresh_failed">Couldn\'t update. Showing the last stops.</string>
+
+    <string name="feature_nearby_stop_number">Stop %1$s</string>
+    <string name="feature_nearby_distance">%1$d m</string>
+    <string name="feature_nearby_more_lines">+%1$d</string>
+
+    <!-- Screen reader text for a stop, e.g. "Cibeles, stop 73, 57 meters away, lines 14, 27, 150". -->
+    <string name="feature_nearby_stop_description">%1$s, stop %2$s, %3$s, lines %4$s</string>
+    <string name="feature_nearby_stop_description_no_lines">%1$s, stop %2$s, %3$s</string>
+    <plurals name="feature_nearby_distance_description">
+        <item quantity="one">%1$d meter away</item>
+        <item quantity="other">%1$d meters away</item>
+    </plurals>
+    <string name="feature_nearby_open_arrivals">See arrivals</string>
 </resources>

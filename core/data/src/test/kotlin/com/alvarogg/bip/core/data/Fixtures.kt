@@ -3,6 +3,7 @@ package com.alvarogg.bip.core.data
 import com.alvarogg.bip.core.network.EmtJson
 import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
 import com.alvarogg.bip.core.network.dto.EmtResponseDto
+import com.alvarogg.bip.core.network.dto.StopAroundDto
 
 /**
  * Reads `src/test/resources/emt/[name]`: official EMT examples (api_data.json) or answers seen on
@@ -26,3 +27,15 @@ internal fun liveArrivalsStop72(): EmtResponseDto<ArrivalsDataDto> =
 /** Live answer for stop 99999, which does not exist: code "80" with HTTP 200. */
 internal fun liveUnknownStop(): EmtResponseDto<ArrivalsDataDto> =
     arrivalsResponse(readFixture("arrivals_unknown_stop.json"))
+
+/** Decodes a stops-around answer exactly as production does. */
+internal fun stopsAroundResponse(json: String): EmtResponseDto<StopAroundDto> =
+    EmtJson.decodeFromString(json)
+
+/** Live answer for 300 m around Cibeles (stop 72): thirteen stops, closest first. */
+internal fun liveStopsAroundCibeles(): EmtResponseDto<StopAroundDto> =
+    stopsAroundResponse(readFixture("stops_around_cibeles.json"))
+
+/** Live answer for 50 m around the middle of the Casa de Campo lake: code "01", no `data`. */
+internal fun liveStopsAroundNoStops(): EmtResponseDto<StopAroundDto> =
+    stopsAroundResponse(readFixture("stops_around_no_stops.json"))

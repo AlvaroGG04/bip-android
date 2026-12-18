@@ -1,4 +1,4 @@
-package com.alvarogg.bip.feature.arrivals
+package com.alvarogg.bip.core.testing
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
