@@ -6,10 +6,6 @@ import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopLine
 import com.alvarogg.bip.core.network.dto.StopAroundDto
 import com.alvarogg.bip.core.network.dto.StopLineDto
-import kotlin.math.asin
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.sqrt
 
 /**
  * Maps one stop of a stops-around answer; null when EMT sent no position for it, since a nearby
@@ -24,7 +20,7 @@ internal fun StopAroundDto.toNearbyStop(center: Coordinates): NearbyStop? {
         stop = Stop(id = stopId.trim(), name = stopName.trim()),
         address = address?.trim()?.takeIf { it.isNotEmpty() },
         coordinates = coordinates,
-        distanceMeters = metersToPoint?.takeIf { it >= 0 } ?: distanceMeters(center, coordinates),
+        distanceMeters = metersToPoint?.takeIf { it >= 0 } ?: center.distanceTo(coordinates),
         lines = lines.map { it.toStopLine() },
     )
 }
@@ -38,14 +34,4 @@ internal fun StopLineDto.toStopLine(): StopLine {
     return StopLine(label = label.trim(), destination = towards.trim().ifEmpty { other.trim() })
 }
 
-/** Great-circle (haversine) distance in whole meters, truncated like EMT's `metersToPoint`. */
-internal fun distanceMeters(from: Coordinates, to: Coordinates): Int {
-    val dLat = Math.toRadians(to.latitude - from.latitude)
-    val dLon = Math.toRadians(to.longitude - from.longitude)
-    val a = sin(dLat / 2) * sin(dLat / 2) +
-        cos(Math.toRadians(from.latitude)) * cos(Math.toRadians(to.latitude)) * sin(dLon / 2) * sin(dLon / 2)
-    return (2 * EARTH_RADIUS_METERS * asin(sqrt(a))).toInt()
-}
-
 private const val TERMINUS_A = "A"
-private const val EARTH_RADIUS_METERS = 6_371_000.0
