@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_nfc_title">NFC reader</string>
-    <string name="feature_nfc_placeholder_title">Read an NFC card</string>
-    <string name="feature_nfc_placeholder_body">Soon you will be able to hold a card to the back of your phone to see its technologies and identifier.</string>
+
+    <string name="feature_nfc_ready_title">Hold a card to your phone</string>
+    <string name="feature_nfc_ready_body">Place it on the back of the phone and keep it still for a moment.</string>
+    <string name="feature_nfc_lost_title">Card removed too soon</string>
+    <string name="feature_nfc_lost_body">Hold it to the phone again and keep it still until it is read.</string>
+    <string name="feature_nfc_disabled_title">NFC is off</string>
+    <string name="feature_nfc_disabled_body">Turn on NFC on your device to read cards.</string>
+    <string name="feature_nfc_disabled_action">Open NFC settings</string>
+    <string name="feature_nfc_unavailable_title">This device has no NFC</string>
+    <string name="feature_nfc_unavailable_body">Cards can\'t be read here. The rest of the app works as usual.</string>
+
+    <string name="feature_nfc_read_title">Card read</string>
+    <string name="feature_nfc_technologies">Technologies</string>
+    <string name="feature_nfc_uid">Identifier (UID)</string>
+    <string name="feature_nfc_uid_random">This identifier is random: the card makes up a new one each time.</string>
+    <string name="feature_nfc_ats">Historical bytes (ATS)</string>
+    <string name="feature_nfc_privacy">Bip doesn\'t read the content of the card or save its identifier.</string>
+
+    <string name="feature_nfc_history_title">History</string>
+    <!-- Date and time of the scan, then a short code that is the same for the same card. -->
+    <string name="feature_nfc_history_item">%1$s · code %2$s</string>
+    <string name="feature_nfc_history_clear">Clear</string>
+    <string name="feature_nfc_clear_title">Clear the history?</string>
+    <string name="feature_nfc_clear_body">All the scans will be deleted. This can\'t be undone.</string>
+    <string name="feature_nfc_clear_confirm">Clear history</string>
+    <string name="feature_nfc_clear_cancel">Cancel</string>
 </resources>

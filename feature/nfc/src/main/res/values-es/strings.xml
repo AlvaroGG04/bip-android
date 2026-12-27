@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_nfc_title">Lector NFC</string>
-    <string name="feature_nfc_placeholder_title">Lee una tarjeta NFC</string>
-    <string name="feature_nfc_placeholder_body">Pronto podrás acercar una tarjeta a la parte trasera del móvil para ver sus tecnologías e identificador.</string>
+
+    <string name="feature_nfc_ready_title">Acerca una tarjeta al móvil</string>
+    <string name="feature_nfc_ready_body">Ponla en la parte trasera del móvil y no la muevas durante un momento.</string>
+    <string name="feature_nfc_lost_title">Has retirado la tarjeta muy pronto</string>
+    <string name="feature_nfc_lost_body">Acércala otra vez y no la muevas hasta que se lea.</string>
+    <string name="feature_nfc_disabled_title">El NFC está desactivado</string>
+    <string name="feature_nfc_disabled_body">Activa el NFC del dispositivo para leer tarjetas.</string>
+    <string name="feature_nfc_disabled_action">Abrir ajustes de NFC</string>
+    <string name="feature_nfc_unavailable_title">Este dispositivo no tiene NFC</string>
+    <string name="feature_nfc_unavailable_body">Aquí no se pueden leer tarjetas. El resto de la app funciona igual.</string>
+
+    <string name="feature_nfc_read_title">Tarjeta leída</string>
+    <string name="feature_nfc_technologies">Tecnologías</string>
+    <string name="feature_nfc_uid">Identificador (UID)</string>
+    <string name="feature_nfc_uid_random">Este identificador es aleatorio: la tarjeta se inventa uno nuevo cada vez.</string>
+    <string name="feature_nfc_ats">Bytes históricos (ATS)</string>
+    <string name="feature_nfc_privacy">Bip no lee el contenido de la tarjeta ni guarda su identificador.</string>
+
+    <string name="feature_nfc_history_title">Historial</string>
+    <string name="feature_nfc_history_item">%1$s · código %2$s</string>
+    <string name="feature_nfc_history_clear">Borrar</string>
+    <string name="feature_nfc_clear_title">¿Borrar el historial?</string>
+    <string name="feature_nfc_clear_body">Se eliminarán todas las lecturas. No se puede deshacer.</string>
+    <string name="feature_nfc_clear_confirm">Borrar historial</string>
+    <string name="feature_nfc_clear_cancel">Cancelar</string>
 </resources>
