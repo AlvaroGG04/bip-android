@@ -42,6 +42,8 @@ data class ArrivalItem(
     val line: String,
     val destination: String,
     val eta: ArrivalEta,
+    /** Set only when the bus is close enough to follow it on the map. */
+    val followableBusId: String? = null,
 )
 
 /** When the bus arrives, already in the units the screen shows. */

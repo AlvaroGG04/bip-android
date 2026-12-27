@@ -16,8 +16,15 @@ data class ArrivalsRoute(val stopId: String? = null)
 fun NavController.navigateToArrivals(stopId: String? = null, navOptions: NavOptions? = null) =
     navigate(route = ArrivalsRoute(stopId), navOptions = navOptions)
 
-fun NavGraphBuilder.arrivalsScreen(topBarActions: @Composable RowScope.() -> Unit) {
+/** A bus the user wants to follow until [stopId]. */
+data class BusToFollow(val stopId: String, val busId: String, val line: String, val destination: String)
+
+/** @param onSeeOnMap Null when there is no map to show the bus on; then no button is shown. */
+fun NavGraphBuilder.arrivalsScreen(
+    onSeeOnMap: ((BusToFollow) -> Unit)?,
+    topBarActions: @Composable RowScope.() -> Unit,
+) {
     composable<ArrivalsRoute> {
-        ArrivalsScreen(topBarActions = topBarActions)
+        ArrivalsScreen(onSeeOnMap = onSeeOnMap, topBarActions = topBarActions)
     }
 }

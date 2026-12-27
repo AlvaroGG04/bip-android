@@ -126,6 +126,30 @@ class EmtApiTest {
     }
 
     @Test
+    fun `getLineRoute asks for the internal code and reads the streets of both directions`() = runTest {
+        server.enqueue(
+            MockResponse(
+                body = """
+                    {"code": "00", "data": {"label": "27", "line": "027", "itinerary": {
+                      "toA": {"type": "FeatureCollection", "features": [{"geometry": {
+                        "type": "MultiLineString", "coordinates": [[[-3.68, 40.46], [-3.69, 40.45]]]}}]},
+                      "toB": null
+                    }}}
+                """.trimIndent(),
+            ),
+        )
+
+        val itinerary = api.getLineRoute("027").data?.itinerary
+
+        assertEquals("/v1/transport/busemtmad/lines/027/route/", server.takeRequest().target)
+        assertEquals(
+            listOf(listOf(listOf(-3.68, 40.46), listOf(-3.69, 40.45))),
+            itinerary?.toA?.features?.single()?.geometry?.coordinates,
+        )
+        assertEquals(null, itinerary?.toB)
+    }
+
+    @Test
     fun `login sends the app credentials as headers to the v1 login path`() {
         server.enqueue(MockResponse(body = readFixture("login_success.json")))
 

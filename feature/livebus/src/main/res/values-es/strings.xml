@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_livebus_title">Autobús en el mapa</string>
+    <string name="feature_livebus_loading">Buscando el autobús</string>
+    <string name="feature_livebus_map_description">Mapa con la parada y el autobús</string>
+    <string name="feature_livebus_bus_marker">Autobús, posición estimada</string>
+
+    <string name="feature_livebus_stop">Hacia la parada %1$s</string>
+    <string name="feature_livebus_estimated">Posición estimada</string>
+    <string name="feature_livebus_meters">Faltan %1$d m</string>
+    <string name="feature_livebus_minutes">%1$d min</string>
+    <string name="feature_livebus_under_a_minute">Menos de 1 min</string>
+    <string name="feature_livebus_no_time">Sin hora estimada</string>
+    <plurals name="feature_livebus_updated">
+        <item quantity="one">Actualizado hace %1$d segundo</item>
+        <item quantity="many">Actualizado hace %1$d segundos</item>
+        <item quantity="other">Actualizado hace %1$d segundos</item>
+    </plurals>
+
+    <string name="feature_livebus_arrived">Ha llegado</string>
+    <string name="feature_livebus_waiting">Está en la cabecera de su línea y aún no ha salido.</string>
+    <string name="feature_livebus_left">EMT ha dejado de dar datos de este autobús. Puede que acabe de salir de la cabecera.</string>
+    <string name="feature_livebus_missing">EMT no da datos de este autobús ahora mismo. Puede que ya haya llegado.</string>
+    <string name="feature_livebus_gave_up">EMT ha dejado de dar datos de este autobús. Puede que ya haya llegado.</string>
+    <string name="feature_livebus_stale">No llegan datos nuevos. El autobús se queda en su última posición estimada.</string>
+    <string name="feature_livebus_update_failed">No se pudo actualizar. Se volverá a intentar.</string>
+    <string name="feature_livebus_no_route">No hay trazado de esta línea, así que no se puede situar el autobús en el mapa.</string>
+    <string name="feature_livebus_before_route">El autobús aún está demasiado lejos para situarlo en el mapa.</string>
+
+    <string name="feature_livebus_error_title">No se puede mostrar el autobús</string>
+    <string name="feature_livebus_error_network">Sin conexión. Comprueba tu conexión a internet.</string>
+    <string name="feature_livebus_error_unauthorized">No se ha podido iniciar sesión en el servicio de EMT.</string>
+    <string name="feature_livebus_error_other">El servicio de EMT no responde. Inténtalo más tarde.</string>
+    <string name="feature_livebus_retry">Reintentar</string>
+</resources>

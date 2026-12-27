@@ -2,11 +2,14 @@ package com.alvarogg.bip.core.data.mapper
 
 import com.alvarogg.bip.core.model.Arrival
 import com.alvarogg.bip.core.model.ArrivalEstimate
+import com.alvarogg.bip.core.model.RouteDirection
+import com.alvarogg.bip.core.model.RouteId
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopArrivals
 import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
 import com.alvarogg.bip.core.network.dto.ArrivalsRequestDto
 import com.alvarogg.bip.core.network.dto.ArriveDto
+import com.alvarogg.bip.core.network.dto.StopLineDto
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -16,17 +19,39 @@ internal fun ArrivalsDataDto.toStopArrivals(): StopArrivals? {
     val info = stopInfo.firstOrNull() ?: return null
     return StopArrivals(
         stop = Stop(id = info.stopId.trim(), name = info.stopName.trim()),
-        arrivals = arrivals.map { it.toArrival() },
+        arrivals = arrivals.map { it.toArrival(info.lines) },
+        coordinates = info.geometry?.toCoordinates(),
     )
 }
 
-/** EMT pads some texts with spaces. */
-internal fun ArriveDto.toArrival(): Arrival = Arrival(
+/** EMT pads some texts with spaces. [stopLines] are the lines of the stop, which know their route. */
+internal fun ArriveDto.toArrival(stopLines: List<StopLineDto> = emptyList()): Arrival = Arrival(
     line = line.trim(),
     destination = destination.trim(),
     estimate = arrivalEstimate(estimateArrive),
     distanceMeters = distanceBus?.takeIf { it >= 0 },
+    busId = bus?.trim()?.takeIf { it.isNotEmpty() },
+    routeId = routeId(stopLines),
 )
+
+/**
+ * The bus only has the public label, so its route comes from the line of the stop with that label.
+ * A stop at the end of a line lists it once per direction: then the destination decides, and if it
+ * does not, there is no route rather than a wrong one.
+ */
+private fun ArriveDto.routeId(stopLines: List<StopLineDto>): RouteId? {
+    val candidates = stopLines.filter { it.label.trim() == line.trim() }
+    val stopLine = candidates.singleOrNull()
+        ?: candidates.singleOrNull { it.toStopLine().destination.equals(destination.trim(), ignoreCase = true) }
+        ?: return null
+    val lineCode = stopLine.line?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val direction = when (stopLine.to.trim().uppercase(Locale.ROOT)) {
+        "A" -> RouteDirection.TO_A
+        "B" -> RouteDirection.TO_B
+        else -> return null
+    }
+    return RouteId(lineCode, direction)
+}
 
 /**
  * EMT sends a code instead of a time when it has none: 999999 (documented, beyond the horizon) or

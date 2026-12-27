@@ -12,8 +12,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
 import com.alvarogg.bip.feature.arrivals.navigation.ArrivalsRoute
+import com.alvarogg.bip.feature.arrivals.navigation.BusToFollow
 import com.alvarogg.bip.feature.arrivals.navigation.navigateToArrivals
 import com.alvarogg.bip.feature.favorites.navigation.navigateToFavorites
+import com.alvarogg.bip.feature.livebus.navigation.LiveBusRoute
+import com.alvarogg.bip.feature.livebus.navigation.navigateToLiveBus
 import com.alvarogg.bip.feature.nearby.navigation.navigateToNearby
 import com.alvarogg.bip.feature.nfc.navigation.navigateToNfc
 import com.alvarogg.bip.navigation.TopLevelDestination
@@ -57,6 +60,12 @@ class BipAppState(val navController: NavHostController) {
 
     /** On top of the current tab, from the menu of the top bar. */
     fun navigateToNfcReader() = navController.navigateToNfc(navOptions { launchSingleTop = true })
+
+    /** On top of the arrivals of its stop. */
+    fun navigateToLiveBus(bus: BusToFollow) = navController.navigateToLiveBus(
+        LiveBusRoute(stopId = bus.stopId, busId = bus.busId, line = bus.line, destination = bus.destination),
+        navOptions { launchSingleTop = true },
+    )
 
     /** Closes a screen opened on top of a tab. Two quick taps on the arrow close only that one. */
     fun navigateBack() {

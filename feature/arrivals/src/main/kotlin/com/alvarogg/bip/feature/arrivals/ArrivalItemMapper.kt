@@ -7,7 +7,13 @@ internal fun Arrival.toArrivalItem(): ArrivalItem = ArrivalItem(
     line = line,
     destination = destination,
     eta = arrivalEta(estimate = estimate, line = line),
+    followableBusId = busId.takeIf { estimate.isWithin(MAX_SECONDS_TO_FOLLOW) },
 )
+
+/** Buses this close can be followed on the map: further away, EMT's meters say too little. */
+internal const val MAX_SECONDS_TO_FOLLOW = 180
+
+private fun ArrivalEstimate.isWithin(maxSeconds: Int) = this is ArrivalEstimate.InSeconds && seconds <= maxSeconds
 
 /**
  * Under a minute is "arriving"; otherwise whole minutes rounded down (61-119 s is 1 min), so the

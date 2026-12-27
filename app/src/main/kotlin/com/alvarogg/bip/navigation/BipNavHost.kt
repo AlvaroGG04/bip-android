@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import com.alvarogg.bip.BuildConfig
 import com.alvarogg.bip.feature.arrivals.navigation.arrivalsScreen
 import com.alvarogg.bip.feature.favorites.navigation.favoritesScreen
+import com.alvarogg.bip.feature.livebus.navigation.liveBusScreen
 import com.alvarogg.bip.feature.nearby.navigation.NearbyRoute
 import com.alvarogg.bip.feature.nearby.navigation.nearbyScreen
 import com.alvarogg.bip.feature.nfc.navigation.nfcScreen
@@ -30,7 +31,11 @@ fun BipNavHost(
             onStopClick = appState::navigateToStopArrivals,
             topBarActions = menu,
         )
-        arrivalsScreen(topBarActions = menu)
+        arrivalsScreen(
+            onSeeOnMap = if (BuildConfig.HAS_MAPS_KEY) appState::navigateToLiveBus else null,
+            topBarActions = menu,
+        )
+        liveBusScreen(onBack = appState::navigateBack)
         favoritesScreen(onStopClick = appState::navigateToStopArrivals, topBarActions = menu)
         nfcScreen(onBack = appState::navigateBack)
     }

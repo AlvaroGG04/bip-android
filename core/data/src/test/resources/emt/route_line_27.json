@@ -1,0 +1,480 @@
+{
+ "code": "00",
+ "description": " Data recovered OK",
+ "data": {
+  "label": "27",
+  "line": "027",
+  "nameSectionA": "GLORIETA DE EMBAJADORES",
+  "nameSectionB": "PLAZA DE CASTILLA",
+  "itinerary": {
+   "toA": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 31143,
+       "name": "Plaza de Castilla",
+       "distance": -3,
+       "stroke-width": 5,
+       "stroke": "#66db7"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.68928,
+          40.46644
+         ],
+         [
+          -3.68937,
+          40.46645
+         ],
+         [
+          -3.68944,
+          40.46645
+         ],
+         [
+          -3.68951,
+          40.46644
+         ],
+         [
+          -3.68961,
+          40.46641
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 708,
+       "name": "Plaza de Castilla",
+       "distance": 26,
+       "stroke-width": 5,
+       "stroke": "#66db7"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.68961,
+          40.46641
+         ],
+         [
+          -3.68967,
+          40.46638
+         ],
+         [
+          -3.68974,
+          40.46634
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 709,
+       "name": "Plaza de Castilla",
+       "distance": 39,
+       "stroke-width": 5,
+       "stroke": "#66db7"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.68974,
+          40.46634
+         ],
+         [
+          -3.68979,
+          40.4663
+         ],
+         [
+          -3.68982,
+          40.46627
+         ],
+         [
+          -3.68985,
+          40.46622
+         ],
+         [
+          -3.68987,
+          40.46616
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 800,
+       "name": "Plaza de Castilla",
+       "distance": 63,
+       "stroke-width": 5,
+       "stroke": "#66db7"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.68987,
+          40.46616
+         ],
+         [
+          -3.68988,
+          40.46612
+         ],
+         [
+          -3.68988,
+          40.46607
+         ],
+         [
+          -3.68988,
+          40.46603
+         ],
+         [
+          -3.68987,
+          40.46598
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 684,
+       "name": "Plaza de Castilla",
+       "distance": 83,
+       "stroke-width": 5,
+       "stroke": "#66db7"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.68987,
+          40.46598
+         ],
+         [
+          -3.68986,
+          40.46592
+         ],
+         [
+          -3.68984,
+          40.46586
+         ],
+         [
+          -3.68982,
+          40.46582
+         ],
+         [
+          -3.6898,
+          40.46579
+         ],
+         [
+          -3.68976,
+          40.46574
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 715,
+       "name": "Plaza de Castilla",
+       "distance": 111,
+       "stroke-width": 5,
+       "stroke": "#66db7"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.68976,
+          40.46574
+         ],
+         [
+          -3.68971,
+          40.4657
+         ],
+         [
+          -3.68967,
+          40.46567
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "toB": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 31150,
+       "name": " ",
+       "distance": -46,
+       "stroke-width": 5,
+       "stroke": "#66d4a"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.70187,
+          40.40523
+         ],
+         [
+          -3.70206,
+          40.40527
+         ],
+         [
+          -3.70223,
+          40.40529
+         ],
+         [
+          -3.70237,
+          40.40529
+         ],
+         [
+          -3.70251,
+          40.40527
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 3467,
+       "name": "Glorieta de Embajadores",
+       "distance": 10,
+       "stroke-width": 5,
+       "stroke": "#66d4a"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.70251,
+          40.40527
+         ],
+         [
+          -3.7026,
+          40.4053
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 3468,
+       "name": "Glorieta de Embajadores",
+       "distance": 18,
+       "stroke-width": 5,
+       "stroke": "#66d4a"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.7026,
+          40.4053
+         ],
+         [
+          -3.70265,
+          40.40531
+         ],
+         [
+          -3.70271,
+          40.40532
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 3415,
+       "name": "Glorieta de Embajadores",
+       "distance": 28,
+       "stroke-width": 5,
+       "stroke": "#66d4a"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.70271,
+          40.40532
+         ],
+         [
+          -3.7028,
+          40.40532
+         ],
+         [
+          -3.70287,
+          40.40531
+         ],
+         [
+          -3.70294,
+          40.40528
+         ],
+         [
+          -3.70299,
+          40.40525
+         ],
+         [
+          -3.70304,
+          40.40522
+         ],
+         [
+          -3.70309,
+          40.40517
+         ],
+         [
+          -3.70312,
+          40.40512
+         ],
+         [
+          -3.70313,
+          40.40508
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 3444,
+       "name": "Glorieta de Embajadores",
+       "distance": 76,
+       "stroke-width": 5,
+       "stroke": "#66d4a"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.70313,
+          40.40508
+         ],
+         [
+          -3.70314,
+          40.40502
+         ],
+         [
+          -3.70313,
+          40.40496
+         ],
+         [
+          -3.7031,
+          40.40493
+         ],
+         [
+          -3.70305,
+          40.4049
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {
+       "id": 3446,
+       "name": " ",
+       "distance": 99,
+       "stroke-width": 5,
+       "stroke": "#66d4a"
+      },
+      "geometry": {
+       "type": "MultiLineString",
+       "coordinates": [
+        [
+         [
+          -3.70305,
+          40.4049
+         ],
+         [
+          -3.70244,
+          40.40507
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "stops": {
+   "toA": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "stopNum": 5602,
+       "stopName": "Plaza Castilla",
+       "distance": 0
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -3.689280155988338,
+        40.466632049347496
+       ]
+      }
+     }
+    ]
+   },
+   "toB": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {
+       "stopNum": 86,
+       "stopName": "Embajadores",
+       "distance": 0
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        -3.702411108527681,
+        40.405341220382475
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

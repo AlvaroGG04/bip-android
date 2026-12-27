@@ -27,6 +27,8 @@
     <string name="feature_arrivals_eta_beyond">+%1$d min</string>
     <string name="feature_arrivals_eta_no_estimate">No estimate</string>
 
+    <string name="feature_arrivals_see_on_map">See on the map</string>
+
     <!-- Screen reader text for a card, e.g. "Line 27 to PLAZA CASTILLA, arrives in 3 minutes". -->
     <string name="feature_arrivals_card_description">Line %1$s to %2$s, %3$s</string>
     <string name="feature_arrivals_eta_arriving_description">arriving now</string>

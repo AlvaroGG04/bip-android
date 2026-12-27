@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_livebus_title">Bus on the map</string>
+    <string name="feature_livebus_loading">Looking for the bus</string>
+    <string name="feature_livebus_map_description">Map with the stop and the bus</string>
+    <string name="feature_livebus_bus_marker">Bus, estimated position</string>
+
+    <string name="feature_livebus_stop">To stop %1$s</string>
+    <string name="feature_livebus_estimated">Estimated position</string>
+    <string name="feature_livebus_meters">%1$d m left</string>
+    <string name="feature_livebus_minutes">%1$d min</string>
+    <string name="feature_livebus_under_a_minute">Less than 1 min</string>
+    <string name="feature_livebus_no_time">No estimated time</string>
+    <plurals name="feature_livebus_updated">
+        <item quantity="one">Updated %1$d second ago</item>
+        <item quantity="other">Updated %1$d seconds ago</item>
+    </plurals>
+
+    <string name="feature_livebus_arrived">It has arrived</string>
+    <string name="feature_livebus_waiting">At the end of its line, it has not left yet.</string>
+    <string name="feature_livebus_left">EMT is no longer reporting this bus. It may have just left the end of its line.</string>
+    <string name="feature_livebus_missing">EMT is not reporting this bus right now. It may have already arrived.</string>
+    <string name="feature_livebus_gave_up">EMT is no longer reporting this bus. It may have already arrived.</string>
+    <string name="feature_livebus_stale">No new data. The bus stays at its last estimated position.</string>
+    <string name="feature_livebus_update_failed">Couldn\'t update. Trying again.</string>
+    <string name="feature_livebus_no_route">The route of this line is not available, so the bus can\'t be placed on the map.</string>
+    <string name="feature_livebus_before_route">The bus is still too far away to place it on the map.</string>
+
+    <string name="feature_livebus_error_title">Bus unavailable</string>
+    <string name="feature_livebus_error_network">No connection. Check your internet connection.</string>
+    <string name="feature_livebus_error_unauthorized">Could not sign in to the EMT service.</string>
+    <string name="feature_livebus_error_other">The EMT service is not responding. Try again later.</string>
+    <string name="feature_livebus_retry">Retry</string>
+</resources>

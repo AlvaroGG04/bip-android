@@ -27,6 +27,50 @@ Short notes on the choices that are not obvious from the code, and why they were
 - **The list is the accessible alternative to the map.** Markers have a name for screen readers, but
   the list gives each stop as a full sentence.
 
+## Live bus
+
+The position is **estimated** and the screen always says so. EMT has no usable GPS position, so the bus is
+placed on its route by the meters it has left. This was decided with measurements, not by assumption.
+
+**Why not the coordinates.** Each bus in the arrivals answer has a point, but the same point is repeated for
+about 240 s (10th percentile 240 s, 90th 250 s). In the last three minutes a bus shows one or two different
+points; one reached the stop with its point still 891 m away. Version 3 of the endpoint sends the same data,
+and no documented endpoint gives vehicle positions. The app does not even read that field.
+
+**What was measured instead.** On Sunday 27 December 2026, from 08:00 to 08:25, five stops were asked every
+10 s. The thresholds were written down before collecting the daytime data. In the last three minutes of the
+22 buses (11 lines) followed until they arrived:
+
+| Meters left (`DistanceBus`) | Threshold | Measured |
+| --- | --- | --- |
+| Change between two answers | more than 50 % | 100 % of 292 |
+| Go up | at most 15 %, median rise 50 m or less | 11 %, median 35 m, maximum 91 m |
+| Last value is 50 m or less | at least 80 % of buses | 82 % (18 of 22) |
+
+The last one passed narrowly: the other four buses vanished from the answers with 55, 80, 118 and 228 m left.
+Part of the change is EMT counting down at a constant speed between real positions, so changing often does not
+mean being exact. At night, with only four buses, the meters went up in 20 % of the answers and only three of
+the four ended near 0: that sample would not have passed. One Sunday morning is also not a weekday rush hour.
+
+What the app does with it:
+
+- **A rise of up to 100 m leaves the bus still**, just above the 91 m maximum. A bigger one puts it in the
+  new place at once. It is never animated backwards.
+- **The bus is always driving towards the last known place, never beyond it.** Each move lasts as long as the
+  refresh, 12 s. Without new answers it gets there and stops; after 30 s the screen says the data is old.
+- **0 m is not always an arrival.** A bus waiting at the end of its line also has 0 m, with minutes left. Less
+  than 0.5 m/s with over a minute left counts as waiting, and at the first stop of a line nothing arrives.
+- **A bus that vanishes with 100 m and 30 s or less has arrived.** Further away the screen says that EMT gives no
+  data and that it may have arrived. After two minutes without it, the app stops asking.
+- **Without the route there is no bus on the map**, only the stop, the meters and the time: there is nothing to
+  place it on.
+- **Routes are kept in Room for a week**, about 100 KB per line that is not downloaded each time. An old copy is
+  still used without a connection.
+- **The route comes from the stop's answer**, which has the internal code of each line and its direction. The
+  label is not enough: line "1" is `001` and line "001" is `361`.
+- **EMT allows 250,000 calls a day** for the whole app. Following a bus is 5 a minute, only while the screen is
+  visible, and the button appears only at three minutes or less.
+
 ## Favourites
 
 - **Only the stop's number and name are saved.** It is what both Nearby and Arrivals know, and

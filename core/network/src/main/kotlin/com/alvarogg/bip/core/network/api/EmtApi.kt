@@ -3,6 +3,7 @@ package com.alvarogg.bip.core.network.api
 import com.alvarogg.bip.core.network.dto.ArrivalsDataDto
 import com.alvarogg.bip.core.network.dto.ArrivalsRequestDto
 import com.alvarogg.bip.core.network.dto.EmtResponseDto
+import com.alvarogg.bip.core.network.dto.LineRouteResponseDto
 import com.alvarogg.bip.core.network.dto.StopAroundDto
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -29,4 +30,8 @@ interface EmtApi {
         @Path("latitude") latitude: Double,
         @Path("radius") radiusMeters: Int,
     ): EmtResponseDto<StopAroundDto>
+
+    /** Streets of a line in both directions, by its internal code ("027"). About 100 KB. */
+    @GET("v1/transport/busemtmad/lines/{lineCode}/route/")
+    suspend fun getLineRoute(@Path("lineCode") lineCode: String): LineRouteResponseDto
 }
