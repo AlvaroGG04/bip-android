@@ -16,6 +16,8 @@ data class NearbyUiState(
     val selectedStopId: String? = null,
     /** True while the stops of another area of the map are loading. */
     val isSearchingArea: Boolean = false,
+    /** Ids of the saved stops: their star is filled. */
+    val favoriteStopIds: Set<String> = emptySet(),
 )
 
 enum class NearbyViewMode { List, Map }

@@ -17,26 +17,33 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.alvarogg.bip.core.designsystem.component.BipFavoriteButton
 import com.alvarogg.bip.core.designsystem.component.BipLineBadge
 import com.alvarogg.bip.core.designsystem.component.BipLineBadgeSize
+import com.alvarogg.bip.core.designsystem.component.favoriteActionLabel
 import com.alvarogg.bip.feature.nearby.NearbyStopItem
 import com.alvarogg.bip.feature.nearby.R
 
 /**
  * One stop: name and distance, number and address (many stops share a name), and its lines.
- * Tapping it opens its arrivals. Screen readers hear it as one sentence and one action.
+ * Tapping it opens its arrivals. Screen readers hear it as one sentence and one action, with the
+ * star as an extra action.
  */
 @Composable
 internal fun NearbyStopCard(
     item: NearbyStopItem,
+    isFavorite: Boolean,
     onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val distance = pluralStringResource(R.plurals.feature_nearby_distance_description, item.distanceMeters, item.distanceMeters)
@@ -46,6 +53,7 @@ internal fun NearbyStopCard(
         stringResource(R.string.feature_nearby_stop_description, item.name, item.stopId, distance, item.lines.joinToString(", "))
     }
     val actionLabel = stringResource(R.string.feature_nearby_open_arrivals)
+    val favoriteLabel = favoriteActionLabel(isFavorite)
 
     Card(
         onClick = onClick,
@@ -55,9 +63,10 @@ internal fun NearbyStopCard(
                 contentDescription = description
                 role = Role.Button
                 onClick(label = actionLabel) { onClick(); true }
+                customActions = listOf(CustomAccessibilityAction(favoriteLabel) { onToggleFavorite(); true })
             },
     ) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Column(Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp, bottom = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = item.name,
@@ -72,6 +81,7 @@ internal fun NearbyStopCard(
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
+                BipFavoriteButton(isFavorite = isFavorite, onToggle = onToggleFavorite)
             }
             Text(
                 text = listOfNotNull(stringResource(R.string.feature_nearby_stop_number, item.stopId), item.address)

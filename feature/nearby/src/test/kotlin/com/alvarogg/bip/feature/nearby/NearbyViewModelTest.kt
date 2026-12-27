@@ -3,6 +3,7 @@ package com.alvarogg.bip.feature.nearby
 import app.cash.turbine.test
 import com.alvarogg.bip.core.domain.repository.LocationRepository
 import com.alvarogg.bip.core.domain.usecase.GetNearbyStopsUseCase
+import com.alvarogg.bip.core.domain.usecase.ToggleFavoriteStopUseCase
 import com.alvarogg.bip.core.model.Coordinates
 import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.DataResult
@@ -10,6 +11,7 @@ import com.alvarogg.bip.core.model.LocationResult
 import com.alvarogg.bip.core.model.NearbyStop
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopLine
+import com.alvarogg.bip.core.testing.FakeFavoritesRepository
 import com.alvarogg.bip.core.testing.MainDispatcherRule
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -21,6 +23,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import java.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class) // virtual time: runCurrent
@@ -31,7 +34,15 @@ class NearbyViewModelTest {
 
     private val locationRepository: LocationRepository = mockk()
     private val getNearbyStops: GetNearbyStopsUseCase = mockk()
-    private val viewModel by lazy { NearbyViewModel(locationRepository, getNearbyStops) }
+    private val favorites = FakeFavoritesRepository()
+    private val viewModel by lazy {
+        NearbyViewModel(
+            locationRepository = locationRepository,
+            getNearbyStops = getNearbyStops,
+            toggleFavoriteStop = ToggleFavoriteStopUseCase(favorites, Clock.systemUTC()),
+            favoritesRepository = favorites,
+        )
+    }
 
     private val cibeles = Coordinates(latitude = 40.420268, longitude = -3.692139)
     private val stops = listOf(
@@ -389,6 +400,29 @@ class NearbyViewModelTest {
             assertEquals(loaded.copy(isSearchingArea = true), awaitItem())
             assertEquals(loaded.copy(refreshError = NearbyError.Data(DataError.NETWORK)), awaitItem())
         }
+    }
+
+    @Test
+    fun `the star saves and removes a stop, and losing the permission keeps the favourites`() = runTest {
+        locationAnswers(found())
+        stopsAnswer(DataResult.Success(stops))
+
+        viewModel.uiState.test {
+            skipItems(1)
+            viewModel.onPermissionChecked(granted = true)
+            skipItems(3)
+
+            viewModel.onToggleFavorite(items[0])
+            assertEquals(loaded.copy(favoriteStopIds = setOf("72")), awaitItem())
+            viewModel.onToggleFavorite(items[1])
+            assertEquals(loaded.copy(favoriteStopIds = setOf("72", "73")), awaitItem())
+            viewModel.onToggleFavorite(items[0])
+            assertEquals(loaded.copy(favoriteStopIds = setOf("73")), awaitItem())
+
+            viewModel.onPermissionChecked(granted = false)
+            assertEquals(permissionRequired(PermissionPrompt.FirstTime).copy(favoriteStopIds = setOf("73")), awaitItem())
+        }
+        assertEquals(listOf(Stop("73", "Cibeles")), favorites.favorites.value.map { it.stop })
     }
 
     private val loadedMap get() = loaded.copy(viewMode = NearbyViewMode.Map)

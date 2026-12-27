@@ -2,11 +2,14 @@ package com.alvarogg.bip.feature.nearby
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alvarogg.bip.core.domain.repository.FavoritesRepository
 import com.alvarogg.bip.core.domain.repository.LocationRepository
 import com.alvarogg.bip.core.domain.usecase.GetNearbyStopsUseCase
+import com.alvarogg.bip.core.domain.usecase.ToggleFavoriteStopUseCase
 import com.alvarogg.bip.core.model.Coordinates
 import com.alvarogg.bip.core.model.DataResult
 import com.alvarogg.bip.core.model.LocationResult
+import com.alvarogg.bip.core.model.Stop
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,12 +27,27 @@ import javax.inject.Inject
 class NearbyViewModel @Inject constructor(
     private val locationRepository: LocationRepository,
     private val getNearbyStops: GetNearbyStopsUseCase,
+    private val toggleFavoriteStop: ToggleFavoriteStopUseCase,
+    favoritesRepository: FavoritesRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(NearbyUiState())
     val uiState: StateFlow<NearbyUiState> = _uiState.asStateFlow()
 
     private var loadJob: Job? = null
+
+    init {
+        viewModelScope.launch {
+            favoritesRepository.observeFavorites().collect { favorites ->
+                _uiState.update { state -> state.copy(favoriteStopIds = favorites.map { it.stop.id }.toSet()) }
+            }
+        }
+    }
+
+    /** The star of a stop, in the list or on the map's card. */
+    fun onToggleFavorite(item: NearbyStopItem) {
+        viewModelScope.launch { toggleFavoriteStop(Stop(id = item.stopId, name = item.name)) }
+    }
 
     /**
      * The screen checked the permission: when it first shows and every time it comes back, e.g.
@@ -83,7 +101,14 @@ class NearbyViewModel @Inject constructor(
 
     private fun showPermissionRequired(prompt: PermissionPrompt) {
         loadJob?.cancel()
-        _uiState.update { NearbyUiState(content = NearbyContent.PermissionRequired(prompt), viewMode = it.viewMode) }
+        // Starts over, except for what does not depend on the location.
+        _uiState.update {
+            NearbyUiState(
+                content = NearbyContent.PermissionRequired(prompt),
+                viewMode = it.viewMode,
+                favoriteStopIds = it.favoriteStopIds,
+            )
+        }
     }
 
     private fun load(manual: Boolean = false) {

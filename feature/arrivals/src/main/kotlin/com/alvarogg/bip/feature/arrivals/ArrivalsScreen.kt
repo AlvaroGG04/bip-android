@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alvarogg.bip.core.designsystem.component.BipFavoriteButton
 import com.alvarogg.bip.core.designsystem.component.BipMessage
 import com.alvarogg.bip.core.designsystem.component.BipTopAppBar
 import com.alvarogg.bip.core.designsystem.icon.BipIcons
@@ -56,6 +58,7 @@ internal fun ArrivalsScreen(
         onSearch = viewModel::onSearch,
         onRefresh = viewModel::onRefresh,
         onRefreshErrorShown = viewModel::onRefreshErrorShown,
+        onToggleFavorite = viewModel::onToggleFavorite,
         modifier = modifier,
     )
 }
@@ -66,6 +69,7 @@ internal fun ArrivalsScreen(
     onSearch: (String) -> Unit,
     onRefresh: () -> Unit,
     onRefreshErrorShown: () -> Unit,
+    onToggleFavorite: (Stop) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -98,6 +102,7 @@ internal fun ArrivalsScreen(
             ArrivalsBody(
                 uiState = uiState,
                 onRefresh = onRefresh,
+                onToggleFavorite = onToggleFavorite,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
@@ -110,6 +115,7 @@ internal fun ArrivalsScreen(
 private fun ArrivalsBody(
     uiState: ArrivalsUiState,
     onRefresh: () -> Unit,
+    onToggleFavorite: (Stop) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (val content = uiState.content) {
@@ -128,12 +134,12 @@ private fun ArrivalsBody(
         }
 
         is ArrivalsContent.Success -> RefreshableList(uiState.isRefreshing, onRefresh, modifier) {
-            item { StopHeader(content.stop) }
+            item { StopHeader(content.stop, content.stop.id in uiState.favoriteStopIds, onToggleFavorite) }
             items(content.arrivals) { arrival -> ArrivalCard(arrival) }
         }
 
         is ArrivalsContent.Empty -> RefreshableList(uiState.isRefreshing, onRefresh, modifier) {
-            item { StopHeader(content.stop) }
+            item { StopHeader(content.stop, content.stop.id in uiState.favoriteStopIds, onToggleFavorite) }
             item {
                 BipMessage(
                     title = stringResource(R.string.feature_arrivals_empty_title),
@@ -175,14 +181,17 @@ private fun RefreshableList(
 }
 
 @Composable
-private fun StopHeader(stop: Stop) {
-    Text(
-        text = stringResource(R.string.feature_arrivals_stop_header, stop.id, stop.name),
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier
-            .padding(bottom = 4.dp)
-            .semantics { heading() },
-    )
+private fun StopHeader(stop: Stop, isFavorite: Boolean, onToggleFavorite: (Stop) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = stringResource(R.string.feature_arrivals_stop_header, stop.id, stop.name),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() },
+        )
+        BipFavoriteButton(isFavorite = isFavorite, onToggle = { onToggleFavorite(stop) })
+    }
 }
 
 @Composable

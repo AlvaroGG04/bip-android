@@ -3,12 +3,15 @@ package com.alvarogg.bip.feature.arrivals
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.alvarogg.bip.core.domain.usecase.GetStopArrivalsUseCase
+import com.alvarogg.bip.core.domain.usecase.ToggleFavoriteStopUseCase
 import com.alvarogg.bip.core.model.Arrival
 import com.alvarogg.bip.core.model.ArrivalEstimate
 import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.DataResult
+import com.alvarogg.bip.core.model.FavoriteStop
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopArrivals
+import com.alvarogg.bip.core.testing.FakeFavoritesRepository
 import com.alvarogg.bip.core.testing.MainDispatcherRule
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -22,6 +25,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import java.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -33,6 +37,7 @@ class ArrivalsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val getStopArrivals: GetStopArrivalsUseCase = mockk()
+    private val favorites = FakeFavoritesRepository()
 
     private val stop72 = Stop(id = "72", name = "Cibeles-Casa de America")
     private val arrivals72 = StopArrivals(
@@ -126,7 +131,7 @@ class ArrivalsViewModelTest {
     fun `searching a stop trims it, loads it and saves it for process death`() = runTest {
         answerInOrder("72", DataResult.Success(arrivals72))
         val savedStateHandle = SavedStateHandle()
-        val viewModel = ArrivalsViewModel(getStopArrivals, savedStateHandle)
+        val viewModel = createViewModel(savedStateHandle)
 
         viewModel.uiState.test {
             assertEquals(ArrivalsUiState(), awaitItem())
@@ -278,10 +283,48 @@ class ArrivalsViewModelTest {
         }
     }
 
-    private fun createViewModel(stopId: String?) = ArrivalsViewModel(
+    @Test
+    fun `the star saves and removes the stop on screen`() = runTest {
+        answerInOrder("72", DataResult.Success(arrivals72))
+        val viewModel = createViewModel(stopId = "72")
+
+        viewModel.uiState.test {
+            skipItems(2)
+
+            viewModel.onToggleFavorite(stop72)
+            assertEquals(loaded72.copy(favoriteStopIds = setOf("72")), awaitItem())
+
+            viewModel.onToggleFavorite(stop72)
+            assertEquals(loaded72, awaitItem())
+        }
+    }
+
+    @Test
+    fun `searching another stop keeps knowing the favourites`() = runTest {
+        favorites.save(FavoriteStop(stop72, savedAtMillis = 0))
+        answerInOrder("72", DataResult.Success(arrivals72))
+        val viewModel = createViewModel(stopId = null)
+
+        viewModel.uiState.test {
+            skipItems(1)
+            assertEquals(ArrivalsUiState(favoriteStopIds = setOf("72")), awaitItem())
+
+            viewModel.onSearch("72")
+
+            assertEquals(loading72.copy(favoriteStopIds = setOf("72")), awaitItem())
+            assertEquals(loaded72.copy(favoriteStopIds = setOf("72")), awaitItem())
+        }
+    }
+
+    // Same key and value type-safe navigation stores for ArrivalsRoute(stopId).
+    private fun createViewModel(stopId: String?) =
+        createViewModel(SavedStateHandle(mapOf(ArrivalsViewModel.STOP_ID_KEY to stopId)))
+
+    private fun createViewModel(savedStateHandle: SavedStateHandle) = ArrivalsViewModel(
         getStopArrivals = getStopArrivals,
-        // Same key and value type-safe navigation stores for ArrivalsRoute(stopId).
-        savedStateHandle = SavedStateHandle(mapOf(ArrivalsViewModel.STOP_ID_KEY to stopId)),
+        toggleFavoriteStop = ToggleFavoriteStopUseCase(favorites, Clock.systemUTC()),
+        favoritesRepository = favorites,
+        savedStateHandle = savedStateHandle,
     )
 
     /** Each call takes [LOAD_TIME]; once the results run out, the last one repeats. */
