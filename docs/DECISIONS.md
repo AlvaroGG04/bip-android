@@ -55,3 +55,14 @@ Short notes on the choices that are not obvious from the code, and why they were
   that is an acceptable limit.
 - **Phones, IDs and bank cards often use a random UID.** The screen says so, because each scan of
   them looks like a different card in the history.
+
+## Privacy and polish
+
+- **No backup, on any Android version.** `dataExtractionRules` (12+) and `fullBackupContent` (older)
+  exclude everything: the NFC history, its salt and whatever may be added later. The favourites share
+  the database with the history, so they are not backed up either. The EMT token is only in memory.
+- **"Stop not found" has no retry button**, unlike the other errors: trying again cannot fix it.
+- **Large text:** messages scroll when they do not fit, and the tab names shrink instead of breaking
+  in the middle of a word. Checked at 200 % and in landscape.
+- **The launcher icon is one colour**, so the same drawable is the monochrome layer of themed icons.
+- **The home-screen widget is not in v1.** It is in the README's roadmap.

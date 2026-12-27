@@ -85,6 +85,7 @@ internal fun FavoritesScreen(
             FavoritesContent.Empty -> BipMessage(
                 title = stringResource(R.string.feature_favorites_empty_title),
                 body = stringResource(R.string.feature_favorites_empty_body),
+                fillsScreen = true,
                 icon = painterResource(BipIcons.StarOutlined),
                 modifier = bodyModifier,
             )
@@ -107,6 +108,7 @@ internal fun FavoritesScreen(
             FavoritesContent.Error -> BipMessage(
                 title = stringResource(R.string.feature_favorites_error_title),
                 body = stringResource(R.string.feature_favorites_error_body),
+                fillsScreen = true,
                 icon = painterResource(BipIcons.StarOutlined),
                 modifier = bodyModifier,
                 action = {

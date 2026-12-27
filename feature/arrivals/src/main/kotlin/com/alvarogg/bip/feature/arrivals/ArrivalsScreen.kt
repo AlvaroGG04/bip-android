@@ -123,6 +123,7 @@ private fun ArrivalsBody(
             title = stringResource(R.string.feature_arrivals_idle_title),
             body = stringResource(R.string.feature_arrivals_idle_body),
             icon = painterResource(BipIcons.BusOutlined),
+            fillsScreen = true,
             modifier = modifier,
         )
 
@@ -150,15 +151,24 @@ private fun ArrivalsBody(
             }
         }
 
-        is ArrivalsContent.Error -> BipMessage(
-            title = stringResource(R.string.feature_arrivals_error_title),
-            body = content.error.message(stopId = uiState.stopId),
-            icon = painterResource(BipIcons.BusOutlined),
-            modifier = modifier,
-            action = {
-                Button(onClick = onRefresh) { Text(stringResource(R.string.feature_arrivals_retry)) }
-            },
-        )
+        is ArrivalsContent.Error -> {
+            // Trying again cannot fix a stop that does not exist: the way out is the search field.
+            val isUnknownStop = content.error == DataError.NOT_FOUND
+            BipMessage(
+                title = stringResource(
+                    if (isUnknownStop) R.string.feature_arrivals_not_found_title else R.string.feature_arrivals_error_title,
+                ),
+                body = content.error.message(stopId = uiState.stopId),
+                icon = painterResource(BipIcons.BusOutlined),
+                fillsScreen = true,
+                modifier = modifier,
+                action = if (isUnknownStop) {
+                    null
+                } else {
+                    { Button(onClick = onRefresh) { Text(stringResource(R.string.feature_arrivals_retry)) } }
+                },
+            )
+        }
     }
 }
 

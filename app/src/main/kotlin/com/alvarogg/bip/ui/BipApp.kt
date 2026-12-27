@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -13,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import com.alvarogg.bip.navigation.BipNavHost
 
 @Composable
@@ -41,7 +44,17 @@ fun BipApp(
                                 contentDescription = null,
                             )
                         },
-                        label = { Text(stringResource(destination.labelRes)) },
+                        label = {
+                            // With large text the four labels do not fit: shrink instead of breaking the word.
+                            Text(
+                                text = stringResource(destination.labelRes),
+                                autoSize = TextAutoSize.StepBased(
+                                    minFontSize = 6.sp,
+                                    maxFontSize = MaterialTheme.typography.labelMedium.fontSize,
+                                ),
+                                maxLines = 1,
+                            )
+                        },
                     )
                 }
             }
