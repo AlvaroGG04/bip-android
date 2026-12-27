@@ -3,6 +3,7 @@ package com.alvarogg.bip.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
+import com.alvarogg.bip.BuildConfig
 import com.alvarogg.bip.feature.arrivals.navigation.arrivalsScreen
 import com.alvarogg.bip.feature.favorites.navigation.favoritesScreen
 import com.alvarogg.bip.feature.nearby.navigation.NearbyRoute
@@ -21,7 +22,7 @@ fun BipNavHost(
         modifier = modifier,
     ) {
         // A stop opens in the Arrivals tab; Nearby keeps its own stack to come back to.
-        nearbyScreen(onStopClick = appState::navigateToStopArrivals)
+        nearbyScreen(isMapAvailable = BuildConfig.HAS_MAPS_KEY, onStopClick = appState::navigateToStopArrivals)
         arrivalsScreen()
         favoritesScreen()
         nfcScreen()

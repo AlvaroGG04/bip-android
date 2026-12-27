@@ -11,6 +11,7 @@ import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+import java.util.Properties
 
 /** SDK levels and JVM target shared by every module. */
 internal object BipBuildConfig {
@@ -44,4 +45,18 @@ internal fun Project.addUnitTestDependencies() {
         add("testImplementation", libs.library("mockk"))
         add("testImplementation", libs.library("turbine"))
     }
+}
+
+/**
+ * A secret for the build, e.g. an API key: from local.properties (git-ignored) or, on CI, from the
+ * [envKey] environment variable. Empty when missing, so the project still builds without it.
+ */
+fun Project.localSecret(propertyKey: String, envKey: String): String {
+    val localProperties = Properties()
+    providers.fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+        .asText.orNull
+        ?.let { localProperties.load(it.reader()) }
+    return localProperties.getProperty(propertyKey)
+        ?: providers.environmentVariable(envKey).orNull
+        ?: ""
 }

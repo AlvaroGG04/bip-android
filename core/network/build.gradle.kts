@@ -1,23 +1,10 @@
-import java.util.Properties
+import com.alvarogg.bip.buildlogic.localSecret
 
 plugins {
     alias(libs.plugins.bip.android.library)
     alias(libs.plugins.bip.android.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
-
-// EMT MobilityLabs credentials come from local.properties (git-ignored) or, on CI,
-// from environment variables. They are empty when missing so the project still builds.
-val localProperties = Properties().apply {
-    providers.fileContents(rootProject.layout.projectDirectory.file("local.properties"))
-        .asText.orNull
-        ?.let { load(it.reader()) }
-}
-
-fun secret(propertyKey: String, envKey: String): String =
-    localProperties.getProperty(propertyKey)
-        ?: providers.environmentVariable(envKey).orNull
-        ?: ""
 
 android {
     namespace = "com.alvarogg.bip.core.network"
@@ -27,8 +14,10 @@ android {
     }
 
     defaultConfig {
-        buildConfigField("String", "EMT_CLIENT_ID", "\"${secret("emt.clientId", "EMT_CLIENT_ID")}\"")
-        buildConfigField("String", "EMT_PASS_KEY", "\"${secret("emt.passKey", "EMT_PASS_KEY")}\"")
+        // EMT MobilityLabs credentials: local.properties or, on CI, environment variables.
+        // Empty when missing, so the project still builds.
+        buildConfigField("String", "EMT_CLIENT_ID", "\"${localSecret("emt.clientId", "EMT_CLIENT_ID")}\"")
+        buildConfigField("String", "EMT_PASS_KEY", "\"${localSecret("emt.passKey", "EMT_PASS_KEY")}\"")
     }
 }
 

@@ -39,12 +39,14 @@ class NearbyViewModelTest {
         NearbyStop(Stop("73", "Cibeles"), null, cibeles, 57, listOf(StopLine("27", "EMBAJADORES"), StopLine("N25", "VILLA VALLECAS"))),
     )
     private val items = listOf(
-        NearbyStopItem("72", "Cibeles-Casa de América", "Pº de Recoletos, 2", 0, listOf("27")),
-        NearbyStopItem("73", "Cibeles", null, 57, listOf("27", "N25")),
+        NearbyStopItem("72", "Cibeles-Casa de América", "Pº de Recoletos, 2", cibeles, 0, listOf("27")),
+        NearbyStopItem("73", "Cibeles", null, cibeles, 57, listOf("27", "N25")),
     )
+    private val aroundUser = SearchArea(center = cibeles, userLocation = cibeles, isApproximate = false)
+    private val atocha = Coordinates(latitude = 40.408, longitude = -3.6925)
     private val locating = NearbyUiState(content = NearbyContent.Locating)
     private val loading = NearbyUiState(content = NearbyContent.Loading)
-    private val loaded = NearbyUiState(content = NearbyContent.Success(items, isApproximate = false))
+    private val loaded = NearbyUiState(content = NearbyContent.Success(items, aroundUser))
 
     @Test
     fun `shows nothing until the screen has checked the permission`() = runTest {
@@ -80,7 +82,7 @@ class NearbyViewModelTest {
             assertEquals(loading, awaitItem())
             assertEquals(loaded, awaitItem())
         }
-        coVerify(exactly = 1) { getNearbyStops(cibeles) }
+        coVerify(exactly = 1) { getNearbyStops(cibeles, cibeles) }
     }
 
     @Test
@@ -206,7 +208,7 @@ class NearbyViewModelTest {
             viewModel.onPermissionChecked(granted = true)
             skipItems(2)
 
-            assertEquals(NearbyUiState(content = NearbyContent.Empty(isApproximate = false)), awaitItem())
+            assertEquals(NearbyUiState(content = NearbyContent.Empty(aroundUser)), awaitItem())
         }
     }
 
@@ -220,7 +222,7 @@ class NearbyViewModelTest {
             viewModel.onPermissionChecked(granted = true)
             skipItems(2)
 
-            assertEquals(NearbyUiState(content = NearbyContent.Success(items, isApproximate = true)), awaitItem())
+            assertEquals(NearbyUiState(content = NearbyContent.Success(items, aroundUser.copy(isApproximate = true))), awaitItem())
         }
     }
 
@@ -285,7 +287,7 @@ class NearbyViewModelTest {
             viewModel.onRefresh()
 
             assertEquals(loaded.copy(isRefreshing = true), awaitItem())
-            assertEquals(NearbyUiState(content = NearbyContent.Success(listOf(items[1]), isApproximate = false)), awaitItem())
+            assertEquals(NearbyUiState(content = NearbyContent.Success(listOf(items[1]), aroundUser)), awaitItem())
         }
         coVerify(exactly = 2) { locationRepository.getCurrentLocation() }
     }
@@ -309,6 +311,88 @@ class NearbyViewModelTest {
         }
     }
 
+    @Test
+    fun `switching to the map keeps the stops, and a refresh keeps the map`() = runTest {
+        locationAnswers(found())
+        stopsAnswer(DataResult.Success(stops))
+
+        viewModel.uiState.test {
+            skipItems(1)
+            viewModel.onPermissionChecked(granted = true)
+            skipItems(3)
+
+            viewModel.onViewModeChange(NearbyViewMode.Map)
+            assertEquals(loadedMap, awaitItem())
+
+            viewModel.onRefresh()
+            assertEquals(loadedMap.copy(isRefreshing = true), awaitItem())
+            assertEquals(loadedMap, awaitItem())
+        }
+    }
+
+    @Test
+    fun `tapping a marker selects its stop, and tapping the map or leaving it clears it`() = runTest {
+        locationAnswers(found())
+        stopsAnswer(DataResult.Success(stops))
+
+        viewModel.uiState.test {
+            skipItems(1)
+            viewModel.onPermissionChecked(granted = true)
+            skipItems(3)
+            viewModel.onViewModeChange(NearbyViewMode.Map)
+            skipItems(1)
+
+            viewModel.onStopSelected("73")
+            assertEquals(loadedMap.copy(selectedStopId = "73"), awaitItem())
+            viewModel.onStopSelected(null)
+            assertEquals(loadedMap, awaitItem())
+
+            viewModel.onStopSelected("73")
+            skipItems(1)
+            viewModel.onViewModeChange(NearbyViewMode.List)
+            assertEquals(loaded, awaitItem())
+        }
+    }
+
+    @Test
+    fun `searching another area measures from the user and does not locate them again`() = runTest {
+        locationAnswers(found())
+        stopsAnswer(DataResult.Success(stops), DataResult.Success(listOf(stops[1])))
+
+        viewModel.uiState.test {
+            skipItems(1)
+            viewModel.onPermissionChecked(granted = true)
+            skipItems(3)
+
+            viewModel.onSearchArea(atocha)
+
+            assertEquals(loaded.copy(isSearchingArea = true), awaitItem())
+            val expected = NearbyContent.Success(listOf(items[1]), aroundUser.copy(center = atocha))
+            assertEquals(NearbyUiState(content = expected), awaitItem())
+        }
+        coVerify(exactly = 1) { getNearbyStops(atocha, cibeles) }
+        coVerify(exactly = 1) { locationRepository.getCurrentLocation() }
+    }
+
+    @Test
+    fun `a failed area search keeps the stops and reports the error`() = runTest {
+        locationAnswers(found())
+        stopsAnswer(DataResult.Success(stops), DataResult.Error(DataError.NETWORK))
+
+        viewModel.uiState.test {
+            skipItems(1)
+            viewModel.onPermissionChecked(granted = true)
+            skipItems(3)
+
+            viewModel.onSearchArea(atocha)
+
+            assertEquals(loaded.copy(isSearchingArea = true), awaitItem())
+            assertEquals(loaded.copy(refreshError = NearbyError.Data(DataError.NETWORK)), awaitItem())
+        }
+    }
+
+    private val loadedMap get() = loaded.copy(viewMode = NearbyViewMode.Map)
+
     private fun permissionRequired(prompt: PermissionPrompt) =
         NearbyUiState(content = NearbyContent.PermissionRequired(prompt))
 
@@ -325,7 +409,7 @@ class NearbyViewModelTest {
 
     private fun stopsAnswer(vararg results: DataResult<List<NearbyStop>>) {
         val queue = ArrayDeque(results.toList())
-        coEvery { getNearbyStops(any()) } coAnswers {
+        coEvery { getNearbyStops(any(), any()) } coAnswers {
             delay(STEP_TIME)
             if (queue.size > 1) queue.removeFirst() else queue.first()
         }

@@ -44,6 +44,19 @@ class GetNearbyStopsUseCaseTest {
     }
 
     @Test
+    fun `searching another area measures and sorts from the user`() = runTest {
+        val retiro = Coordinates(latitude = 40.4153, longitude = -3.6845)
+        val farFromUser = nearbyStop("1", distance = 0).copy(coordinates = retiro)
+        val closeToUser = nearbyStop("2", distance = 500).copy(coordinates = Coordinates(40.4193, -3.6900))
+        coEvery { repository.getStopsAround(retiro, any()) } returns DataResult.Success(listOf(farFromUser, closeToUser))
+
+        val result = getNearbyStops(center = retiro, from = cibeles)
+
+        val expected = listOf(closeToUser, farFromUser).map { it.copy(distanceMeters = cibeles.distanceTo(it.coordinates)) }
+        assertEquals(DataResult.Success(expected), result)
+    }
+
+    @Test
     fun `a line listed once per direction is shown once`() = runTest {
         val stop = nearbyStop(
             "4514",
