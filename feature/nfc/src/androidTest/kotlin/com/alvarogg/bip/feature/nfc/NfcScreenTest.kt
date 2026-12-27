@@ -82,7 +82,7 @@ class NfcScreenTest {
     private fun show(reader: FakeCardReader) {
         val viewModel = NfcViewModel(FakeCardScansRepository())
         rule.setContent {
-            BipTheme { NfcScreen(viewModel = viewModel, createReader = { reader }) }
+            BipTheme { NfcScreen(onBack = {}, viewModel = viewModel, createReader = { reader }) }
         }
     }
 

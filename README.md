@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/AlvaroGG04/bip-android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlvaroGG04/bip-android/actions/workflows/ci.yml)
 
-Android app with real-time bus arrivals in Madrid and an NFC card reader. Written from scratch in
-Kotlin and Jetpack Compose, as a portfolio project.
+Android app with real-time bus arrivals in Madrid. Written from scratch in Kotlin and Jetpack Compose,
+as a portfolio project. It also includes an NFC reader as a technical demo.
 
 | Nearby | Map | Arrivals | Favourites | Dark mode |
 | --- | --- | --- | --- | --- |
@@ -15,10 +15,18 @@ Kotlin and Jetpack Compose, as a portfolio project.
   search that area; distances are still measured from you.
 - **Arrivals:** the next buses at a stop, refreshed every 30 seconds while the screen is visible.
 - **Favourites:** saved stops, available without a connection. Removing one can be undone.
-- **NFC:** technologies, UID and ATS historical bytes of a card, with a history of scans. It does not
-  read the content of the card, and the history keeps only a salted hash of the UID.
 
 In English and Spanish, with light and dark themes, and support for screen readers and large text.
+
+### Technical demo: NFC reader
+
+In the menu of the top bar. It shows what any card announces to a reader (technologies, UID and ATS
+historical bytes) and keeps a history of scans. It never reads the content of the card, and the history
+stores only a salted hash of the UID.
+
+> **Not tested with real cards yet.** The reader runs in the tests against a simulated NFC adapter
+> (Robolectric): IsoDep, Mifare and unknown cards, a card taken away halfway, NFC off and a phone
+> without NFC. That checks the app's logic, not how a real antenna and real cards behave.
 
 ## Architecture
 
@@ -80,7 +88,7 @@ main choices are in [docs/DECISIONS.md](docs/DECISIONS.md).
 | Network | Retrofit, OkHttp, kotlinx.serialization |
 | Storage | Room, with exported schemas and tested migrations |
 | Device | Google Maps Compose, Fused Location Provider, NFC reader mode |
-| Tests | JUnit 4, MockK, Turbine, MockWebServer, Compose UI tests |
+| Tests | JUnit 4, MockK, Turbine, MockWebServer, Robolectric, Compose UI tests |
 | Build and CI | Version catalog, convention plugins, GitHub Actions (build, unit tests, lint) |
 
 ## How to run it
@@ -96,7 +104,7 @@ main choices are in [docs/DECISIONS.md](docs/DECISIONS.md).
    ./gradlew installDebug
    ```
 
-The NFC tab needs a phone with NFC: emulators have none.
+The NFC reader needs a phone with NFC: emulators have none.
 
 ### Tests
 

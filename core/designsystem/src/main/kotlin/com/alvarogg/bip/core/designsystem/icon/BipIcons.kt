@@ -14,4 +14,6 @@ object BipIcons {
     val Star = R.drawable.bip_ic_star
     val StarOutlined = R.drawable.bip_ic_star_outlined
     val Nfc = R.drawable.bip_ic_nfc
+    val MoreVert = R.drawable.bip_ic_more_vert
+    val ArrowBack = R.drawable.bip_ic_arrow_back
 }

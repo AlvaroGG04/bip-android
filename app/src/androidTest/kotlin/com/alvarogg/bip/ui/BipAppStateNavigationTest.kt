@@ -121,6 +121,30 @@ class BipAppStateNavigationTest {
         }
     }
 
+    @Test
+    fun nfcReader_opensOnTopOfTheTab_andBackReturnsToTheSameStop() {
+        openStop("72")
+        composeTestRule.runOnIdle { appState.navigateToNfcReader() }
+        composeTestRule.runOnIdle {
+            assertTrue(navController.currentDestination?.hasRoute<NfcRoute>() == true)
+            assertFalse("the bottom bar is only for the tabs", navController.currentDestination.isTopLevel())
+        }
+
+        composeTestRule.runOnIdle { appState.navigateBack() }
+        assertCurrentArrivalsStop("72")
+    }
+
+    @Test
+    fun tappingTheBackArrowTwice_closesOnlyTheReader() {
+        composeTestRule.runOnIdle { appState.navigateToNfcReader() }
+        composeTestRule.runOnIdle {
+            appState.navigateBack()
+            appState.navigateBack()
+        }
+
+        assertCurrentIsNearby()
+    }
+
     private fun openStop(stopId: String) = composeTestRule.runOnIdle {
         appState.navigateToStopArrivals(stopId)
     }

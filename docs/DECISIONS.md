@@ -40,8 +40,14 @@ Short notes on the choices that are not obvious from the code, and why they were
 
 ## NFC
 
+- **It is in the menu of the top bar, not in the bottom bar.** The app is about buses and the reader is
+  a technical demo. It opens on top of the current tab, with a back arrow and without the bottom bar.
+- **It is tested with Robolectric, not yet with real cards.** Android's own `Tag` and `IsoDep` classes
+  run, built with the hidden constructor the NFC service uses, on API 26 and 36. Only the chip and its
+  service are fake. Robolectric replaces `IsoDep` with an empty one, so the tests put the real one back
+  (`RealIsoDep`). What this cannot show: antenna, timing and what each real card announces.
 - **`CardReader` is an interface whose only function is a cold flow**: collecting it turns the reader
-  on and cancelling turns it off. "On only while the tab is visible" is then one line in the
+  on and cancelling turns it off. "On only while the screen is visible" is then one line in the
   ViewModel, and tests use `FakeCardReader`.
 - **The reader is passed to `onVisible()` instead of injected.** Android's reader mode needs an
   `Activity`, which a ViewModel must not keep. It is dropped in `onHidden()`. For the same reason

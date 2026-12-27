@@ -3,6 +3,7 @@ package com.alvarogg.bip.feature.favorites
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -39,6 +40,7 @@ import com.alvarogg.bip.feature.favorites.component.FavoriteStopCard
 internal fun FavoritesScreen(
     onStopClick: (stopId: String) -> Unit,
     modifier: Modifier = Modifier,
+    topBarActions: @Composable RowScope.() -> Unit = {},
     viewModel: FavoritesViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -50,6 +52,7 @@ internal fun FavoritesScreen(
         onRemovedShown = viewModel::onRemovedShown,
         onRetry = viewModel::onRetry,
         modifier = modifier,
+        topBarActions = topBarActions,
     )
 }
 
@@ -62,13 +65,14 @@ internal fun FavoritesScreen(
     onRemovedShown: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    topBarActions: @Composable RowScope.() -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     RemovedSnackbar(uiState.removed, snackbarHostState, onUndoRemove, onRemovedShown)
 
     Scaffold(
         modifier = modifier,
-        topBar = { BipTopAppBar(title = stringResource(R.string.feature_favorites_title)) },
+        topBar = { BipTopAppBar(title = stringResource(R.string.feature_favorites_title), actions = topBarActions) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
         val bodyModifier = Modifier

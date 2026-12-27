@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavDestination
 import com.alvarogg.bip.navigation.BipNavHost
 
 @Composable
@@ -30,33 +31,9 @@ fun BipApp(
         // Each screen draws its own top app bar and handles the status bar inset.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            NavigationBar {
-                appState.topLevelDestinations.forEach { destination ->
-                    val selected = currentDestination.isInHierarchy(destination)
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { appState.navigateToTopLevelDestination(destination) },
-                        icon = {
-                            Icon(
-                                painter = painterResource(
-                                    if (selected) destination.selectedIcon else destination.unselectedIcon,
-                                ),
-                                contentDescription = null,
-                            )
-                        },
-                        label = {
-                            // With large text the four labels do not fit: shrink instead of breaking the word.
-                            Text(
-                                text = stringResource(destination.labelRes),
-                                autoSize = TextAutoSize.StepBased(
-                                    minFontSize = 6.sp,
-                                    maxFontSize = MaterialTheme.typography.labelMedium.fontSize,
-                                ),
-                                maxLines = 1,
-                            )
-                        },
-                    )
-                }
+            // Null only before the first screen, which is a tab.
+            if (currentDestination == null || currentDestination.isTopLevel()) {
+                BipNavigationBar(appState, currentDestination)
             }
         },
     ) { innerPadding ->
@@ -67,5 +44,37 @@ fun BipApp(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
         )
+    }
+}
+
+@Composable
+private fun BipNavigationBar(appState: BipAppState, currentDestination: NavDestination?) {
+    NavigationBar {
+        appState.topLevelDestinations.forEach { destination ->
+            val selected = currentDestination.isInHierarchy(destination)
+            NavigationBarItem(
+                selected = selected,
+                onClick = { appState.navigateToTopLevelDestination(destination) },
+                icon = {
+                    Icon(
+                        painter = painterResource(
+                            if (selected) destination.selectedIcon else destination.unselectedIcon,
+                        ),
+                        contentDescription = null,
+                    )
+                },
+                label = {
+                    // With large text the labels do not fit: shrink instead of breaking the word.
+                    Text(
+                        text = stringResource(destination.labelRes),
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 6.sp,
+                            maxFontSize = MaterialTheme.typography.labelMedium.fontSize,
+                        ),
+                        maxLines = 1,
+                    )
+                },
+            )
+        }
     }
 }

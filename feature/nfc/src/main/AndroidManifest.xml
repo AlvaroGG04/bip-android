@@ -3,7 +3,7 @@
 
     <uses-permission android:name="android.permission.NFC" />
 
-    <!-- Not required: without NFC the rest of the app works and this tab says so. -->
+    <!-- Not required: without NFC the rest of the app works and this screen says so. -->
     <uses-feature
         android:name="android.hardware.nfc"
         android:required="false" />

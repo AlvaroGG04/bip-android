@@ -31,7 +31,7 @@ class NfcViewModel @Inject constructor(
         }
     }
 
-    /** The tab is in front: turns [reader] on. It is tied to the activity, so it is only held until [onHidden]. */
+    /** The screen is in front: turns [reader] on. It is tied to the activity, so it is only held until [onHidden]. */
     fun onVisible(reader: CardReader) {
         readerJob?.cancel()
         readerJob = viewModelScope.launch {
@@ -39,7 +39,7 @@ class NfcViewModel @Inject constructor(
         }
     }
 
-    /** Another tab, another app or the screen off: turns the reader off. */
+    /** Another screen, another app or the screen off: turns the reader off. */
     fun onHidden() {
         readerJob?.cancel()
         readerJob = null
@@ -53,11 +53,11 @@ class NfcViewModel @Inject constructor(
         CardReaderEvent.Unavailable -> show(NfcContent.Unavailable)
         CardReaderEvent.Disabled -> show(NfcContent.Disabled)
         CardReaderEvent.CardLost -> show(NfcContent.CardLost)
-        // Coming back to the tab turns the reader on again: keep the last card on screen.
+        // Coming back to the screen turns the reader on again: keep the last card on screen.
         CardReaderEvent.Ready -> if (_uiState.value.content is NfcContent.Read) Unit else show(NfcContent.Ready)
         is CardReaderEvent.CardRead -> {
             show(NfcContent.Read(event.reading))
-            // Not a child of the reader's job: leaving the tab right after a scan still saves it.
+            // Not a child of the reader's job: leaving the screen right after a scan still saves it.
             viewModelScope.launch { repository.save(event.reading) }
             Unit
         }

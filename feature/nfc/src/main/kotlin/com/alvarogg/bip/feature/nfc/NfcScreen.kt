@@ -47,9 +47,10 @@ import com.alvarogg.bip.feature.nfc.component.CardScanCard
 import com.alvarogg.bip.feature.nfc.reader.AndroidCardReader
 import com.alvarogg.bip.feature.nfc.reader.CardReader
 
-/** The reader is on only between resume and pause, that is, while this tab is in front. */
+/** The reader is on only between resume and pause, that is, while this screen is in front. */
 @Composable
 internal fun NfcScreen(
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: NfcViewModel = hiltViewModel(),
     createReader: (Activity) -> CardReader = ::AndroidCardReader,
@@ -64,6 +65,7 @@ internal fun NfcScreen(
 
     NfcScreen(
         uiState = uiState,
+        onBack = onBack,
         onOpenNfcSettings = context::openNfcSettings,
         onClearHistory = viewModel::onClearHistory,
         modifier = modifier,
@@ -73,13 +75,14 @@ internal fun NfcScreen(
 @Composable
 internal fun NfcScreen(
     uiState: NfcUiState,
+    onBack: () -> Unit,
     onOpenNfcSettings: () -> Unit,
     onClearHistory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { BipTopAppBar(title = stringResource(R.string.feature_nfc_title)) },
+        topBar = { BipTopAppBar(title = stringResource(R.string.feature_nfc_title), onBack = onBack) },
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier

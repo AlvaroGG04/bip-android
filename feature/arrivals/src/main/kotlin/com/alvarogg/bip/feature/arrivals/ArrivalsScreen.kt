@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -50,6 +51,7 @@ import com.alvarogg.bip.feature.arrivals.component.StopSearchBar
 @Composable
 internal fun ArrivalsScreen(
     modifier: Modifier = Modifier,
+    topBarActions: @Composable RowScope.() -> Unit = {},
     viewModel: ArrivalsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -60,6 +62,7 @@ internal fun ArrivalsScreen(
         onRefreshErrorShown = viewModel::onRefreshErrorShown,
         onToggleFavorite = viewModel::onToggleFavorite,
         modifier = modifier,
+        topBarActions = topBarActions,
     )
 }
 
@@ -71,6 +74,7 @@ internal fun ArrivalsScreen(
     onRefreshErrorShown: () -> Unit,
     onToggleFavorite: (Stop) -> Unit,
     modifier: Modifier = Modifier,
+    topBarActions: @Composable RowScope.() -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val refreshFailedMessage = stringResource(R.string.feature_arrivals_refresh_failed)
@@ -84,7 +88,7 @@ internal fun ArrivalsScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { BipTopAppBar(title = stringResource(R.string.feature_arrivals_title)) },
+        topBar = { BipTopAppBar(title = stringResource(R.string.feature_arrivals_title), actions = topBarActions) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
         Column(

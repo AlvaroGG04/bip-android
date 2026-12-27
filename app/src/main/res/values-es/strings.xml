@@ -3,5 +3,7 @@
     <string name="nav_nearby">Cerca</string>
     <string name="nav_arrivals">Llegadas</string>
     <string name="nav_favorites">Favoritas</string>
-    <string name="nav_nfc">NFC</string>
+    <string name="menu_more">Más opciones</string>
+    <string name="menu_nfc">Lector NFC</string>
+    <string name="menu_nfc_description">Acerca una tarjeta al móvil para ver su tecnología y su identificador, nunca su contenido.</string>
 </resources>

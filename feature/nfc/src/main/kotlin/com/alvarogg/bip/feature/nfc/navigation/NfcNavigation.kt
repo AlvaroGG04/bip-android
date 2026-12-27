@@ -13,8 +13,8 @@ data object NfcRoute
 fun NavController.navigateToNfc(navOptions: NavOptions? = null) =
     navigate(route = NfcRoute, navOptions = navOptions)
 
-fun NavGraphBuilder.nfcScreen() {
+fun NavGraphBuilder.nfcScreen(onBack: () -> Unit) {
     composable<NfcRoute> {
-        NfcScreen()
+        NfcScreen(onBack = onBack)
     }
 }

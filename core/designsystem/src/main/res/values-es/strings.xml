@@ -2,4 +2,5 @@
 <resources>
     <string name="core_designsystem_favorite_add">Añadir a favoritas</string>
     <string name="core_designsystem_favorite_remove">Quitar de favoritas</string>
+    <string name="core_designsystem_back">Atrás</string>
 </resources>
