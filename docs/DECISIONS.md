@@ -34,4 +34,24 @@ Short notes on the choices that are not obvious from the code, and why they were
 - **Undo saves the stop again with its original date**, so it returns to the same place in the list.
 - **Room's SQL is tested on a device** (`:core:database:connectedDebugAndroidTest`), against real
   SQLite. CI has no emulator, so it runs only the unit tests.
+- **The database has migrations from the start.** Version 2 adds the NFC history with an
+  `AutoMigration`, and `MigrationTest` checks that the favourites survive it.
 - **`FakeFavoritesRepository` lives in `:core:testing`**: three ViewModels and a use case share it.
+
+## NFC
+
+- **`CardReader` is an interface whose only function is a cold flow**: collecting it turns the reader
+  on and cancelling turns it off. "On only while the tab is visible" is then one line in the
+  ViewModel, and tests use `FakeCardReader`.
+- **The reader is passed to `onVisible()` instead of injected.** Android's reader mode needs an
+  `Activity`, which a ViewModel must not keep. It is dropped in `onHidden()`. For the same reason
+  `AndroidCardReader` lives in `:feature:nfc` and not in `:core:data`.
+- **Only what a card announces is read**: technologies, UID and the ATS historical bytes. The app
+  sends no application command, and `FLAG_READER_SKIP_NDEF_CHECK` stops Android from reading NDEF
+  content. The cost is that `Ndef` never appears in the list of technologies.
+- **The history keeps HMAC-SHA256(salt, UID)**, with 32 random bytes per installation. It tells
+  "same card" but the hash cannot be compared between devices. Someone with full access to the phone's
+  private storage would have the salt too and could try every short UID; for a history of technologies
+  that is an acceptable limit.
+- **Phones, IDs and bank cards often use a random UID.** The screen says so, because each scan of
+  them looks like a different card in the history.

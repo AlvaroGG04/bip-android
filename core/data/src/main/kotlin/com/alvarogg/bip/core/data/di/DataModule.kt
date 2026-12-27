@@ -5,9 +5,13 @@ import com.alvarogg.bip.core.data.location.DeviceLocationRepository
 import com.alvarogg.bip.core.data.location.DeviceLocationSource
 import com.alvarogg.bip.core.data.location.FusedLocationSource
 import com.alvarogg.bip.core.data.repository.ArrivalsRepositoryImpl
+import com.alvarogg.bip.core.data.repository.CardScansRepositoryImpl
 import com.alvarogg.bip.core.data.repository.FavoritesRepositoryImpl
 import com.alvarogg.bip.core.data.repository.StopsRepositoryImpl
+import com.alvarogg.bip.core.data.scan.InstallationSalt
+import com.alvarogg.bip.core.data.scan.PreferencesInstallationSalt
 import com.alvarogg.bip.core.domain.repository.ArrivalsRepository
+import com.alvarogg.bip.core.domain.repository.CardScansRepository
 import com.alvarogg.bip.core.domain.repository.FavoritesRepository
 import com.alvarogg.bip.core.domain.repository.LocationRepository
 import com.alvarogg.bip.core.domain.repository.StopsRepository
@@ -33,6 +37,12 @@ internal abstract class DataModule {
 
     @Binds
     abstract fun favoritesRepository(impl: FavoritesRepositoryImpl): FavoritesRepository
+
+    @Binds
+    abstract fun cardScansRepository(impl: CardScansRepositoryImpl): CardScansRepository
+
+    @Binds
+    abstract fun installationSalt(impl: PreferencesInstallationSalt): InstallationSalt
 
     @Binds
     abstract fun locationRepository(impl: DeviceLocationRepository): LocationRepository
