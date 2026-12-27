@@ -25,6 +25,12 @@ data class ArriveDto(
     /** Meters from the bus to the stop. */
     @SerialName("DistanceBus")
     val distanceBus: Int? = null,
+    /**
+     * Fleet number of the bus. EMT also sends its `geometry`, left out on purpose: it changes only
+     * every four minutes (see docs/DECISIONS.md).
+     */
+    @Serializable(with = EmtLenientStringSerializer::class)
+    val bus: String? = null,
 ) {
     companion object {
         /** More than 45 minutes away (90 for night lines), per the EMT docs. */
@@ -44,4 +50,6 @@ data class StopInfoDto(
     @Serializable(with = EmtLenientStringSerializer::class)
     val stopId: String,
     val stopName: String = "",
+    val geometry: GeometryDto? = null,
+    val lines: List<StopLineDto> = emptyList(),
 )

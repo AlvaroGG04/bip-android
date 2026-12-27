@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,11 +24,16 @@ import com.alvarogg.bip.feature.arrivals.ArrivalEta
 import com.alvarogg.bip.feature.arrivals.ArrivalItem
 import com.alvarogg.bip.feature.arrivals.R
 
-/** One bus: line badge, destination and time left. Read as one sentence by screen readers. */
+/**
+ * One bus: line badge, destination and time left. Read as one sentence by screen readers.
+ *
+ * @param onSeeOnMap Shows the button to follow the bus; null when it cannot be followed.
+ */
 @Composable
 internal fun ArrivalCard(
     item: ArrivalItem,
     modifier: Modifier = Modifier,
+    onSeeOnMap: (() -> Unit)? = null,
 ) {
     val description = stringResource(
         R.string.feature_arrivals_card_description,
@@ -35,13 +41,11 @@ internal fun ArrivalCard(
         item.destination,
         item.eta.description(),
     )
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clearAndSetSemantics { contentDescription = description },
-    ) {
+    Card(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier
+                .clearAndSetSemantics { contentDescription = description }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BipLineBadge(line = item.line)
@@ -55,6 +59,16 @@ internal fun ArrivalCard(
             )
             Spacer(Modifier.width(16.dp))
             EtaText(eta = item.eta)
+        }
+        if (onSeeOnMap != null) {
+            TextButton(
+                onClick = onSeeOnMap,
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .padding(end = 8.dp, bottom = 4.dp),
+            ) {
+                Text(stringResource(R.string.feature_arrivals_see_on_map))
+            }
         }
     }
 }

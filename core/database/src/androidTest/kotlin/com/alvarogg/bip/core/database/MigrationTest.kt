@@ -34,6 +34,21 @@ class MigrationTest {
         database.close()
     }
 
+    @Test
+    fun from2To3_keepsTheFavouritesAndTheScans_andAddsTheRoutes() = runTest {
+        helper.createDatabase(NAME, 2).use { old ->
+            old.execSQL("INSERT INTO favorite_stops (stop_id, name, saved_at) VALUES ('72', 'Cibeles', 1000)")
+            old.execSQL("INSERT INTO card_scans (scanned_at, technologies, uid_hash) VALUES (2000, 'NfcA', 'abc')")
+        }
+
+        val database = Room.databaseBuilder(instrumentation.targetContext, BipDatabase::class.java, NAME).build()
+
+        assertEquals(listOf(FavoriteStopEntity("72", "Cibeles", 1_000)), database.favoriteStopDao().observeAll().first())
+        assertEquals(listOf("abc"), database.cardScanDao().observeLatest(limit = 10).first().map { it.uidHash })
+        assertEquals(null, database.lineRouteDao().find("027", "TO_B"))
+        database.close()
+    }
+
     private companion object {
         const val NAME = "migration-test.db"
     }

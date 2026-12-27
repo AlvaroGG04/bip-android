@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.alvarogg.bip.core.database.BipDatabase
 import com.alvarogg.bip.core.database.favorite.FavoriteStopDao
+import com.alvarogg.bip.core.database.route.LineRouteDao
 import com.alvarogg.bip.core.database.scan.CardScanDao
 import dagger.Module
 import dagger.Provides
@@ -26,4 +27,7 @@ internal object DatabaseModule {
 
     @Provides
     fun cardScanDao(database: BipDatabase): CardScanDao = database.cardScanDao()
+
+    @Provides
+    fun lineRouteDao(database: BipDatabase): LineRouteDao = database.lineRouteDao()
 }

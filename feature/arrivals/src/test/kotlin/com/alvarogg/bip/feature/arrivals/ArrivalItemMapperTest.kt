@@ -3,6 +3,7 @@ package com.alvarogg.bip.feature.arrivals
 import com.alvarogg.bip.core.model.Arrival
 import com.alvarogg.bip.core.model.ArrivalEstimate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ArrivalItemMapperTest {
@@ -39,5 +40,18 @@ class ArrivalItemMapperTest {
         val arrival = Arrival(line = "150", destination = "VIRGEN CORTIJO", estimate = ArrivalEstimate.InSeconds(248), distanceMeters = 1137)
 
         assertEquals(ArrivalItem("150", "VIRGEN CORTIJO", ArrivalEta.Minutes(4)), arrival.toArrivalItem())
+    }
+
+    @Test
+    fun `only a bus three minutes away or less can be followed`() {
+        fun followable(estimate: ArrivalEstimate, busId: String? = "577") =
+            Arrival("27", "PLAZA CASTILLA", estimate, distanceMeters = 700, busId = busId).toArrivalItem().followableBusId
+
+        assertEquals("577", followable(ArrivalEstimate.InSeconds(0)))
+        assertEquals("577", followable(ArrivalEstimate.InSeconds(180)))
+        assertNull(followable(ArrivalEstimate.InSeconds(181)))
+        assertNull(followable(ArrivalEstimate.BeyondHorizon))
+        assertNull(followable(ArrivalEstimate.Unavailable))
+        assertNull(followable(ArrivalEstimate.InSeconds(60), busId = null))
     }
 }

@@ -18,7 +18,7 @@ import com.alvarogg.bip.feature.arrivals.component.ArrivalCard
 private val previewStop = Stop(id = "72", name = "Cibeles-Casa de América")
 
 private val previewArrivals = listOf(
-    ArrivalItem(line = "27", destination = "PLAZA CASTILLA", eta = ArrivalEta.Arriving),
+    ArrivalItem(line = "27", destination = "PLAZA CASTILLA", eta = ArrivalEta.Arriving, followableBusId = "577"),
     ArrivalItem(line = "5", destination = "CHAMARTIN", eta = ArrivalEta.Minutes(3)),
     ArrivalItem(line = "150", destination = "VIRGEN CORTIJO", eta = ArrivalEta.Minutes(12)),
     ArrivalItem(line = "27", destination = "PLAZA CASTILLA", eta = ArrivalEta.BeyondHorizon(45)),
@@ -35,7 +35,14 @@ private val successState = ArrivalsUiState(
 @Composable
 private fun ArrivalsPreview(uiState: ArrivalsUiState) {
     BipTheme {
-        ArrivalsScreen(uiState = uiState, onSearch = {}, onRefresh = {}, onRefreshErrorShown = {}, onToggleFavorite = {})
+        ArrivalsScreen(
+            uiState = uiState,
+            onSearch = {},
+            onRefresh = {},
+            onRefreshErrorShown = {},
+            onToggleFavorite = {},
+            onSeeOnMap = {},
+        )
     }
 }
 

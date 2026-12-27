@@ -5,15 +5,18 @@
 Android app with real-time bus arrivals in Madrid. Written from scratch in Kotlin and Jetpack Compose,
 as a portfolio project. It also includes an NFC reader as a technical demo.
 
-| Nearby | Map | Arrivals | Favourites | Dark mode |
-| --- | --- | --- | --- | --- |
-| ![Nearby stops in a list](docs/screenshots/nearby-list.png) | ![Nearby stops on a map](docs/screenshots/nearby-map.png) | ![Arrivals of a stop](docs/screenshots/arrivals.png) | ![Favourite stops](docs/screenshots/favourites.png) | ![The map in dark mode](docs/screenshots/nearby-map-dark.png) |
+| Nearby | Map | Arrivals | Live bus | Favourites | Dark mode |
+| --- | --- | --- | --- | --- | --- |
+| ![Nearby stops in a list](docs/screenshots/nearby-list.png) | ![Nearby stops on a map](docs/screenshots/nearby-map.png) | ![Arrivals of a stop](docs/screenshots/arrivals.png) | ![A bus on its way to the stop](docs/screenshots/live-bus.png) | ![Favourite stops](docs/screenshots/favourites.png) | ![The map in dark mode](docs/screenshots/nearby-map-dark.png) |
 
 ## What it does
 
 - **Nearby:** the stops around you, in a list or on a map with clustered markers. Move the map and
   search that area; distances are still measured from you.
 - **Arrivals:** the next buses at a stop, refreshed every 30 seconds while the screen is visible.
+- **Live bus:** a bus three minutes away or less can be followed on the map until it arrives. Its position is
+  estimated from the meters EMT says it has left, placed on the streets of its line, because EMT's own
+  coordinates change only every four minutes ([the measurements](docs/DECISIONS.md#live-bus)).
 - **Favourites:** saved stops, available without a connection. Removing one can be undone.
 
 In English and Spanish, with light and dark themes, and support for screen readers and large text.
@@ -41,6 +44,7 @@ graph TD
     subgraph features["Features: Compose screens and ViewModels"]
         nearby[":feature:nearby"]
         arrivals[":feature:arrivals"]
+        livebus[":feature:livebus"]
         favorites[":feature:favorites"]
         nfc[":feature:nfc"]
     end
@@ -97,7 +101,7 @@ main choices are in [docs/DECISIONS.md](docs/DECISIONS.md).
 2. Register for free at [EMT MobilityLabs](https://mobilitylabs.emtmadrid.es) to get a client id and
    a pass key.
 3. Copy `local.properties.example` to `local.properties` and fill in your values. The file is
-   git-ignored: never commit it. The Google Maps key is optional; without it the app shows only the list.
+   git-ignored: never commit it. The Google Maps key is optional; without it the app hides both maps.
 4. Run the `app` configuration in Android Studio, or:
 
    ```sh
@@ -119,7 +123,6 @@ The NFC reader needs a phone with NFC: emulators have none.
 ## Roadmap
 
 - Home-screen widget with the arrivals of a favourite stop.
-- Buses moving on the map towards the selected stop.
 - Interurban buses of the Madrid region.
 
 ## Credits

@@ -19,8 +19,8 @@ android {
 
     defaultConfig {
         applicationId = "com.alvarogg.bip"
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
         buildConfigField("boolean", "HAS_MAPS_KEY", mapsApiKey.isNotBlank().toString())
@@ -44,6 +44,7 @@ dependencies {
 
     implementation(projects.feature.arrivals)
     implementation(projects.feature.favorites)
+    implementation(projects.feature.livebus)
     implementation(projects.feature.nearby)
     implementation(projects.feature.nfc)
 

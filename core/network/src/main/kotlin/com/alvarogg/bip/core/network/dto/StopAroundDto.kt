@@ -37,4 +37,7 @@ data class StopLineDto(
     val nameB: String = "",
     /** Which terminus the line heads to from this stop: "A" or "B". */
     val to: String = "",
+    /** Internal code, which the route endpoint asks for: "027" for line 27, "361" for line 001. */
+    @Serializable(with = EmtLenientStringSerializer::class)
+    val line: String? = null,
 )

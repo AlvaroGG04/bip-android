@@ -8,7 +8,7 @@ sdk.dir=/Users/you/Library/Android/sdk
 emt.clientId=
 emt.passKey=
 
-# Google Maps API key for the Nearby map (Google Cloud: enable "Maps SDK for Android", then restrict
+# Google Maps API key for the Nearby and live bus maps (Google Cloud: enable "Maps SDK for Android", then restrict
 # the key to Android apps with package com.alvarogg.bip and your SHA-1). Optional: without it the
-# app shows the list only.
+# app works without maps.
 maps.apiKey=

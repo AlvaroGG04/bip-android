@@ -37,5 +37,6 @@ include(":core:testing")
 
 include(":feature:nearby")
 include(":feature:arrivals")
+include(":feature:livebus")
 include(":feature:favorites")
 include(":feature:nfc")

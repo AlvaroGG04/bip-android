@@ -43,6 +43,7 @@ import com.alvarogg.bip.core.model.DataError
 import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.feature.arrivals.component.ArrivalCard
 import com.alvarogg.bip.feature.arrivals.component.StopSearchBar
+import com.alvarogg.bip.feature.arrivals.navigation.BusToFollow
 
 /**
  * Collects the state only while the screen is at least STARTED, which is what pauses the
@@ -50,6 +51,7 @@ import com.alvarogg.bip.feature.arrivals.component.StopSearchBar
  */
 @Composable
 internal fun ArrivalsScreen(
+    onSeeOnMap: ((BusToFollow) -> Unit)?,
     modifier: Modifier = Modifier,
     topBarActions: @Composable RowScope.() -> Unit = {},
     viewModel: ArrivalsViewModel = hiltViewModel(),
@@ -61,6 +63,7 @@ internal fun ArrivalsScreen(
         onRefresh = viewModel::onRefresh,
         onRefreshErrorShown = viewModel::onRefreshErrorShown,
         onToggleFavorite = viewModel::onToggleFavorite,
+        onSeeOnMap = onSeeOnMap,
         modifier = modifier,
         topBarActions = topBarActions,
     )
@@ -73,6 +76,7 @@ internal fun ArrivalsScreen(
     onRefresh: () -> Unit,
     onRefreshErrorShown: () -> Unit,
     onToggleFavorite: (Stop) -> Unit,
+    onSeeOnMap: ((BusToFollow) -> Unit)?,
     modifier: Modifier = Modifier,
     topBarActions: @Composable RowScope.() -> Unit = {},
 ) {
@@ -107,6 +111,7 @@ internal fun ArrivalsScreen(
                 uiState = uiState,
                 onRefresh = onRefresh,
                 onToggleFavorite = onToggleFavorite,
+                onSeeOnMap = onSeeOnMap,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
@@ -120,6 +125,7 @@ private fun ArrivalsBody(
     uiState: ArrivalsUiState,
     onRefresh: () -> Unit,
     onToggleFavorite: (Stop) -> Unit,
+    onSeeOnMap: ((BusToFollow) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     when (val content = uiState.content) {
@@ -140,7 +146,9 @@ private fun ArrivalsBody(
 
         is ArrivalsContent.Success -> RefreshableList(uiState.isRefreshing, onRefresh, modifier) {
             item { StopHeader(content.stop, content.stop.id in uiState.favoriteStopIds, onToggleFavorite) }
-            items(content.arrivals) { arrival -> ArrivalCard(arrival) }
+            items(content.arrivals) { arrival ->
+                ArrivalCard(arrival, onSeeOnMap = arrival.followFrom(content.stop, onSeeOnMap))
+            }
         }
 
         is ArrivalsContent.Empty -> RefreshableList(uiState.isRefreshing, onRefresh, modifier) {
@@ -174,6 +182,12 @@ private fun ArrivalsBody(
             )
         }
     }
+}
+
+/** What the card's map button does, or null when this bus cannot be followed. */
+private fun ArrivalItem.followFrom(stop: Stop, onSeeOnMap: ((BusToFollow) -> Unit)?): (() -> Unit)? {
+    if (onSeeOnMap == null || followableBusId == null) return null
+    return { onSeeOnMap(BusToFollow(stop.id, followableBusId, line, destination)) }
 }
 
 /** A list that can be pulled down to refresh; also used when empty so the pull still works. */

@@ -116,8 +116,8 @@ class EmtDtoParsingTest {
                 geometry = GeometryDto(type = "Point", coordinates = listOf(-3.692139136326868, 40.420268054530624)),
                 metersToPoint = 0,
                 lines = listOf(
-                    StopLineDto(label = "27", nameA = "EMBAJADORES", nameB = "PLAZA CASTILLA", to = "B"),
-                    StopLineDto(label = "N25", nameA = "ALONSO MARTINEZ", nameB = "VILLA VALLECAS", to = "A"),
+                    StopLineDto(label = "27", nameA = "EMBAJADORES", nameB = "PLAZA CASTILLA", to = "B", line = "027"),
+                    StopLineDto(label = "N25", nameA = "ALONSO MARTINEZ", nameB = "VILLA VALLECAS", to = "A", line = "525"),
                 ),
             ),
             stop,

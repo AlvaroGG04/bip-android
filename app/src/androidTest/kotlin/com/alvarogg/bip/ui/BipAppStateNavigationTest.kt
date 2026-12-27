@@ -12,7 +12,9 @@ import androidx.navigation.testing.TestNavHostController
 import androidx.navigation.toRoute
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.alvarogg.bip.feature.arrivals.navigation.ArrivalsRoute
+import com.alvarogg.bip.feature.arrivals.navigation.BusToFollow
 import com.alvarogg.bip.feature.favorites.navigation.FavoritesRoute
+import com.alvarogg.bip.feature.livebus.navigation.LiveBusRoute
 import com.alvarogg.bip.feature.nearby.navigation.NearbyRoute
 import com.alvarogg.bip.feature.nfc.navigation.NfcRoute
 import com.alvarogg.bip.navigation.TopLevelDestination
@@ -50,6 +52,7 @@ class BipAppStateNavigationTest {
                 composable<ArrivalsRoute> { Text("Arrivals") }
                 composable<FavoritesRoute> { Text("Favorites") }
                 composable<NfcRoute> { Text("NFC") }
+                composable<LiveBusRoute> { Text("Live bus") }
             }
         }
     }
@@ -127,6 +130,23 @@ class BipAppStateNavigationTest {
         composeTestRule.runOnIdle { appState.navigateToNfcReader() }
         composeTestRule.runOnIdle {
             assertTrue(navController.currentDestination?.hasRoute<NfcRoute>() == true)
+            assertFalse("the bottom bar is only for the tabs", navController.currentDestination.isTopLevel())
+        }
+
+        composeTestRule.runOnIdle { appState.navigateBack() }
+        assertCurrentArrivalsStop("72")
+    }
+
+    @Test
+    fun liveBus_opensWithItsBus_andBackReturnsToTheSameStop() {
+        val bus = BusToFollow(stopId = "72", busId = "577", line = "27", destination = "PLAZA CASTILLA / NORTE")
+        openStop("72")
+        composeTestRule.runOnIdle { appState.navigateToLiveBus(bus) }
+        composeTestRule.runOnIdle {
+            assertEquals(
+                LiveBusRoute(stopId = "72", busId = "577", line = "27", destination = "PLAZA CASTILLA / NORTE"),
+                navController.currentBackStackEntry?.toRoute<LiveBusRoute>(),
+            )
             assertFalse("the bottom bar is only for the tabs", navController.currentDestination.isTopLevel())
         }
 
