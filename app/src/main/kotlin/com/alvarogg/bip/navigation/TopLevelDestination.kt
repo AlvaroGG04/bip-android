@@ -7,7 +7,6 @@ import com.alvarogg.bip.core.designsystem.icon.BipIcons
 import com.alvarogg.bip.feature.arrivals.navigation.ArrivalsRoute
 import com.alvarogg.bip.feature.favorites.navigation.FavoritesRoute
 import com.alvarogg.bip.feature.nearby.navigation.NearbyRoute
-import com.alvarogg.bip.feature.nfc.navigation.NfcRoute
 import kotlin.reflect.KClass
 
 /** Destinations shown in the bottom navigation bar, in display order. */
@@ -34,11 +33,5 @@ enum class TopLevelDestination(
         unselectedIcon = BipIcons.StarOutlined,
         labelRes = R.string.nav_favorites,
         route = FavoritesRoute::class,
-    ),
-    NFC(
-        selectedIcon = BipIcons.Nfc,
-        unselectedIcon = BipIcons.Nfc,
-        labelRes = R.string.nav_nfc,
-        route = NfcRoute::class,
     ),
 }

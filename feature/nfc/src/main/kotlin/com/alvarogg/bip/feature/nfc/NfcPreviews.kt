@@ -22,7 +22,7 @@ private val previewHistory = listOf(
 @Composable
 private fun NfcPreview(uiState: NfcUiState) {
     BipTheme {
-        NfcScreen(uiState = uiState, onOpenNfcSettings = {}, onClearHistory = {})
+        NfcScreen(uiState = uiState, onBack = {}, onOpenNfcSettings = {}, onClearHistory = {})
     }
 }
 

@@ -4,5 +4,7 @@
     <string name="nav_nearby">Nearby</string>
     <string name="nav_arrivals">Arrivals</string>
     <string name="nav_favorites">Favourites</string>
-    <string name="nav_nfc">NFC</string>
+    <string name="menu_more">More options</string>
+    <string name="menu_nfc">NFC reader</string>
+    <string name="menu_nfc_description">Hold a card to the phone to see its technology and identifier, never its content.</string>
 </resources>

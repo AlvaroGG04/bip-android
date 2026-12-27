@@ -31,6 +31,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # Robolectric downloads the Android versions it simulates while the tests run.
+      - name: Cache Robolectric's Android
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
@@ -39,6 +46,10 @@ jobs:
 
       - name: Lint
         run: ./gradlew lintDebug
+
+      - name: Show failed tests
+        if: failure()
+        run: python3 .github/scripts/failed_tests.py
 
       - name: Upload reports
         if: failure()

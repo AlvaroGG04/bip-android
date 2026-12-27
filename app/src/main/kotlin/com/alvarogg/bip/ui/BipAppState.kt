@@ -42,7 +42,6 @@ class BipAppState(val navController: NavHostController) {
             TopLevelDestination.NEARBY -> navController.navigateToNearby(options)
             TopLevelDestination.ARRIVALS -> navController.navigateToArrivals(navOptions = options)
             TopLevelDestination.FAVORITES -> navController.navigateToFavorites(options)
-            TopLevelDestination.NFC -> navController.navigateToNfc(options)
         }
     }
 
@@ -56,6 +55,14 @@ class BipAppState(val navController: NavHostController) {
         navController.navigateToArrivals(stopId, tabNavOptions(restoreState = false))
     }
 
+    /** On top of the current tab, from the menu of the top bar. */
+    fun navigateToNfcReader() = navController.navigateToNfc(navOptions { launchSingleTop = true })
+
+    /** Closes a screen opened on top of a tab. Two quick taps on the arrow close only that one. */
+    fun navigateBack() {
+        if (!navController.currentDestination.isTopLevel()) navController.popBackStack()
+    }
+
     private fun tabNavOptions(restoreState: Boolean) = navOptions {
         popUpTo(navController.graph.findStartDestination().id) {
             saveState = true
@@ -64,6 +71,10 @@ class BipAppState(val navController: NavHostController) {
         this.restoreState = restoreState
     }
 }
+
+/** The bottom bar is only for the tabs: the other screens have a back arrow instead. */
+internal fun NavDestination?.isTopLevel(): Boolean =
+    TopLevelDestination.entries.any { isInHierarchy(it) }
 
 internal fun NavDestination?.isInHierarchy(destination: TopLevelDestination): Boolean =
     this?.hierarchy?.any { it.hasRoute(destination.route) } == true

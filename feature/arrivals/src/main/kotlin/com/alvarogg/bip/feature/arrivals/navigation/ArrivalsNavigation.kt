@@ -1,5 +1,7 @@
 package com.alvarogg.bip.feature.arrivals.navigation
 
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
@@ -14,8 +16,8 @@ data class ArrivalsRoute(val stopId: String? = null)
 fun NavController.navigateToArrivals(stopId: String? = null, navOptions: NavOptions? = null) =
     navigate(route = ArrivalsRoute(stopId), navOptions = navOptions)
 
-fun NavGraphBuilder.arrivalsScreen() {
+fun NavGraphBuilder.arrivalsScreen(topBarActions: @Composable RowScope.() -> Unit) {
     composable<ArrivalsRoute> {
-        ArrivalsScreen()
+        ArrivalsScreen(topBarActions = topBarActions)
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,6 +62,7 @@ internal fun NearbyScreen(
     isMapAvailable: Boolean,
     onStopClick: (stopId: String) -> Unit,
     modifier: Modifier = Modifier,
+    topBarActions: @Composable RowScope.() -> Unit = {},
     viewModel: NearbyViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -92,6 +94,7 @@ internal fun NearbyScreen(
         onSearchArea = viewModel::onSearchArea,
         onToggleFavorite = viewModel::onToggleFavorite,
         modifier = modifier,
+        topBarActions = topBarActions,
     )
 }
 
@@ -111,6 +114,7 @@ internal fun NearbyScreen(
     onSearchArea: (Coordinates) -> Unit,
     onToggleFavorite: (NearbyStopItem) -> Unit,
     modifier: Modifier = Modifier,
+    topBarActions: @Composable RowScope.() -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val refreshFailedMessage = stringResource(R.string.feature_nearby_refresh_failed)
@@ -124,7 +128,7 @@ internal fun NearbyScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { BipTopAppBar(title = stringResource(R.string.feature_nearby_title)) },
+        topBar = { BipTopAppBar(title = stringResource(R.string.feature_nearby_title), actions = topBarActions) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
         val bodyModifier = Modifier
