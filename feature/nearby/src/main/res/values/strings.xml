@@ -22,6 +22,13 @@
     <string name="feature_nearby_empty_title">No stops nearby</string>
     <string name="feature_nearby_empty_body">There are no bus stops within %1$d m of you.</string>
 
+    <string name="feature_nearby_empty_area_body">There are no bus stops in this area.</string>
+
+    <string name="feature_nearby_view_list">List</string>
+    <string name="feature_nearby_view_map">Map</string>
+    <string name="feature_nearby_search_area">Search this area</string>
+    <string name="feature_nearby_map_description">Map of the bus stops</string>
+
     <string name="feature_nearby_error_title">Nearby stops unavailable</string>
     <string name="feature_nearby_error_location">Couldn\'t get your location. Check that you have signal and try again.</string>
     <string name="feature_nearby_error_network">No connection. Check your internet connection.</string>

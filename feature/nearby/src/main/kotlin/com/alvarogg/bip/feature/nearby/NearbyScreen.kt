@@ -18,6 +18,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -43,8 +46,11 @@ import com.alvarogg.bip.core.designsystem.component.BipMessage
 import com.alvarogg.bip.core.designsystem.component.BipTopAppBar
 import com.alvarogg.bip.core.designsystem.icon.BipIcons
 import com.alvarogg.bip.core.domain.usecase.GetNearbyStopsUseCase
+import com.alvarogg.bip.core.model.Coordinates
 import com.alvarogg.bip.core.model.DataError
+import com.alvarogg.bip.feature.nearby.component.NearbyMap
 import com.alvarogg.bip.feature.nearby.component.NearbyStopCard
+import com.google.maps.android.compose.rememberCameraPositionState
 
 /**
  * Owns the Android side of the location permission: checks it every time the screen resumes
@@ -52,6 +58,7 @@ import com.alvarogg.bip.feature.nearby.component.NearbyStopCard
  */
 @Composable
 internal fun NearbyScreen(
+    isMapAvailable: Boolean,
     onStopClick: (stopId: String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: NearbyViewModel = hiltViewModel(),
@@ -72,6 +79,7 @@ internal fun NearbyScreen(
 
     NearbyScreen(
         uiState = uiState,
+        isMapAvailable = isMapAvailable,
         onRequestPermission = { permissionLauncher.launch(LOCATION_PERMISSIONS) },
         onOpenAppSettings = context::openAppSettings,
         onOpenLocationSettings = context::openLocationSettings,
@@ -79,6 +87,9 @@ internal fun NearbyScreen(
         onRetry = viewModel::onRetry,
         onRefreshErrorShown = viewModel::onRefreshErrorShown,
         onStopClick = onStopClick,
+        onViewModeChange = viewModel::onViewModeChange,
+        onStopSelected = viewModel::onStopSelected,
+        onSearchArea = viewModel::onSearchArea,
         modifier = modifier,
     )
 }
@@ -86,6 +97,7 @@ internal fun NearbyScreen(
 @Composable
 internal fun NearbyScreen(
     uiState: NearbyUiState,
+    isMapAvailable: Boolean,
     onRequestPermission: () -> Unit,
     onOpenAppSettings: () -> Unit,
     onOpenLocationSettings: () -> Unit,
@@ -93,6 +105,9 @@ internal fun NearbyScreen(
     onRetry: () -> Unit,
     onRefreshErrorShown: () -> Unit,
     onStopClick: (stopId: String) -> Unit,
+    onViewModeChange: (NearbyViewMode) -> Unit,
+    onStopSelected: (stopId: String?) -> Unit,
+    onSearchArea: (Coordinates) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -139,24 +154,18 @@ internal fun NearbyScreen(
 
             NearbyContent.Loading -> Progress(stringResource(R.string.feature_nearby_loading), bodyModifier)
 
-            is NearbyContent.Success -> RefreshableList(uiState.isRefreshing, onRefresh, bodyModifier) {
-                if (content.isApproximate) item { ApproximateLocationNote() }
-                items(content.stops, key = { it.stopId }) { stop ->
-                    NearbyStopCard(item = stop, onClick = { onStopClick(stop.stopId) })
-                }
-            }
-
-            is NearbyContent.Empty -> RefreshableList(uiState.isRefreshing, onRefresh, bodyModifier) {
-                if (content.isApproximate) item { ApproximateLocationNote() }
-                item {
-                    BipMessage(
-                        title = stringResource(R.string.feature_nearby_empty_title),
-                        body = stringResource(R.string.feature_nearby_empty_body, GetNearbyStopsUseCase.RADIUS_METERS),
-                        icon = painterResource(BipIcons.NearMeOutlined),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
+            is NearbyContent.Success, is NearbyContent.Empty -> StopsAnswer(
+                uiState = uiState,
+                area = checkNotNull(content.area),
+                stops = (content as? NearbyContent.Success)?.stops.orEmpty(),
+                isMapAvailable = isMapAvailable,
+                onRefresh = onRefresh,
+                onStopClick = onStopClick,
+                onViewModeChange = onViewModeChange,
+                onStopSelected = onStopSelected,
+                onSearchArea = onSearchArea,
+                modifier = bodyModifier,
+            )
 
             is NearbyContent.Error -> BipMessage(
                 title = stringResource(R.string.feature_nearby_error_title),
@@ -170,6 +179,94 @@ internal fun NearbyScreen(
         }
     }
 }
+
+/** The stops found, as a list or on the map. Without a Maps key there is only the list. */
+@Composable
+private fun StopsAnswer(
+    uiState: NearbyUiState,
+    area: SearchArea,
+    stops: List<NearbyStopItem>,
+    isMapAvailable: Boolean,
+    onRefresh: () -> Unit,
+    onStopClick: (stopId: String) -> Unit,
+    onViewModeChange: (NearbyViewMode) -> Unit,
+    onStopSelected: (stopId: String?) -> Unit,
+    onSearchArea: (Coordinates) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Kept here so switching to the list and back does not move the map.
+    val cameraPositionState = rememberCameraPositionState()
+    Column(modifier) {
+        if (isMapAvailable) {
+            ViewModeSelector(
+                selected = uiState.viewMode,
+                onSelect = onViewModeChange,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+        if (isMapAvailable && uiState.viewMode == NearbyViewMode.Map) {
+            NearbyMap(
+                stops = stops,
+                area = area,
+                selectedStopId = uiState.selectedStopId,
+                isLoading = uiState.isSearchingArea || uiState.isRefreshing,
+                cameraPositionState = cameraPositionState,
+                onStopSelected = onStopSelected,
+                onSearchArea = onSearchArea,
+                onStopClick = onStopClick,
+                modifier = Modifier.weight(1f),
+            )
+        } else {
+            RefreshableList(uiState.isRefreshing, onRefresh, Modifier.weight(1f)) {
+                if (area.isApproximate) item { ApproximateLocationNote() }
+                items(stops, key = { it.stopId }) { stop ->
+                    NearbyStopCard(item = stop, onClick = { onStopClick(stop.stopId) })
+                }
+                if (stops.isEmpty()) item { EmptyMessage(area) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ViewModeSelector(
+    selected: NearbyViewMode,
+    onSelect: (NearbyViewMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SingleChoiceSegmentedButtonRow(modifier) {
+        NearbyViewMode.entries.forEachIndexed { index, mode ->
+            SegmentedButton(
+                selected = mode == selected,
+                onClick = { onSelect(mode) },
+                shape = SegmentedButtonDefaults.itemShape(index, NearbyViewMode.entries.size),
+            ) {
+                Text(
+                    stringResource(
+                        when (mode) {
+                            NearbyViewMode.List -> R.string.feature_nearby_view_list
+                            NearbyViewMode.Map -> R.string.feature_nearby_view_map
+                        },
+                    ),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyMessage(area: SearchArea) = BipMessage(
+    title = stringResource(R.string.feature_nearby_empty_title),
+    body = if (area.isAroundUser) {
+        stringResource(R.string.feature_nearby_empty_body, GetNearbyStopsUseCase.RADIUS_METERS)
+    } else {
+        stringResource(R.string.feature_nearby_empty_area_body)
+    },
+    icon = painterResource(BipIcons.NearMeOutlined),
+    modifier = Modifier.fillMaxWidth(),
+)
 
 @Composable
 private fun PermissionMessage(

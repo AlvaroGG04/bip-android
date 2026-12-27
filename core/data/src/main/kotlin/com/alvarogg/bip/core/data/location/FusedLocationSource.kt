@@ -16,6 +16,7 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
@@ -39,6 +40,7 @@ internal class FusedLocationSource @Inject constructor(
         return LocationManagerCompat.isLocationEnabled(manager)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class) // await(CancellationTokenSource)
     @RequiresPermission(anyOf = [ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION])
     override suspend fun currentFix(accuracy: LocationAccuracy, timeoutMillis: Long): Fix? {
         val request = CurrentLocationRequest.Builder()

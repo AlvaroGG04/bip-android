@@ -20,7 +20,7 @@ class NearbyStopItemMapperTest {
         )
 
         assertEquals(
-            NearbyStopItem(stopId = "73", name = "Cibeles", address = "Pº de Recoletos, 1", distanceMeters = 57, lines = listOf("27", "N25")),
+            NearbyStopItem(stopId = "73", name = "Cibeles", address = "Pº de Recoletos, 1", coordinates = Coordinates(40.420142, -3.692800), distanceMeters = 57, lines = listOf("27", "N25")),
             stop.toNearbyStopItem(),
         )
     }

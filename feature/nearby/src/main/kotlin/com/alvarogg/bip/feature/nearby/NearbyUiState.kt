@@ -1,5 +1,6 @@
 package com.alvarogg.bip.feature.nearby
 
+import com.alvarogg.bip.core.model.Coordinates
 import com.alvarogg.bip.core.model.DataError
 
 /** Everything the nearby stops screen shows. */
@@ -9,7 +10,26 @@ data class NearbyUiState(
     val isRefreshing: Boolean = false,
     /** A refresh failed while stops were on screen; the screen shows it once as a snackbar. */
     val refreshError: NearbyError? = null,
+    /** List or map; both show the same stops. */
+    val viewMode: NearbyViewMode = NearbyViewMode.List,
+    /** Marker tapped on the map, whose card is shown; null when none is. */
+    val selectedStopId: String? = null,
+    /** True while the stops of another area of the map are loading. */
+    val isSearchingArea: Boolean = false,
 )
+
+enum class NearbyViewMode { List, Map }
+
+/** Where the stops on screen were searched. */
+data class SearchArea(
+    val center: Coordinates,
+    /** Distances are measured from here, whatever the center is. */
+    val userLocation: Coordinates,
+    /** True when the user's position can be off by a few hundred meters. */
+    val isApproximate: Boolean,
+) {
+    val isAroundUser: Boolean get() = center == userLocation
+}
 
 sealed interface NearbyContent {
 
@@ -29,18 +49,22 @@ sealed interface NearbyContent {
     data object Loading : NearbyContent
 
     /** Stops around the user, closest first. */
-    data class Success(val stops: List<NearbyStopItem>, val isApproximate: Boolean) : NearbyContent
+    data class Success(val stops: List<NearbyStopItem>, val area: SearchArea) : NearbyContent
 
     /** No stop within the search radius. */
-    data class Empty(val isApproximate: Boolean) : NearbyContent
+    data class Empty(val area: SearchArea) : NearbyContent
 
     /** The first load failed. */
     data class Error(val error: NearbyError) : NearbyContent
 }
 
-/** True when the screen is showing an answer (with or without stops) that a refresh keeps. */
-internal val NearbyContent.hasStopsAnswer: Boolean
-    get() = this is NearbyContent.Success || this is NearbyContent.Empty
+/** The area of the answer on screen (with or without stops), which a refresh keeps; null without one. */
+internal val NearbyContent.area: SearchArea?
+    get() = when (this) {
+        is NearbyContent.Success -> area
+        is NearbyContent.Empty -> area
+        else -> null
+    }
 
 /** How to ask for the location permission, following Android's recommended flow. */
 enum class PermissionPrompt {
@@ -68,6 +92,7 @@ data class NearbyStopItem(
     val stopId: String,
     val name: String,
     val address: String?,
+    val coordinates: Coordinates,
     val distanceMeters: Int,
     /** Line labels, each once, in natural line order (1, 001, 2, 15, C1, N5…). */
     val lines: List<String>,

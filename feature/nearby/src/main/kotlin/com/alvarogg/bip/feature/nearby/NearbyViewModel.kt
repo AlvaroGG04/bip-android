@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alvarogg.bip.core.domain.repository.LocationRepository
 import com.alvarogg.bip.core.domain.usecase.GetNearbyStopsUseCase
+import com.alvarogg.bip.core.model.Coordinates
 import com.alvarogg.bip.core.model.DataResult
 import com.alvarogg.bip.core.model.LocationResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -64,22 +65,45 @@ class NearbyViewModel @Inject constructor(
 
     fun onRefreshErrorShown() = _uiState.update { it.copy(refreshError = null) }
 
+    fun onViewModeChange(viewMode: NearbyViewMode) =
+        _uiState.update { it.copy(viewMode = viewMode, selectedStopId = null) }
+
+    /** A marker was tapped, or the map itself ([stopId] null), which closes the card. */
+    fun onStopSelected(stopId: String?) = _uiState.update { it.copy(selectedStopId = stopId) }
+
+    /** "Search this area" on the map: same radius around [center], still measured from the user. */
+    fun onSearchArea(center: Coordinates) {
+        val area = _uiState.value.content.area ?: return
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
+            _uiState.update { it.copy(isSearchingArea = true, isRefreshing = false) }
+            loadStops(area.copy(center = center), keepAnswer = true)
+        }
+    }
+
     private fun showPermissionRequired(prompt: PermissionPrompt) {
         loadJob?.cancel()
-        _uiState.value = NearbyUiState(content = NearbyContent.PermissionRequired(prompt))
+        _uiState.update { NearbyUiState(content = NearbyContent.PermissionRequired(prompt), viewMode = it.viewMode) }
     }
 
     private fun load(manual: Boolean = false) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            val keepAnswer = _uiState.value.content.hasStopsAnswer
+            val keepAnswer = _uiState.value.content.area != null
             when {
                 !keepAnswer -> _uiState.update { it.copy(content = NearbyContent.Locating) }
-                manual -> _uiState.update { it.copy(isRefreshing = true) }
+                manual -> _uiState.update { it.copy(isRefreshing = true, isSearchingArea = false) }
             }
 
             when (val location = locationRepository.getCurrentLocation()) {
-                is LocationResult.Found -> loadStops(location, keepAnswer)
+                is LocationResult.Found -> loadStops(
+                    area = SearchArea(
+                        center = location.coordinates,
+                        userLocation = location.coordinates,
+                        isApproximate = location.isApproximate,
+                    ),
+                    keepAnswer = keepAnswer,
+                )
                 LocationResult.PermissionDenied -> show(NearbyContent.PermissionRequired(PermissionPrompt.FirstTime))
                 LocationResult.Disabled -> show(NearbyContent.LocationDisabled)
                 LocationResult.Unavailable -> showError(NearbyError.LocationUnavailable, keepAnswer)
@@ -87,15 +111,15 @@ class NearbyViewModel @Inject constructor(
         }
     }
 
-    private suspend fun loadStops(location: LocationResult.Found, keepAnswer: Boolean) {
+    private suspend fun loadStops(area: SearchArea, keepAnswer: Boolean) {
         if (!keepAnswer) _uiState.update { it.copy(content = NearbyContent.Loading) }
 
-        when (val result = getNearbyStops(location.coordinates)) {
+        when (val result = getNearbyStops(center = area.center, from = area.userLocation)) {
             is DataResult.Success -> show(
                 if (result.data.isEmpty()) {
-                    NearbyContent.Empty(location.isApproximate)
+                    NearbyContent.Empty(area)
                 } else {
-                    NearbyContent.Success(result.data.map { it.toNearbyStopItem() }, location.isApproximate)
+                    NearbyContent.Success(result.data.map { it.toNearbyStopItem() }, area)
                 },
             )
             is DataResult.Error -> showError(NearbyError.Data(result.error), keepAnswer)
@@ -103,11 +127,11 @@ class NearbyViewModel @Inject constructor(
     }
 
     private fun show(content: NearbyContent) =
-        _uiState.update { it.copy(content = content, isRefreshing = false) }
+        _uiState.update { it.copy(content = content, isRefreshing = false, isSearchingArea = false, selectedStopId = null) }
 
     /** On a refresh the stops stay on screen and the error is reported once. */
     private fun showError(error: NearbyError, keepAnswer: Boolean) = if (keepAnswer) {
-        _uiState.update { it.copy(refreshError = error, isRefreshing = false) }
+        _uiState.update { it.copy(refreshError = error, isRefreshing = false, isSearchingArea = false) }
     } else {
         show(NearbyContent.Error(error))
     }

@@ -22,6 +22,13 @@
     <string name="feature_nearby_empty_title">No hay paradas cerca</string>
     <string name="feature_nearby_empty_body">No hay ninguna parada de autobús a menos de %1$d m de ti.</string>
 
+    <string name="feature_nearby_empty_area_body">No hay ninguna parada de autobús en esta zona.</string>
+
+    <string name="feature_nearby_view_list">Lista</string>
+    <string name="feature_nearby_view_map">Mapa</string>
+    <string name="feature_nearby_search_area">Buscar en esta zona</string>
+    <string name="feature_nearby_map_description">Mapa de las paradas de autobús</string>
+
     <string name="feature_nearby_error_title">No se pueden mostrar las paradas</string>
     <string name="feature_nearby_error_location">No se ha podido obtener tu ubicación. Comprueba que tienes cobertura e inténtalo de nuevo.</string>
     <string name="feature_nearby_error_network">Sin conexión. Comprueba tu conexión a internet.</string>
