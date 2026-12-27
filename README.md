@@ -5,6 +5,8 @@
 Android app with real-time bus arrivals in Madrid. Written from scratch in Kotlin and Jetpack Compose,
 as a portfolio project. It also includes an NFC reader as a technical demo.
 
+Built with AI-assisted development.
+
 | Nearby | Map | Arrivals | Live bus | Favourites | Dark mode |
 | --- | --- | --- | --- | --- | --- |
 | ![Nearby stops in a list](docs/screenshots/nearby-list.png) | ![Nearby stops on a map](docs/screenshots/nearby-map.png) | ![Arrivals of a stop](docs/screenshots/arrivals.png) | ![A bus on its way to the stop](docs/screenshots/live-bus.png) | ![Favourite stops](docs/screenshots/favourites.png) | ![The map in dark mode](docs/screenshots/nearby-map-dark.png) |
