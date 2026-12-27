@@ -51,6 +51,7 @@ private fun NearbyPreview(uiState: NearbyUiState) {
             onViewModeChange = {},
             onStopSelected = {},
             onSearchArea = {},
+            onToggleFavorite = {},
         )
     }
 }
@@ -118,10 +119,12 @@ private fun NearbyNetworkErrorPreview() =
 private fun NearbyStopCardsPreview() {
     BipTheme {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            previewStops.take(3).forEach { NearbyStopCard(item = it, onClick = {}) }
+            previewStops.take(3).forEach { NearbyStopCard(item = it, isFavorite = it.stopId == "73", onClick = {}, onToggleFavorite = {}) }
             NearbyStopCard(
                 item = NearbyStopItem("5443", "Cibeles-Ayuntamiento con un nombre muy largo", null, cibeles, 196, emptyList()),
+                isFavorite = false,
                 onClick = {},
+                onToggleFavorite = {},
             )
         }
     }

@@ -29,12 +29,13 @@ private val previewArrivals = listOf(
 private val successState = ArrivalsUiState(
     stopId = previewStop.id,
     content = ArrivalsContent.Success(previewStop, previewArrivals),
+    favoriteStopIds = setOf(previewStop.id),
 )
 
 @Composable
 private fun ArrivalsPreview(uiState: ArrivalsUiState) {
     BipTheme {
-        ArrivalsScreen(uiState = uiState, onSearch = {}, onRefresh = {}, onRefreshErrorShown = {})
+        ArrivalsScreen(uiState = uiState, onSearch = {}, onRefresh = {}, onRefreshErrorShown = {}, onToggleFavorite = {})
     }
 }
 

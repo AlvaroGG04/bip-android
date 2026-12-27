@@ -26,3 +26,12 @@ Short notes on the choices that are not obvious from the code, and why they were
   list is shown. CI builds this way.
 - **The list is the accessible alternative to the map.** Markers have a name for screen readers, but
   the list gives each stop as a full sentence.
+
+## Favourites
+
+- **Only the stop's number and name are saved.** It is what both Nearby and Arrivals know, and
+  enough to list the stops offline. Arrivals are never stored: an old waiting time is worse than none.
+- **Undo saves the stop again with its original date**, so it returns to the same place in the list.
+- **Room's SQL is tested on a device** (`:core:database:connectedDebugAndroidTest`), against real
+  SQLite. CI has no emulator, so it runs only the unit tests.
+- **`FakeFavoritesRepository` lives in `:core:testing`**: three ViewModels and a use case share it.

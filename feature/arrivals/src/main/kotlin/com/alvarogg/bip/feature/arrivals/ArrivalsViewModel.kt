@@ -3,8 +3,11 @@ package com.alvarogg.bip.feature.arrivals
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alvarogg.bip.core.domain.repository.FavoritesRepository
 import com.alvarogg.bip.core.domain.usecase.GetStopArrivalsUseCase
+import com.alvarogg.bip.core.domain.usecase.ToggleFavoriteStopUseCase
 import com.alvarogg.bip.core.model.DataResult
+import com.alvarogg.bip.core.model.Stop
 import com.alvarogg.bip.core.model.StopArrivals
 import com.alvarogg.bip.feature.arrivals.navigation.ArrivalsRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,6 +37,8 @@ import kotlin.time.Duration.Companion.seconds
 @HiltViewModel
 class ArrivalsViewModel @Inject constructor(
     private val getStopArrivals: GetStopArrivalsUseCase,
+    private val toggleFavoriteStop: ToggleFavoriteStopUseCase,
+    favoritesRepository: FavoritesRepository,
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -51,6 +56,16 @@ class ArrivalsViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .collectLatest { stopId -> if (stopId != null) refreshWhileObserved(stopId) }
         }
+        viewModelScope.launch {
+            favoritesRepository.observeFavorites().collect { favorites ->
+                _uiState.update { state -> state.copy(favoriteStopIds = favorites.map { it.stop.id }.toSet()) }
+            }
+        }
+    }
+
+    /** The star next to the stop's name. */
+    fun onToggleFavorite(stop: Stop) {
+        viewModelScope.launch { toggleFavoriteStop(stop) }
     }
 
     /** Shows [query] as the stop. Searching the stop already on screen refreshes it. */
@@ -91,7 +106,7 @@ class ArrivalsViewModel @Inject constructor(
         val keepsContent = _uiState.value.let { it.stopId == stopId && it.content.hasStopData }
         _uiState.update { state ->
             when {
-                !keepsContent -> initialState(stopId)
+                !keepsContent -> initialState(stopId).copy(favoriteStopIds = state.favoriteStopIds)
                 manual -> state.copy(isRefreshing = true)
                 else -> state
             }

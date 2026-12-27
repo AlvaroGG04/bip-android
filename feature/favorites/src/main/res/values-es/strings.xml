@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_favorites_title">Favoritas</string>
-    <string name="feature_favorites_placeholder_title">Aún no tienes paradas favoritas</string>
-    <string name="feature_favorites_placeholder_body">Guarda las paradas que más usas para consultarlas rápido, incluso sin conexión.</string>
+    <string name="feature_favorites_loading">Cargando favoritas</string>
+    <string name="feature_favorites_stop_number">Parada %1$s</string>
+
+    <string name="feature_favorites_empty_title">Aún no tienes paradas favoritas</string>
+    <string name="feature_favorites_empty_body">Toca la estrella de una parada en Cerca o en Llegadas para guardarla aquí, incluso sin conexión.</string>
+
+    <string name="feature_favorites_error_title">No se pueden mostrar las favoritas</string>
+    <string name="feature_favorites_error_body">No se han podido leer tus paradas guardadas. Inténtalo de nuevo.</string>
+    <string name="feature_favorites_retry">Reintentar</string>
+
+    <string name="feature_favorites_removed">%1$s eliminada</string>
+    <string name="feature_favorites_undo">Deshacer</string>
 </resources>

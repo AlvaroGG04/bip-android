@@ -61,7 +61,7 @@ internal fun NearbyMap(
     cameraPositionState: CameraPositionState,
     onStopSelected: (stopId: String?) -> Unit,
     onSearchArea: (Coordinates) -> Unit,
-    onStopClick: (stopId: String) -> Unit,
+    stopCard: @Composable (NearbyStopItem, Modifier) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -110,10 +110,9 @@ internal fun NearbyMap(
         )
 
         if (selectedStop != null) {
-            NearbyStopCard(
-                item = selectedStop,
-                onClick = { onStopClick(selectedStop.stopId) },
-                modifier = Modifier
+            stopCard(
+                selectedStop,
+                Modifier
                     .align(Alignment.BottomCenter)
                     .padding(16.dp),
             )

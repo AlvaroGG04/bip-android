@@ -90,6 +90,7 @@ internal fun NearbyScreen(
         onViewModeChange = viewModel::onViewModeChange,
         onStopSelected = viewModel::onStopSelected,
         onSearchArea = viewModel::onSearchArea,
+        onToggleFavorite = viewModel::onToggleFavorite,
         modifier = modifier,
     )
 }
@@ -108,6 +109,7 @@ internal fun NearbyScreen(
     onViewModeChange: (NearbyViewMode) -> Unit,
     onStopSelected: (stopId: String?) -> Unit,
     onSearchArea: (Coordinates) -> Unit,
+    onToggleFavorite: (NearbyStopItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -164,6 +166,7 @@ internal fun NearbyScreen(
                 onViewModeChange = onViewModeChange,
                 onStopSelected = onStopSelected,
                 onSearchArea = onSearchArea,
+                onToggleFavorite = onToggleFavorite,
                 modifier = bodyModifier,
             )
 
@@ -192,6 +195,7 @@ private fun StopsAnswer(
     onViewModeChange: (NearbyViewMode) -> Unit,
     onStopSelected: (stopId: String?) -> Unit,
     onSearchArea: (Coordinates) -> Unit,
+    onToggleFavorite: (NearbyStopItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Kept here so switching to the list and back does not move the map.
@@ -215,14 +219,27 @@ private fun StopsAnswer(
                 cameraPositionState = cameraPositionState,
                 onStopSelected = onStopSelected,
                 onSearchArea = onSearchArea,
-                onStopClick = onStopClick,
+                stopCard = { stop, cardModifier ->
+                    NearbyStopCard(
+                        item = stop,
+                        isFavorite = stop.stopId in uiState.favoriteStopIds,
+                        onClick = { onStopClick(stop.stopId) },
+                        onToggleFavorite = { onToggleFavorite(stop) },
+                        modifier = cardModifier,
+                    )
+                },
                 modifier = Modifier.weight(1f),
             )
         } else {
             RefreshableList(uiState.isRefreshing, onRefresh, Modifier.weight(1f)) {
                 if (area.isApproximate) item { ApproximateLocationNote() }
                 items(stops, key = { it.stopId }) { stop ->
-                    NearbyStopCard(item = stop, onClick = { onStopClick(stop.stopId) })
+                    NearbyStopCard(
+                        item = stop,
+                        isFavorite = stop.stopId in uiState.favoriteStopIds,
+                        onClick = { onStopClick(stop.stopId) },
+                        onToggleFavorite = { onToggleFavorite(stop) },
+                    )
                 }
                 if (stops.isEmpty()) item { EmptyMessage(area) }
             }

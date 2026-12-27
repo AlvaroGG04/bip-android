@@ -12,6 +12,8 @@ data class ArrivalsUiState(
     val isRefreshing: Boolean = false,
     /** A refresh failed while arrivals were on screen; the screen shows it once as a snackbar. */
     val refreshError: DataError? = null,
+    /** Ids of the saved stops: decides whether the star of the stop on screen is filled. */
+    val favoriteStopIds: Set<String> = emptySet(),
 )
 
 sealed interface ArrivalsContent {

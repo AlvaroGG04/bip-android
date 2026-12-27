@@ -24,7 +24,7 @@ fun BipNavHost(
         // A stop opens in the Arrivals tab; Nearby keeps its own stack to come back to.
         nearbyScreen(isMapAvailable = BuildConfig.HAS_MAPS_KEY, onStopClick = appState::navigateToStopArrivals)
         arrivalsScreen()
-        favoritesScreen()
+        favoritesScreen(onStopClick = appState::navigateToStopArrivals)
         nfcScreen()
     }
 }

@@ -4,6 +4,7 @@ plugins {
 
 // Test helpers shared by the modules' unit tests. Only ever a testImplementation dependency.
 dependencies {
+    api(projects.core.domain)
     api(libs.junit)
     api(libs.kotlinx.coroutines.test)
 }

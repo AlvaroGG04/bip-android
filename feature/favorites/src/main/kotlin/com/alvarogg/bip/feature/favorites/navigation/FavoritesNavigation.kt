@@ -13,8 +13,9 @@ data object FavoritesRoute
 fun NavController.navigateToFavorites(navOptions: NavOptions? = null) =
     navigate(route = FavoritesRoute, navOptions = navOptions)
 
-fun NavGraphBuilder.favoritesScreen() {
+/** [onStopClick] opens the arrivals of the tapped stop; the app decides how to navigate. */
+fun NavGraphBuilder.favoritesScreen(onStopClick: (stopId: String) -> Unit) {
     composable<FavoritesRoute> {
-        FavoritesScreen()
+        FavoritesScreen(onStopClick = onStopClick)
     }
 }
