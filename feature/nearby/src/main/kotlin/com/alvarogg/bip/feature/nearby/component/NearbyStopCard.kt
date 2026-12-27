@@ -72,7 +72,7 @@ internal fun NearbyStopCard(
                     text = item.name,
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.width(8.dp))
@@ -87,8 +87,9 @@ internal fun NearbyStopCard(
                 text = listOfNotNull(stringResource(R.string.feature_nearby_stop_number, item.stopId), item.address)
                     .joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(end = 12.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (item.lines.isNotEmpty()) {

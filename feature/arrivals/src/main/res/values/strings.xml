@@ -14,7 +14,8 @@
 
     <string name="feature_arrivals_error_title">Arrivals unavailable</string>
     <string name="feature_arrivals_error_network">No connection. Check your internet connection.</string>
-    <string name="feature_arrivals_error_not_found">Stop %1$s does not exist.</string>
+    <string name="feature_arrivals_not_found_title">Stop not found</string>
+    <string name="feature_arrivals_error_not_found">Stop %1$s does not exist. Check the number on the stop sign.</string>
     <string name="feature_arrivals_error_unauthorized">Could not sign in to the EMT service.</string>
     <string name="feature_arrivals_error_server">The EMT service is not responding. Try again later.</string>
     <string name="feature_arrivals_error_unknown">Something went wrong. Please try again.</string>

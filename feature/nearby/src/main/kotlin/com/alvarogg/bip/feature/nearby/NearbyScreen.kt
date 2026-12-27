@@ -143,6 +143,7 @@ internal fun NearbyScreen(
             NearbyContent.LocationDisabled -> BipMessage(
                 title = stringResource(R.string.feature_nearby_location_disabled_title),
                 body = stringResource(R.string.feature_nearby_location_disabled_body),
+                fillsScreen = true,
                 icon = painterResource(BipIcons.NearMeOutlined),
                 modifier = bodyModifier,
                 action = {
@@ -173,6 +174,7 @@ internal fun NearbyScreen(
             is NearbyContent.Error -> BipMessage(
                 title = stringResource(R.string.feature_nearby_error_title),
                 body = content.error.message(),
+                fillsScreen = true,
                 icon = painterResource(BipIcons.NearMeOutlined),
                 modifier = bodyModifier,
                 action = {
@@ -303,6 +305,7 @@ private fun PermissionMessage(
     BipMessage(
         title = stringResource(title),
         body = stringResource(body),
+        fillsScreen = true,
         icon = painterResource(BipIcons.NearMeOutlined),
         modifier = modifier,
         action = {

@@ -14,7 +14,8 @@
 
     <string name="feature_arrivals_error_title">No se pueden mostrar las llegadas</string>
     <string name="feature_arrivals_error_network">Sin conexión. Comprueba tu conexión a internet.</string>
-    <string name="feature_arrivals_error_not_found">La parada %1$s no existe.</string>
+    <string name="feature_arrivals_not_found_title">Parada no encontrada</string>
+    <string name="feature_arrivals_error_not_found">La parada %1$s no existe. Comprueba el número en el cartel de la parada.</string>
     <string name="feature_arrivals_error_unauthorized">No se ha podido iniciar sesión en el servicio de EMT.</string>
     <string name="feature_arrivals_error_server">El servicio de EMT no responde. Inténtalo más tarde.</string>
     <string name="feature_arrivals_error_unknown">Algo ha ido mal. Inténtalo de nuevo.</string>

@@ -20,7 +20,7 @@ android {
     defaultConfig {
         applicationId = "com.alvarogg.bip"
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
 
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
         buildConfigField("boolean", "HAS_MAPS_KEY", mapsApiKey.isNotBlank().toString())
